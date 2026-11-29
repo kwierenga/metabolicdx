@@ -8,7 +8,7 @@
 //
 // Run: npm test
 import { describe, it, expect } from "vitest";
-import { currentStamp, isStale, summarize, stripResultsForStorage, hydrateResults, StorageConflictError, StorageNotMigratedError } from "../storage.js";
+import { currentStamp, isStale, summarize, stripResultsForStorage, hydrateResults, StorageConflictError, StorageNotMigratedError, translate } from "../storage.js";
 import { runAnalysis, initValues } from "../scoring.js";
 import { KB_HASH } from "../disorders.js";
 import { ENGINE_HASH } from "../scoring.js";
@@ -64,5 +64,24 @@ describe("errors", () => {
     expect(new StorageConflictError().name).toBe("StorageConflictError");
     expect(new StorageConflictError().message).toMatch(/someone else/);
     expect(new StorageNotMigratedError().message).toMatch(/0003_case_records\.sql/);
+  });
+
+  // The missing table is reported by whichever layer notices first. PostgREST's
+  // PGRST205 is the one the live project returned on 2026-11-29; it went
+  // unrecognised, so a save showed a raw error instead of the instructions.
+  it("recognise a missing case_records table in both shapes it arrives in", () => {
+    const postgrest = { code: "PGRST205", message: "Could not find the table 'public.case_records' in the schema cache" };
+    const postgres = { code: "42P01", message: 'relation "public.case_records" does not exist' };
+    expect(translate(postgrest, "Saving case")).toBeInstanceOf(StorageNotMigratedError);
+    expect(translate(postgres, "Saving case")).toBeInstanceOf(StorageNotMigratedError);
+    expect(translate({ message: postgrest.message })).toBeInstanceOf(StorageNotMigratedError);
+  });
+
+  it("leave other failures alone, with their context", () => {
+    const e = translate({ code: "42501", message: "permission denied for table case_records" }, "Saving case");
+    expect(e).not.toBeInstanceOf(StorageNotMigratedError);
+    expect(e.message).toBe("Saving case: permission denied for table case_records");
+    expect(translate({ code: "40001", message: "stale write" })).toBeInstanceOf(StorageConflictError);
+    expect(translate(null)).toBeNull();
   });
 });

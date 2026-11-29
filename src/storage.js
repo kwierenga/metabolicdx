@@ -38,9 +38,18 @@ export class StorageNotMigratedError extends Error {
   }
 }
 
-function translate(error, ctx = "") {
+// A missing table reaches us in two shapes. Postgres itself says 42P01
+// "relation … does not exist"; but the Supabase REST layer (PostgREST) usually
+// answers first, from its own schema cache, with PGRST205 "Could not find the
+// table 'public.case_records' in the schema cache". The second is what the
+// live project actually returned on 2026-11-29, and it was not recognised — so
+// the app showed a raw error instead of the migration instructions.
+export function translate(error, ctx = "") {
   if (!error) return null;
-  if (error.code === "42P01" || /relation .*case_records.* does not exist/i.test(error.message || ""))
+  const msg = error.message || "";
+  if (error.code === "42P01" || error.code === "PGRST205"
+    || /relation .*case_records.* does not exist/i.test(msg)
+    || /could not find the table .*case_records/i.test(msg))
     return new StorageNotMigratedError();
   if (error.code === "40001" || /stale write/i.test(error.message || "")) return new StorageConflictError();
   return new Error(`${ctx ? ctx + ": " : ""}${error.message}`);
