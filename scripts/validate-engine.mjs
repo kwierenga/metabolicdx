@@ -36,7 +36,9 @@ function signatureProfile(d) {
   for (const m of d.signature ?? []) {
     if (!v[m.panel] || !(m.id in v[m.panel])) continue;
     const a = ANALYTE_MAP[m.id] ?? {};
-    if (m.direction === "high" && a.hi > 0) { v[m.panel][m.id] = String(a.hi * 5); n++; }
+    // A marker with a sourced typical magnitude is entered at that value, not at 5×.
+    if (m.magnitude?.typical > 0) { v[m.panel][m.id] = String(m.magnitude.typical); n++; }
+    else if (m.direction === "high" && a.hi > 0) { v[m.panel][m.id] = String(a.hi * 5); n++; }
     else if (m.direction === "low" && a.lo > 0) { v[m.panel][m.id] = String(a.lo * 0.1); n++; }
   }
   return n ? v : null;
@@ -45,7 +47,7 @@ function signatureProfile(d) {
 const sameAnswer = (lead, truth) => lead === truth || (FAMILY_OF[lead] && FAMILY_OF[lead] === FAMILY_OF[truth]);
 
 function evaluate(it) {
-  const { results } = runAnalysis(it.values, [], null, null, it.ageMonths ?? null, null);
+  const { results } = runAnalysis(it.values, [], null, null, it.ageMonths ?? null, it.covariates ?? null);
   const lik = results.filter((r) => r.score > 0);
   const legacy = [...results].filter((r) => r.legacyScore > 0).sort((a, b) => b.legacyScore - a.legacyScore);
   const pos = (list) => list.findIndex((r) => r.id === it.truth) + 1;
@@ -93,7 +95,7 @@ if (existsSync(pubFile)) {
     const cv = caseToValues(c);
     const sig = DISORDER_MAP[c.disorderId]?.signature ?? [];
     const core = c.values.some((v) => sig.some((s) => s.weight >= 2 && s.panel === v.panel && s.id === v.analyteId));
-    return { label: `${c.disorderId} · PMID ${c.pmid} · ${c.caseLabel}`, truth: c.disorderId, pmid: c.pmid, values: cv.values, ageMonths: cv.ageMonths, n: cv.used, core };
+    return { label: `${c.disorderId} · PMID ${c.pmid} · ${c.caseLabel}`, truth: c.disorderId, pmid: c.pmid, values: cv.values, ageMonths: cv.ageMonths, covariates: cv.covariates, n: cv.used, core };
   }).filter((x) => x.n > 0);
 }
 

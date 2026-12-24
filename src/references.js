@@ -426,6 +426,47 @@ export const REFERENCES = {
     pmid: "36063482",
     localCopy: "docs/fulltext/36063482.txt",
   },
+
+  // ── Disorder-specific biochemistry (added 2026-12-24 for the likelihood model) ──
+  // Each was chosen because it is NOT one of the published validation cases'
+  // source papers. Chien 2015 is a survey that pools data from earlier reports
+  // and cites Stabler 2002 (a validation-case paper), so its data may overlap;
+  // see REVISED_AFTER_REVIEW in src/validation/published.js.
+  "morris-2017-cbs": {
+    authors: "Morris AAM, Kožich V, Santra S, Andria G, Ben-Omran TIM, et al.",
+    title: "Guidelines for the diagnosis and management of cystathionine beta-synthase deficiency",
+    journal: "J Inherit Metab Dis",
+    year: 2017,
+    volume: "40",
+    issue: "1",
+    pages: "49–74",
+    pmid: "27778219",
+    doi: "10.1007/s10545-016-9979-0",
+    localCopy: "docs/fulltext/27778219.txt",
+  },
+  "chien-2015-mat1a": {
+    authors: "Chien YH, Abdenur JE, Baronio F, Bannick AA, Corrales F, et al.",
+    title: "Mudd's disease (MAT I/III deficiency): a survey of data for MAT1A homozygotes and compound heterozygotes",
+    journal: "Orphanet J Rare Dis",
+    year: 2015,
+    volume: "10",
+    pages: "99",
+    pmid: "26289392",
+    doi: "10.1186/s13023-015-0321-y",
+    localCopy: "docs/fulltext/26289392.txt",
+  },
+  "marin-2010-pc": {
+    authors: "Marin-Valencia I, Roe CR, Pascual JM.",
+    title: "Pyruvate carboxylase deficiency: mechanisms, mimics and anaplerosis",
+    journal: "Mol Genet Metab",
+    year: 2010,
+    volume: "101",
+    issue: "1",
+    pages: "9–17",
+    pmid: "20598931",
+    doi: "10.1016/j.ymgme.2010.05.004",
+    localCopy: "docs/fulltext/20598931 Marin 2010.pdf",
+  },
 };
 
 // Panel-level analytical standards.

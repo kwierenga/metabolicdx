@@ -74,18 +74,37 @@ for(const r of REFERENCE_INTERVALS.intervals){
   if(!SOURCED.has(k)) SOURCED.set(k,[]);
   SOURCED.get(k).push(r);
 }
-/** The adopted published interval for this analyte at this age, or null. */
-export function sourcedInterval(panel, analyteId, ageMonths){
+// ─── ACYLCARNITINE SAMPLE TYPE ───────────────────────────────
+// Acylcarnitine concentrations differ by matrix: long-chain species in plasma or
+// serum run roughly ten-fold below their dried-blood-spot values. The app's own
+// AC limits sit on the blood-spot scale, so they stay the default ("dbs").
+// "plasma" (plasma or serum) scores against the published serum intervals
+// where they cover the patient's age; a concentration with no published
+// plasma interval for that age is NOT scored (`noInterval`), rather than
+// judged against a blood-spot limit ten times too high. Ratios keep the app's
+// limits in both sample types.
+export const AC_MATRICES={
+  dbs:{label:"Dried blood spot"},
+  plasma:{label:"Plasma / serum"},
+};
+export const acMatrixOf=(covariates)=>covariates?.acMatrix==="plasma"?"plasma":"dbs";
+
+/** The adopted published interval for this analyte at this age (and AC sample type), or null. */
+export function sourcedInterval(panel, analyteId, ageMonths, matrix="dbs"){
   if(ageMonths===null||ageMonths===undefined) return null;
-  return SOURCED.get(`${panel}:${analyteId}`)?.find(r=>ageMonths>=r.ageLoMonths&&ageMonths<r.ageHiMonths)??null;
+  return SOURCED.get(`${panel}:${analyteId}`)?.find(r=>(!r.forMatrix||r.forMatrix===matrix)&&ageMonths>=r.ageLoMonths&&ageMonths<r.ageHiMonths)??null;
 }
 
 // Get age-adjusted lo/hi for a given analyte and panel: a sourced interval for
 // the patient's age where one is adopted, else the app's own age-band override,
 // else the analyte's default lo/hi.
-export function getAgeAdjustedLimits(analyte, panel, ageMonths){
-  const src=sourcedInterval(panel, analyte.id, ageMonths);
-  if(src) return {...analyte, lo:src.lo, hi:src.hi, refSource:{pmid:src.pmid, ageBand:src.ageBand}};
+export function getAgeAdjustedLimits(analyte, panel, ageMonths, matrix="dbs"){
+  const src=sourcedInterval(panel, analyte.id, ageMonths, matrix);
+  if(src) return {...analyte, lo:src.lo, hi:src.hi, refSource:{pmid:src.pmid, ageBand:src.ageBand, ...(src.forMatrix?{matrix:src.forMatrix}:{})}};
+  if(panel==="AC"&&matrix==="plasma"){
+    if(analyte.unit==="ratio") return analyte;
+    return {...analyte, noInterval:true};
+  }
   const group=getAgeGroup(ageMonths);
   const overrides=panel==="AC"?AGE_RANGES_AC[group]:AGE_RANGES[group];
   if(overrides&&overrides[analyte.id]){
@@ -151,6 +170,9 @@ export function covariateAdjustedLimits(analyteId, ageHours, birthWeightG){
 // order: (1) continuous covariate adjustment inside the neonatal window,
 // (2) discrete age-bin override, (3) the static adult range.
 export function resolveAnalyteLimits(analyteBase, panel, ageMonths, covariates){
+  const matrix=acMatrixOf(covariates);
+  // The CLIR covariate models were fitted on newborn blood spots: never for plasma AC.
+  if(panel==="AC"&&matrix==="plasma") return getAgeAdjustedLimits(analyteBase, panel, ageMonths, matrix);
   if(covariates){
     const cl=covariateAdjustedLimits(analyteBase.id, covariates.ageHours, covariates.birthWeightG);
     if(cl) return {...analyteBase, ...cl, covariateAdjusted:true};
@@ -173,7 +195,7 @@ export function parseDemoForCovariates(demo, ageStr){
     ageHours=ageMonths*30*24;
   }
   const birthWeightG=demo?.birthWeight?parseFloat(demo.birthWeight):null;
-  return {ageHours, birthWeightG: isNaN(birthWeightG)?null:birthWeightG, ageMonths};
+  return {ageHours, birthWeightG: isNaN(birthWeightG)?null:birthWeightG, ageMonths, acMatrix: demo?.acMatrix==="plasma"?"plasma":"dbs"};
 }
 
 // ─── EMPIRICAL SCALE ─────────────────────────────────────────────
@@ -281,7 +303,7 @@ export function analyteMatchScore(val,analyte,direction){
 
 export function scoreDisorder(disorder, values, activePanels, suppressionMap, learnedWeights, ageMonths=null, covariates=null){
   let earned=0, maxPoss=0, enteredW=0, activeW=0;
-  const supporting=[], missing=[], notRun=[], inert=[];
+  const supporting=[], missing=[], notRun=[], inert=[], noInterval=[];
   for(const sig of disorder.signature){
     const analyteBase=ANALYTE_MAP[sig.id]; if(!analyteBase) continue;
     // Apply covariate-adjusted (neonatal) or discrete age-adjusted reference limits if known
@@ -294,6 +316,8 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
     // Such markers are set aside here; data-integrity.test.js lists them so the
     // analyte gets a real lower limit (the data fix) and the list only shrinks.
     if(sig.direction==="low"&&!(analyte.lo>0)){inert.push({...sig,analyte});continue;}
+    // No published interval for this sample type and age: the value cannot be judged.
+    if(analyte.noInterval){if(activePanels.has(sig.panel))noInterval.push({...sig,analyte});continue;}
     if(!activePanels.has(sig.panel)){notRun.push({...sig,analyte});continue;}
     const lw=learnedWeights?.[disorder.id]?.[sig.id];
     const effectiveWeight=lw?lw.adjustedWeight:sig.weight;
@@ -312,7 +336,7 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
     // Likelihood model (likelihood.js): this marker's LR. A modifier that explains
     // an abnormal value (suppFactor < 1) scales down the evidence FOR the disorder
     // only; a normal value still counts against it in full.
-    const ev=markerEvidence({analyte,val,direction:sig.direction,weight:effectiveWeight,sens:sig.sens,spec:sig.spec});
+    const ev=markerEvidence({analyte,val,direction:sig.direction,weight:effectiveWeight,sens:sig.sens,spec:sig.spec,magnitude:sig.magnitude});
     const logLR=ev?(ev.logLR>0?ev.logLR*suppFactor:ev.logLR):0;
     const xl=sig.direction==="high"&&analyte.hi>0?val/analyte.hi:sig.direction==="low"&&analyte.lo>0?val/analyte.lo:null;
     supporting.push({...sig,analyte,val,matchScore:ms,rawMatchScore:rawMs,suppFactor,suppInfo:suppInfo??null,
@@ -333,6 +357,7 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
     negPoss+=ne.weight;
     const neBase=ANALYTE_MAP[ne.id]; if(!neBase) continue;
     const neAnalyte=resolveAnalyteLimits(neBase,ne.panel,ageMonths,covariates);
+    if(neAnalyte.noInterval){negPoss-=ne.weight;continue;}
     const raw=values[ne.panel]?.[ne.id];
     const val=(raw===""||raw==null)?null:parseFloat(raw);
     if(val===null||isNaN(val)) continue;
@@ -375,7 +400,9 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
     const raw=values[ne.panel]?.[ne.id];
     const val=(raw===""||raw==null)?null:parseFloat(raw);
     if(val===null||isNaN(val)) continue;
-    const e=mustBeNormalEvidence({analyte:resolveAnalyteLimits(neBase,ne.panel,ageMonths,covariates),val});
+    const neLim=resolveAnalyteLimits(neBase,ne.panel,ageMonths,covariates);
+    if(neLim.noInterval) continue;
+    const e=mustBeNormalEvidence({analyte:neLim,val});
     if(e.logLR<0){mustBeNormal.push({panel:ne.panel,id:ne.id,val,logLR:e.logLR});evItems.push({id:"!"+ne.id,logLR:e.logLR});}
   }
   const comb=combineEvidence(evItems);
@@ -384,7 +411,7 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
   return{...disorder,rawScore,legacyScore:finalScore,score:finalScore,intraCoverage:cov,
     logLR:comb.logLR,nInformative,mustBeNormal,
     negEarned,negPoss,concordantPanels:positivePanels.size,ceilingHit:!!ceilingHit,
-    supporting:supporting.sort((a,b)=>b.rawMatchScore-a.rawMatchScore),missing,notRun,inert};
+    supporting:supporting.sort((a,b)=>b.rawMatchScore-a.rawMatchScore),missing,notRun,inert,noInterval};
 }
 
 export function computeAcRatios(ac){
@@ -473,13 +500,13 @@ export const FAMILY_OF = Object.fromEntries(
 // `min` is the likelihood ratio of the leader over the next candidate.
 export const SEPARATION_LEVELS = [
   {min:100, label:"CLEAR LEAD",      cls:"text-emerald-800 bg-emerald-50 border-emerald-300",
-   note:"Explains the entered values at least 100× better than the next candidate outside its family. In the internal check every such leader was the right disorder (42 of 42 profiles)."},
+   note:"Explains the entered values at least 100× better than the next candidate outside its family. In the internal check every such leader was the right disorder (43 of 43 profiles)."},
   {min:10,  label:"LEADS",           cls:"text-emerald-700 bg-emerald-50 border-emerald-200",
    note:"Explains the entered values 10–100× better than the next candidate (25 of 26 correct in the internal check). On published patients with few values reported, a lead of this size was often wrong — see Methods & Validation."},
   {min:2,   label:"NARROW LEAD",     cls:"text-amber-700 bg-amber-50 border-amber-300",
    note:"Explains the entered values 2–10× better than the next candidate (7 of 8 correct in the internal check, far fewer on published patients). Treat the runner-up as a live alternative."},
   {min:0,   label:"CO-DIFFERENTIAL", cls:"text-slate-700 bg-slate-100 border-slate-300",
-   note:"Less than 2× ahead of the next candidate (23 of 44 correct in the internal check — a coin flip). The biochemistry entered does not separate them; both need to be pursued."},
+   note:"Less than 2× ahead of the next candidate (22 of 43 correct in the internal check — a coin flip). The biochemistry entered does not separate them; both need to be pursued."},
 ];
 export const SOLE_CANDIDATE = {label:"SOLE CANDIDATE", cls:"text-emerald-800 bg-emerald-50 border-emerald-300",
   note:"No other disorder is supported by the entered values."};

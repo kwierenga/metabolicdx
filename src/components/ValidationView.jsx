@@ -8,6 +8,9 @@ import results from "../validation/results.json";
 import RI from "../reference-intervals.json";
 import { LIKELIHOOD_ASSUMPTIONS as A } from "../likelihood.js";
 import { SEPARATION_LEVELS } from "../scoring.js";
+import { REVISED_AFTER_REVIEW } from "../validation/published.js";
+
+const REVISED = new Set(REVISED_AFTER_REVIEW.flatMap((r) => r.ids));
 
 const pct = (a, n) => (n ? `${Math.round((100 * a) / n)}%` : "—");
 
@@ -61,7 +64,8 @@ export default function ValidationView() {
   const S = results.sets;
   const pub = S.published;
   const adopted = RI.intervals.filter((i) => i.adopted);
-  const adoptedAnalytes = [...new Set(adopted.map((i) => i.analyteId))];
+  const adoptedAnalytes = [...new Set(adopted.filter((i) => i.panel === "PAA").map((i) => i.analyteId))];
+  const adoptedAC = [...new Set(adopted.filter((i) => i.panel === "AC").map((i) => i.analyteId))];
   const perSource = RI.sources.map((s) => {
     const rows = RI.intervals.filter((i) => i.pmid === s.pmid);
     const used = rows.filter((i) => i.adopted);
@@ -92,7 +96,7 @@ export default function ValidationView() {
           <tbody>
             <tr className="border-t border-slate-100"><td className="py-1.5 pr-3 font-semibold align-top w-48">Sensitivity</td><td className="py-1.5">How often a disorder shows a marker, taken from the marker's weight in the knowledge base: weight 3 → {A.sensitivityByWeight[3] * 100}%, weight 2 → {A.sensitivityByWeight[2] * 100}%, weight 1 → {A.sensitivityByWeight[1] * 100}%. Assumed.</td></tr>
             <tr className="border-t border-slate-100"><td className="py-1.5 pr-3 font-semibold align-top">Specificity</td><td className="py-1.5">The chance that someone without the disorder has a grossly abnormal value for another reason, by analyte class: pathognomonic {A.specificityFloor.pathognomonic * 100}%, specific {A.specificityFloor.specific * 100}%, ordinary {A.specificityFloor.ordinary * 100}%, non-specific {A.specificityFloor.nonspecific * 100}%. Assumed.</td></tr>
-            <tr className="border-t border-slate-100"><td className="py-1.5 pr-3 font-semibold align-top">Values in disease</td><td className="py-1.5">One generic shape for every marker: typically about {A.disease.high.typicalFold}× the upper limit (or one-{A.disease.low.typicalFold === 3 ? "third" : `${A.disease.low.typicalFold}th`} of the lower limit), and never less disease-like for being more extreme. Assumed; not fitted to any disorder, so the engine cannot tell a mild elevation typical of one disorder from a gross one typical of another.</td></tr>
+            <tr className="border-t border-slate-100"><td className="py-1.5 pr-3 font-semibold align-top">Values in disease</td><td className="py-1.5">One generic shape for every marker: typically about {A.disease.high.typicalFold}× the upper limit (or one-{A.disease.low.typicalFold === 3 ? "third" : `${A.disease.low.typicalFold}th`} of the lower limit), and never less disease-like for being more extreme. Assumed; not fitted to any disorder. The exception is a marker whose typical value in the disorder is published: it is scored against that value, and where the source gives an upper bound, a value far beyond it counts against the disorder. So far only homocysteine carries one (CBS: typically above 100 µmol/L; MAT I/III: mildly raised, at most about 60 µmol/L).</td></tr>
             <tr className="border-t border-slate-100"><td className="py-1.5 pr-3 font-semibold align-top">Values without disease</td><td className="py-1.5">Derived from the reference interval, with heavy tails. It is exactly as well sourced as the interval is — see below.</td></tr>
             <tr className="border-t border-slate-100"><td className="py-1.5 pr-3 font-semibold align-top">Birth prevalence</td><td className="py-1.5">Sourced for the disorders that show a prevalence chip; used only when "Weight by birth prevalence" is switched on.</td></tr>
           </tbody>
@@ -117,6 +121,7 @@ export default function ValidationView() {
           </tbody>
         </table>
         {pub && <p className="pt-1"><b>Read the first two rows as the real result.</b> On published patients the engine places the confirmed disorder first in {pct(pub.likelihood.first, pub.n)} of cases and within the first three in {pct(pub.likelihood.top3, pub.n)}. It is a list of candidates to consider, not a diagnosis.</p>}
+        {REVISED_AFTER_REVIEW.length > 0 && <div className="pt-1 text-amber-800"><p><b>Not an independent test for every disorder.</b> The entries below were corrected after their published patients had been examined. Each correction comes from a different paper, but the published results for these disorders (marked * in the table by disorder) now flatter the engine:</p><ul className="list-disc pl-5">{REVISED_AFTER_REVIEW.map((r) => <li key={r.ids.join()}>{r.ids.join(", ")} ({r.date}): {r.change}. Source: {r.source}.</li>)}</ul></div>}
       </Card>
 
       <Card title="Can the leader's lead be trusted?">
@@ -134,7 +139,7 @@ export default function ValidationView() {
             <tbody>
               {pub.byDisorder.map((d) => (
                 <tr key={d.id} className="border-t border-slate-100">
-                  <td className="py-1">{d.name ?? d.id}</td>
+                  <td className="py-1">{d.name ?? d.id}{REVISED.has(d.id) ? " *" : ""}</td>
                   <td className="py-1 px-2 text-right font-mono">{d.n}</td>
                   <td className="py-1 px-2 text-right font-mono">{d.core}</td>
                   <td className="py-1 px-2 text-right font-mono">{d.first}</td>
@@ -148,7 +153,7 @@ export default function ValidationView() {
       )}
 
       <Card title="Reference intervals">
-        <p>Most reference intervals in this tool are laboratory-convention values whose origin is not traced to a publication. {adopted.length > 0 && <>The exception: <b>{adoptedAnalytes.length} plasma amino acids</b> are scored against published intervals when the patient's age is known and falls in a covered band. Every adopted limit is stored with the table row it was read from.</>}</p>
+        <p>Most reference intervals in this tool are laboratory-convention values whose origin is not traced to a publication. {adopted.length > 0 && <>The exceptions: <b>{adoptedAnalytes.length} plasma amino acids</b> are scored against published intervals when the patient's age is known and falls in a covered band{adoptedAC.length > 0 && <>, and when the acylcarnitine sample type is set to plasma/serum, <b>{adoptedAC.length} acylcarnitines</b> are scored against published serum intervals for 0–6 years (from hospital outpatients, a weaker reference group). In that setting an acylcarnitine with no published interval for the patient's age is shown but not scored</>}. Every adopted limit is stored with the table row it was read from.</>}</p>
         <table className="w-full text-xs">
           <thead><tr className="text-left text-slate-400"><th className="font-semibold py-1">Source</th><th className="font-semibold text-right px-2">Intervals read</th><th className="font-semibold text-right px-2">Used for scoring</th></tr></thead>
           <tbody>
@@ -166,7 +171,7 @@ export default function ValidationView() {
             ))}
           </tbody>
         </table>
-        <p><b>Not sourced:</b> every urine organic acid and acylglycine, the carnitine fractions, guanidinoacetate and creatine, all acylcarnitines, and every amino acid outside 28 days–12 years. The papers that hold age-banded values for these are not open access and were not read. Use your own laboratory's intervals where they differ.</p>
+        <p><b>Not sourced:</b> every urine organic acid and acylglycine, the carnitine fractions, guanidinoacetate and creatine, the blood-spot acylcarnitine limits, plasma acylcarnitines after age 6 or outside the {adoptedAC.length} species above, and every amino acid outside 28 days–12 years. The papers that hold age-banded values for these are not open access and were not read. Use your own laboratory's intervals where they differ.</p>
       </Card>
     </div>
   );

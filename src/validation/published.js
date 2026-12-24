@@ -31,5 +31,21 @@ export function caseToValues(c) {
     values[v.panel][v.analyteId] = String(v.value);
     used++;
   }
-  return { values, used, ageMonths: c.ageMonths ?? parsePrintedAge(c.age) };
+  // Acylcarnitines are scored on the sample type the paper reported.
+  const acPlasma = (c.values || []).some((v) => v.panel === "AC" && /plasma|serum/i.test(v.matrix ?? ""));
+  return { values, used, ageMonths: c.ageMonths ?? parsePrintedAge(c.age), covariates: { acMatrix: acPlasma ? "plasma" : "dbs" } };
 }
+
+// Disorders whose knowledge-base entry was revised AFTER their published cases
+// had been examined. Each revision was taken from a source that is not one of
+// those cases' own papers, but the decision to look was prompted by the cases,
+// so their rows on the Methods & Validation screen are no longer an independent
+// test. Shown there with this note; add to it whenever that happens again.
+export const REVISED_AFTER_REVIEW = [
+  { ids: ["PCDEF"], date: "2026-12-24",
+    change: "glutamine LOW (was high); citrulline, proline and lysine added; alanine weight 2",
+    source: "Marin-Valencia 2010, PMID 20598931 (Table 1)" },
+  { ids: ["MAT1A", "CBS"], date: "2026-12-24",
+    change: "homocysteine magnitude: mildly raised (≤ ~60 µmol/L) in MAT1A, typically > 100 µmol/L in CBS",
+    source: "Chien 2015, PMID 26289392 (a survey that pools earlier reports; it cites Stabler 2002, whose first author is a co-author, so its data may include patients in this set); Morris 2017, PMID 27778219" },
+];

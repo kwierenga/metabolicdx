@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 import RI from "../reference-intervals.json";
 import { ANALYTE_MAP, PANEL_ANALYTES } from "../analytes.js";
-import { getAgeAdjustedLimits, resolveAnalyteLimits, sourcedInterval } from "../scoring.js";
+import { getAgeAdjustedLimits, resolveAnalyteLimits, sourcedInterval, runAnalysis, initValues } from "../scoring.js";
 
 const squash = (s) => String(s).replace(/\s+/g, " ").trim();
 
@@ -41,9 +41,14 @@ describe("the interval table", () => {
     for (const r of RI.intervals) if (!r.adopted) expect(String(r.notAdopted ?? "").length, `${r.analyteId} ${r.ageBand}`).toBeGreaterThan(10);
   });
 
-  it("adopts only plasma intervals, and at most one per analyte and age", () => {
+  it("adopts only plasma intervals (serum only for the plasma/serum AC setting), and at most one per analyte and age", () => {
     const adopted = RI.intervals.filter((r) => r.adopted);
-    for (const r of adopted) expect(String(r.matrix).toLowerCase(), `${r.analyteId} ${r.ageBand}`).toContain("plasma");
+    for (const r of adopted) {
+      const m = String(r.matrix).toLowerCase();
+      if (r.forMatrix === "plasma") expect(m, `${r.analyteId} ${r.ageBand}`).toMatch(/plasma|serum/);
+      else expect(m, `${r.analyteId} ${r.ageBand}`).toContain("plasma");
+      expect(m).not.toContain("blood spot");
+    }
     const by = {};
     for (const r of adopted) (by[`${r.panel}:${r.analyteId}`] ??= []).push(r);
     for (const [k, rows] of Object.entries(by)) {
@@ -79,5 +84,29 @@ describe("how the scorer uses it", () => {
       const got = sourcedInterval(r.panel, r.analyteId, mid);
       if (got) expect(got.adopted, `${r.analyteId} ${r.ageBand}`).toBe(true);   // a different, adopted row may cover the same age
     }
+  });
+});
+
+describe("acylcarnitine sample type", () => {
+  const C16 = ANALYTE_MAP.C16;
+  it("keeps the blood-spot limits unless plasma/serum is chosen", () => {
+    expect(resolveAnalyteLimits(C16, "AC", 36, { acMatrix: "dbs" }).hi).toBe(C16.hi);
+    expect(resolveAnalyteLimits(C16, "AC", 36, null).hi).toBe(C16.hi);
+  });
+  it("uses the published serum interval for plasma/serum inside its age band", () => {
+    const lim = resolveAnalyteLimits(C16, "AC", 36, { acMatrix: "plasma" });
+    expect(lim.hi).toBeLessThan(C16.hi / 5);
+    expect(lim.refSource.pmid).toBe("41897644");
+  });
+  it("does not score a plasma concentration it has no interval for, rather than borrow a blood-spot limit", () => {
+    expect(resolveAnalyteLimits(C16, "AC", 240, { acMatrix: "plasma" }).noInterval).toBe(true);
+    expect(resolveAnalyteLimits(C16, "AC", null, { acMatrix: "plasma" }).noInterval).toBe(true);
+    const v = initValues(); v.AC.C4 = "5";
+    const scad = runAnalysis(v, [], null, null, 240, { acMatrix: "plasma" }).results.find((r) => r.id === "SCAD");
+    expect(scad?.score ?? 0).toBe(0);
+  });
+  it("never applies the newborn blood-spot covariate model to plasma", () => {
+    const lim = resolveAnalyteLimits(ANALYTE_MAP.C3, "AC", 0.1, { acMatrix: "plasma", ageHours: 48, birthWeightG: 3200 });
+    expect(lim.covariateAdjusted).toBeUndefined();
   });
 });

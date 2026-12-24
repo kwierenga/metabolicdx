@@ -22,7 +22,7 @@ import {
 import { CLINICAL_CONTEXTS, MODIFIERS, MODIFIER_GROUPS, MODIFIER_MAP } from "./modifiers.js";
 import {
   computeCovariateZscore, computeLearnedWeights, countAbnormal, countEntered,
-  getAgeGroup, sourcedInterval, normalizeValues, parseAgeMonths, parseDemoForCovariates, rankByPosterior, runAnalysis,
+  getAgeGroup, sourcedInterval, normalizeValues, AC_MATRICES, resolveAnalyteLimits, parseAgeMonths, parseDemoForCovariates, rankByPosterior, runAnalysis,
   formatLeadRatio, formatLR,
 } from "./scoring.js";
 import { detectArtifactSignals, diagnosticRatioFlags, runQcChecks } from "./qc.js";
@@ -316,7 +316,8 @@ function DropZone({onFile,busy}){
 // ─── VALUE CELL ──────────────────────────────────────────────
 function ValueCell({analyte,value,onChange,highlighted}){
   const v=parseFloat(value);
-  const hi=!isNaN(v)&&v>analyte.hi, lo=!isNaN(v)&&analyte.lo>0&&v<analyte.lo;
+  const none=!!analyte.noInterval;
+  const hi=!none&&!isNaN(v)&&v>analyte.hi, lo=!none&&!isNaN(v)&&analyte.lo>0&&v<analyte.lo;
   const hasVal=!isNaN(v)&&value!=="";
   const inputId=`val-${analyte.id}`;
   return(
@@ -330,7 +331,9 @@ function ValueCell({analyte,value,onChange,highlighted}){
         className={`w-full rounded-lg border px-2 py-1.5 text-sm outline-none transition-colors
           ${hi?"border-rose-300 bg-rose-50 text-rose-700":lo?"border-sky-300 bg-sky-50 text-sky-700":"border-slate-200 bg-slate-50 focus:border-blue-400 focus:bg-white text-slate-800"}`}/>
       <div id={`${inputId}-ref`} className="flex justify-between mt-1 text-[9px] text-slate-300">
-        <span className="font-mono">{analyte.lo>0?`${analyte.lo}–${analyte.hi}`:`≤${analyte.hi}`} <span className="not-italic">{analyte.unit}</span></span>
+        {none
+          ?<span title="No published plasma/serum interval for this age: the value is shown but not scored">no plasma interval</span>
+          :<span className="font-mono" title={analyte.refSource?`Published interval, ${analyte.refSource.ageBand} (PMID ${analyte.refSource.pmid})`:undefined}>{analyte.lo>0?`${analyte.lo}–${analyte.hi}`:`≤${analyte.hi}`} <span className="not-italic">{analyte.unit}</span>{analyte.refSource&&<span className="text-emerald-500"> ●</span>}</span>}
         {hi&&<span className="text-rose-500 font-black" aria-label={`high, ${(v/analyte.hi).toFixed(1)} times the upper limit`}>H ↑{(v/analyte.hi).toFixed(1)}×</span>}
         {lo&&<span className="text-sky-500 font-black" aria-label={`low, ${(v/analyte.lo).toFixed(2)} of the lower limit`}>L ↓{(v/analyte.lo).toFixed(2)}×</span>}
       </div>
@@ -626,6 +629,14 @@ function ResultCard({result,rank}){
               <div className="text-[10px] uppercase tracking-widest font-bold text-slate-300 mb-1">Panel Not Performed</div>
               <div className="flex flex-wrap gap-1">
                 {result.notRun.map((m,i)=><span key={i} className="text-[11px] px-1.5 py-0.5 bg-slate-50 border border-slate-200 rounded text-slate-400">{m.analyte.name}<span className="text-[9px] ml-1 text-slate-300">({m.panel})</span>{m.weight===3&&<span className="ml-0.5 text-slate-300">★</span>}</span>)}
+              </div>
+            </div>
+          )}
+          {result.noInterval?.length>0&&(
+            <div>
+              <div className="text-[10px] uppercase tracking-widest font-bold text-slate-300 mb-1">Not scored — no published plasma interval for this age</div>
+              <div className="flex flex-wrap gap-1">
+                {result.noInterval.map((m,i)=><span key={i} className="text-[11px] px-1.5 py-0.5 bg-slate-50 border border-dashed border-slate-300 rounded text-slate-400">{m.analyte.name}</span>)}
               </div>
             </div>
           )}
@@ -1716,7 +1727,7 @@ th{background:#f0f0f0;font-weight:700;color:#333;-webkit-print-color-adjust:exac
 }
 
 function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers, knownDxId,
-                    results, reviewer, narrative, confirmedDxId, demo, scoredWith}){
+                    results, reviewer, narrative, confirmedDxId, demo, scoredWith, limitsFor=(a)=>a}){
   // The stamp names the catalogue and engine that PRODUCED these results, which
   // is not necessarily the running build — a case re-opened months later keeps
   // its original scores until re-analysed.
@@ -1790,7 +1801,7 @@ function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers,
             if(!entered.length) return null;
             return(
               <div key={panelId} className="mb-4">
-                <div className="text-xs font-bold text-slate-600 mb-1.5">{panelNames[panelId]}</div>
+                <div className="text-xs font-bold text-slate-600 mb-1.5">{panelNames[panelId]}{panelId==="AC"&&<span className="font-normal text-slate-400"> — {AC_MATRICES[demo?.acMatrix==="plasma"?"plasma":"dbs"].label}</span>}</div>
                 <table className="w-full text-xs border-collapse">
                   <thead>
                     <tr className="bg-slate-50">
@@ -1801,9 +1812,10 @@ function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers,
                     </tr>
                   </thead>
                   <tbody>
-                    {entered.map(a=>{
+                    {entered.map(a0=>{
+                      const a=limitsFor(a0,panelId);
                       const v=parseFloat(values[panelId][a.id]);
-                      const hi=!isNaN(v)&&v>a.hi, lo=!isNaN(v)&&a.lo>0&&v<a.lo;
+                      const hi=!a.noInterval&&!isNaN(v)&&v>a.hi, lo=!a.noInterval&&!isNaN(v)&&a.lo>0&&v<a.lo;
                       return(
                         <tr key={a.id} className={hi||lo?"bg-rose-50":"even:bg-slate-50/50"}>
                           <td className="px-2 py-1 border border-slate-100 text-slate-700">{a.name}</td>
@@ -1815,7 +1827,7 @@ function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers,
                             {lo&&<span className="text-[10px] font-black text-sky-600">L</span>}
                           </td>
                           <td className="px-2 py-1 border border-slate-100 text-right text-slate-400 font-mono">
-                            {a.lo>0?`${a.lo}–${a.hi}`:`≤${a.hi}`} {a.unit}
+                            {a.noInterval?"no plasma interval":<>{a.lo>0?`${a.lo}–${a.hi}`:`≤${a.hi}`} {a.unit}</>}
                           </td>
                         </tr>
                       );
@@ -2222,6 +2234,9 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
     finally{setExtractBusy(false);}
   };
 
+  // The limits the engine scores against, for display: age- and sample-type-
+  // specific (no neonatal covariate model — that one needs hours and weight).
+  const limitsFor=(a,panelId)=>resolveAnalyteLimits(a,panelId,parseAgeMonths(demo,age),{acMatrix:demo.acMatrix});
   const analyze=()=>{
     const am=parseAgeMonths(demo,age);
     const cov=parseDemoForCovariates(demo,age);
@@ -2539,7 +2554,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
             <div className="flex gap-0.5 border-b border-slate-200" role="tablist" aria-label="Panels">
               {PANELS.map(p=>{
                 const cnt=Object.values(values[p.id]).filter(v=>v!=="").length;
-                const abn=p.analytes.filter(a=>{const v=parseFloat(values[p.id][a.id]);return !isNaN(v)&&(v>a.hi||(a.lo>0&&v<a.lo));}).length;
+                const abn=p.analytes.filter(a0=>{const a=limitsFor(a0,p.id);const v=parseFloat(values[p.id][a0.id]);return !a.noInterval&&!isNaN(v)&&(v>a.hi||(a.lo>0&&v<a.lo));}).length;
                 return(
                   <button key={p.id} role="tab" aria-selected={panel===p.id} onClick={()=>setPanel(p.id)}
                     className={`px-4 py-2 text-xs font-semibold transition-colors border-b-2 -mb-px
@@ -2549,10 +2564,24 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
                 );
               })}
             </div>
+            {panel==="AC"&&(
+              <div className="flex flex-wrap items-center gap-2 text-xs" role="radiogroup" aria-label="Acylcarnitine sample type">
+                <span className="font-semibold text-slate-600">Sample type:</span>
+                {Object.entries(AC_MATRICES).map(([k,m])=>(
+                  <label key={k} className={`px-2.5 py-1 rounded-lg border cursor-pointer ${(demo.acMatrix||"dbs")===k?"border-slate-700 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:bg-slate-50"}`}>
+                    <input type="radio" name="acMatrix" className="sr-only" checked={(demo.acMatrix||"dbs")===k}
+                      onChange={()=>{setDemo(p=>({...p,acMatrix:k}));setResults(null);}}/>{m.label}
+                  </label>
+                ))}
+                <span className="text-[11px] text-slate-400">{(demo.acMatrix||"dbs")==="plasma"
+                  ?"Scored against published serum intervals (0–6 years). Species without one for this age are shown but not scored."
+                  :"Limits on the blood-spot scale (laboratory convention, not traced to a publication)."}</span>
+              </div>
+            )}
             {PANELS.filter(p=>p.id===panel).map(p=>(
               <div key={p.id} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8 gap-3">
                 {p.analytes.map(a=>(
-                  <ValueCell key={a.id} analyte={a} value={values[p.id][a.id]}
+                  <ValueCell key={a.id} analyte={limitsFor(a,p.id)} value={values[p.id][a.id]}
                     onChange={(id,v)=>onChange(p.id,id,v)} highlighted={hits.has(a.id)}/>
                 ))}
               </div>
@@ -2935,6 +2964,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
             confirmedDxId={confirmedDxId}
             demo={demo}
             scoredWith={scoredWith}
+            limitsFor={limitsFor}
           />
         )}
       </div>

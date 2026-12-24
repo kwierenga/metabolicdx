@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-24",
  "sources": [
   {
    "pmid": "40469518",
@@ -2617,8 +2617,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C0 | µmol/L | 13.37–28.83"
   },
   {
@@ -2634,8 +2634,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C2 | µmol/L | 3.06–14.08"
   },
   {
@@ -2651,8 +2651,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C3 | µmol/L | 0.160–0.615"
   },
   {
@@ -2668,8 +2668,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C4 | µmol/L | 0.071–0.288"
   },
   {
@@ -2685,8 +2685,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C5 | µmol/L | 0.035–0.163"
   },
   {
@@ -2702,8 +2702,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C5:1 | µmol/L | 0.002–0.015"
   },
   {
@@ -2719,8 +2719,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C5OH | µmol/L | 0.011–0.041"
   },
   {
@@ -2736,8 +2736,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C5DC | µmol/L | 0.008–0.028"
   },
   {
@@ -2753,8 +2753,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C6 | µmol/L | 0.003–0.043"
   },
   {
@@ -2770,8 +2770,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C8 | µmol/L | 0.014–0.167"
   },
   {
@@ -2787,8 +2787,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C10 | µmol/L | 0.023–0.353"
   },
   {
@@ -2804,8 +2804,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C12 | µmol/L | 0.007–0.110"
   },
   {
@@ -2821,8 +2821,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C14 | µmol/L | 0.005–0.039"
   },
   {
@@ -2838,8 +2838,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C14:1 | µmol/L | 0.008–0.130"
   },
   {
@@ -2855,8 +2855,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C16 | µmol/L | 0.040–0.126"
   },
   {
@@ -2872,8 +2872,8 @@
    "unit": "µmol/L",
    "matrix": "serum",
    "n": "296",
-   "adopted": false,
-   "notAdopted": "serum, hospital outpatients, one 0–6 y band; comparison only",
+   "adopted": true,
+   "forMatrix": "plasma",
    "quote": "AC_C18 | µmol/L | 0.011–0.038"
   },
   {

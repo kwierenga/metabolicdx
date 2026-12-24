@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-24",
  "engineVersion": "2026.12",
- "kbVersion": "2026.11",
+ "kbVersion": "2026.12",
  "sets": {
   "textbook": {
    "n": 23,
@@ -55,9 +55,9 @@
     "mrr": 0.866
    },
    "legacy": {
-    "first": 82,
-    "top3": 108,
-    "mrr": 0.832
+    "first": 81,
+    "top3": 107,
+    "mrr": 0.825
    },
    "bands": [
     {
@@ -68,8 +68,8 @@
     {
      "label": "CLEAR LEAD",
      "min": 100,
-     "n": 33,
-     "correct": 33
+     "n": 34,
+     "correct": 34
     },
     {
      "label": "LEADS",
@@ -86,22 +86,22 @@
     {
      "label": "CO-DIFFERENTIAL",
      "min": 0,
-     "n": 42,
-     "correct": 21
+     "n": 41,
+     "correct": 20
     }
    ]
   },
   "published": {
    "n": 73,
    "likelihood": {
-    "first": 14,
-    "top3": 38,
-    "mrr": 0.377
+    "first": 30,
+    "top3": 36,
+    "mrr": 0.499
    },
    "legacy": {
-    "first": 19,
-    "top3": 25,
-    "mrr": 0.353
+    "first": 17,
+    "top3": 29,
+    "mrr": 0.36
    },
    "bands": [
     {
@@ -112,30 +112,30 @@
     {
      "label": "CLEAR LEAD",
      "min": 100,
-     "n": 0,
-     "correct": 0
+     "n": 2,
+     "correct": 2
     },
     {
      "label": "LEADS",
      "min": 10,
-     "n": 4,
-     "correct": 0
+     "n": 11,
+     "correct": 7
     },
     {
      "label": "NARROW LEAD",
      "min": 2,
-     "n": 22,
-     "correct": 2
+     "n": 16,
+     "correct": 9
     },
     {
      "label": "CO-DIFFERENTIAL",
      "min": 0,
-     "n": 39,
+     "n": 38,
      "correct": 11
     },
     {
      "label": "no candidate",
-     "n": 7,
+     "n": 5,
      "correct": 0
     }
    ],
@@ -160,7 +160,7 @@
      "id": "CAVA",
      "name": "Carbonic anhydrase VA deficiency",
      "n": 14,
-     "first": 1,
+     "first": 5,
      "top3": 7,
      "core": 13
     },
@@ -217,7 +217,7 @@
      "name": "Methionine adenosyltransferase I/III def. (MAT1A)",
      "n": 11,
      "first": 6,
-     "top3": 11,
+     "top3": 6,
      "core": 11
     },
     {
@@ -264,7 +264,7 @@
      "id": "PCDEF",
      "name": "Pyruvate carboxylase deficiency",
      "n": 9,
-     "first": 1,
+     "first": 9,
      "top3": 9,
      "core": 9
     },
@@ -272,8 +272,8 @@
      "id": "SCAD",
      "name": "SCAD deficiency",
      "n": 11,
-     "first": 4,
-     "top3": 6,
+     "first": 8,
+     "top3": 9,
      "core": 11
     }
    ],
@@ -347,10 +347,10 @@
      "label": "CAVA · PMID 26913920 · Patient 10",
      "truth": "CAVA",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "PCDEF",
       "CAVA",
+      "PCDEF",
       "PA"
      ]
     },
@@ -358,7 +358,7 @@
      "label": "CAVA · PMID 26913920 · Patient 11",
      "truth": "CAVA",
      "core": true,
-     "rank": 11,
+     "rank": 12,
      "top": [
       "CITR2",
       "ASA_AC",
@@ -369,11 +369,11 @@
      "label": "CAVA · PMID 26913920 · Patient 12",
      "truth": "CAVA",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "PCDEF",
       "CAVA",
-      "PA"
+      "PA",
+      "OTC"
      ]
     },
     {
@@ -394,30 +394,30 @@
      "rank": 1,
      "top": [
       "CAVA",
-      "PCDEF",
-      "PA"
+      "PA",
+      "MMA"
      ]
     },
     {
      "label": "CAVA · PMID 26913920 · Patient 2",
      "truth": "CAVA",
      "core": true,
-     "rank": 3,
+     "rank": 4,
      "top": [
       "PA",
       "MMA",
-      "CAVA"
+      "PCDEF"
      ]
     },
     {
      "label": "CAVA · PMID 26913920 · Patient 3",
      "truth": "CAVA",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "PCDEF",
       "CAVA",
-      "FBP1"
+      "FBP1",
+      "PCDEF"
      ]
     },
     {
@@ -439,29 +439,29 @@
      "top": [
       "PA",
       "MCD",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "CAVA · PMID 26913920 · Patient 6",
      "truth": "CAVA",
      "core": true,
-     "rank": 4,
+     "rank": 3,
      "top": [
       "PA",
-      "PCDEF",
-      "FBP1"
+      "FBP1",
+      "CAVA"
      ]
     },
     {
      "label": "CAVA · PMID 26913920 · Patient 7",
      "truth": "CAVA",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "PCDEF",
       "CAVA",
-      "OTC"
+      "OTC",
+      "CPS1"
      ]
     },
     {
@@ -472,7 +472,7 @@
      "top": [
       "PA",
       "CAVA",
-      "PCDEF"
+      "OTC"
      ]
     },
     {
@@ -481,9 +481,9 @@
      "core": true,
      "rank": 6,
      "top": [
+      "PCDEF",
       "PA",
-      "MMA",
-      "PCDEF"
+      "MMA"
      ]
     },
     {
@@ -536,9 +536,9 @@
      "core": false,
      "rank": 0,
      "top": [
-      "OTC",
-      "CPS1",
-      "NAGS"
+      "SCAD",
+      "GA2",
+      "IBD"
      ]
     },
     {
@@ -621,10 +621,10 @@
      "label": "MAT1A · PMID 12145770 · Mr C (printed \"Mr C6,7,13\")",
      "truth": "MAT1A",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "CBS",
       "MAT1A",
+      "CBS",
       "AHCY"
      ]
     },
@@ -632,54 +632,54 @@
      "label": "MAT1A · PMID 12145770 · Patient 10 (printed \"109,11\")",
      "truth": "MAT1A",
      "core": true,
-     "rank": 1,
+     "rank": 5,
      "top": [
-      "MAT1A",
       "AHCY",
-      "GNMT"
+      "GNMT",
+      "TYR1"
      ]
     },
     {
      "label": "MAT1A · PMID 12145770 · Patient 11 (printed \"119,11\")",
      "truth": "MAT1A",
      "core": true,
-     "rank": 1,
+     "rank": 5,
      "top": [
-      "MAT1A",
       "AHCY",
-      "GNMT"
+      "GNMT",
+      "TYR1"
      ]
     },
     {
      "label": "MAT1A · PMID 12145770 · Patient 14 (printed \"142,9\")",
      "truth": "MAT1A",
      "core": true,
-     "rank": 1,
+     "rank": 5,
      "top": [
-      "MAT1A",
       "AHCY",
-      "GNMT"
+      "GNMT",
+      "TYR1"
      ]
     },
     {
      "label": "MAT1A · PMID 12145770 · Patient 2 (printed \"29,10\")",
      "truth": "MAT1A",
      "core": true,
-     "rank": 1,
+     "rank": 5,
      "top": [
-      "MAT1A",
       "AHCY",
-      "GNMT"
+      "GNMT",
+      "TYR1"
      ]
     },
     {
      "label": "MAT1A · PMID 12145770 · Patient 3 (printed \"39,11\")",
      "truth": "MAT1A",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "CBS",
       "MAT1A",
+      "CBS",
       "AHCY"
      ]
     },
@@ -698,37 +698,15 @@
      "label": "MAT1A · PMID 12145770 · Patient 7 (printed \"72,9\" in Table 1)",
      "truth": "MAT1A",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "MAT1A",
       "CBS",
-      "TCN2",
-      "MAT1A"
+      "TCN2"
      ]
     },
     {
      "label": "MAT1A · PMID 12145770 · Patient 9 (printed \"99,11\")",
-     "truth": "MAT1A",
-     "core": true,
-     "rank": 2,
-     "top": [
-      "CBS",
-      "MAT1A",
-      "AHCY"
-     ]
-    },
-    {
-     "label": "MAT1A · PMID 12145770 · Patient C (printed \"Patient C8,11\")",
-     "truth": "MAT1A",
-     "core": true,
-     "rank": 2,
-     "top": [
-      "CBS",
-      "MAT1A",
-      "AHCY"
-     ]
-    },
-    {
-     "label": "MAT1A · PMID 12145770 · Patient C 11-5 (printed \"C 11-512\")",
      "truth": "MAT1A",
      "core": true,
      "rank": 1,
@@ -736,6 +714,28 @@
       "MAT1A",
       "AHCY",
       "GNMT"
+     ]
+    },
+    {
+     "label": "MAT1A · PMID 12145770 · Patient C (printed \"Patient C8,11\")",
+     "truth": "MAT1A",
+     "core": true,
+     "rank": 1,
+     "top": [
+      "MAT1A",
+      "CBS",
+      "AHCY"
+     ]
+    },
+    {
+     "label": "MAT1A · PMID 12145770 · Patient C 11-5 (printed \"C 11-512\")",
+     "truth": "MAT1A",
+     "core": true,
+     "rank": 5,
+     "top": [
+      "AHCY",
+      "GNMT",
+      "TYR1"
      ]
     },
     {
@@ -852,43 +852,43 @@
      "label": "PCDEF · PMID 16278852 · Patient 1",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "PCDEF · PMID 16278852 · Patient 2",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "PCDEF · PMID 16278852 · Patient 3",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "PCDEF · PMID 16278852 · Patient 4",
      "truth": "PCDEF",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "GSD1A",
       "PCDEF",
+      "GSD1A",
       "FBP1"
      ]
     },
@@ -896,44 +896,44 @@
      "label": "PCDEF · PMID 16278852 · Patient 5",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "PCDEF · PMID 16278852 · Patient 6",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "PCDEF · PMID 16278852 · Patient 7",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
      "label": "PCDEF · PMID 16278852 · Patient 8",
      "truth": "PCDEF",
      "core": true,
-     "rank": 3,
+     "rank": 1,
      "top": [
+      "PCDEF",
       "GSD1A",
-      "FBP1",
-      "PCDEF"
+      "FBP1"
      ]
     },
     {
@@ -951,11 +951,11 @@
      "label": "SCAD · PMID 16926354 · Patient 16",
      "truth": "SCAD",
      "core": true,
-     "rank": 2,
+     "rank": 3,
      "top": [
       "ETHE1D",
-      "SCAD",
-      "GA2"
+      "GA2",
+      "SCAD"
      ]
     },
     {
@@ -1002,17 +1002,21 @@
      "label": "SCAD · PMID 16926354 · Patient 28",
      "truth": "SCAD",
      "core": true,
-     "rank": 0,
-     "top": []
+     "rank": 1,
+     "top": [
+      "SCAD",
+      "GA2",
+      "IBD"
+     ]
     },
     {
      "label": "SCAD · PMID 16926354 · Patient 29",
      "truth": "SCAD",
      "core": true,
-     "rank": 4,
+     "rank": 1,
      "top": [
+      "SCAD",
       "ETHE1D",
-      "RFVT",
       "GA2"
      ]
     },
@@ -1027,10 +1031,10 @@
      "label": "SCAD · PMID 16926354 · Patient 31",
      "truth": "SCAD",
      "core": true,
-     "rank": 2,
+     "rank": 1,
      "top": [
-      "ETHE1D",
       "SCAD",
+      "ETHE1D",
       "GA2"
      ]
     },
@@ -1049,22 +1053,26 @@
      "label": "SCAD · PMID 16926354 · Patient 9",
      "truth": "SCAD",
      "core": true,
-     "rank": 0,
-     "top": []
+     "rank": 1,
+     "top": [
+      "SCAD",
+      "GA2",
+      "IBD"
+     ]
     }
    ]
   },
   "publishedCore": {
    "n": 55,
    "likelihood": {
-    "first": 14,
-    "top3": 37,
-    "mrr": 0.474
+    "first": 30,
+    "top3": 35,
+    "mrr": 0.636
    },
    "legacy": {
-    "first": 19,
-    "top3": 25,
-    "mrr": 0.445
+    "first": 17,
+    "top3": 29,
+    "mrr": 0.454
    },
    "bands": [
     {
@@ -1075,30 +1083,30 @@
     {
      "label": "CLEAR LEAD",
      "min": 100,
-     "n": 0,
-     "correct": 0
+     "n": 2,
+     "correct": 2
     },
     {
      "label": "LEADS",
      "min": 10,
-     "n": 2,
-     "correct": 0
+     "n": 9,
+     "correct": 7
     },
     {
      "label": "NARROW LEAD",
      "min": 2,
-     "n": 19,
-     "correct": 2
+     "n": 13,
+     "correct": 9
     },
     {
      "label": "CO-DIFFERENTIAL",
      "min": 0,
-     "n": 27,
+     "n": 26,
      "correct": 11
     },
     {
      "label": "no candidate",
-     "n": 6,
+     "n": 4,
      "correct": 0
     }
    ]
@@ -1111,9 +1119,9 @@
     "mrr": 0.888
    },
    "legacy": {
-    "first": 98,
-    "top3": 129,
-    "mrr": 0.829
+    "first": 97,
+    "top3": 128,
+    "mrr": 0.823
    },
    "bands": [
     {
@@ -1124,8 +1132,8 @@
     {
      "label": "CLEAR LEAD",
      "min": 100,
-     "n": 42,
-     "correct": 42
+     "n": 43,
+     "correct": 43
     },
     {
      "label": "LEADS",
@@ -1142,8 +1150,8 @@
     {
      "label": "CO-DIFFERENTIAL",
      "min": 0,
-     "n": 44,
-     "correct": 23
+     "n": 43,
+     "correct": 22
     }
    ]
   }

@@ -32,8 +32,13 @@ const squash = (s) => String(s).replace(/\s+/g, " ").trim();
 //     before centrifugation, and the pattern (low Arg and Gln, high Orn, Glu
 //     and Asp) is what arginase and glutamine deamidation in a standing sample
 //     produce.
-// Nothing else is adopted: the serum acylcarnitine source has one 0–6 y band
-// from hospital outpatients, the dried-blood-spot source is a different matrix,
+// Serum acylcarnitines (Ueyanagi 2026) are adopted ONLY for a plasma/serum
+// acylcarnitine panel (forMatrix "plasma", chosen by the user on the AC tab):
+// one 0–6 y band from hospital outpatients, which is a weaker reference
+// population than Wen's, but the only serum/plasma source read. Decided
+// 2026-12-24 when the user asked for both blood-spot and plasma scoring.
+// Nothing else is adopted: the dried-blood-spot source covers only a few
+// analytes (the app's own AC limits already sit on the blood-spot scale),
 // the ammonia source covers hospitalised neonates in their first week only, and
 // the homocysteine source is an indirect immunoassay study.
 const PREANALYTICAL = new Set(["Arg", "Orn", "Glu", "Gln", "Asp"]);
@@ -43,7 +48,7 @@ function adoption(row) {
     if (row.ageHiMonths <= 1) return { adopted: false, why: "neonatal band not adopted on a single source" };
     return { adopted: true };
   }
-  if (row.pmid === "41897644") return { adopted: false, why: "serum, hospital outpatients, one 0–6 y band; comparison only" };
+  if (row.pmid === "41897644") return { adopted: true, forMatrix: "plasma" };
   if (row.pmid === "37841769") return { adopted: false, why: "dried blood spot, not plasma" };
   if (row.pmid === "32445380") return { adopted: false, why: "hospitalised neonates, first week of life only" };
   if (row.pmid === "18503765") return { adopted: false, why: "indirect study of hospital patients by immunoassay" };
@@ -71,7 +76,8 @@ for (const r of j.intervals) {
   const ad = adoption(r);
   out.intervals.push({ panel: r.panel, analyteId: r.analyteId, pmid: String(r.pmid), ageBand: r.ageBand,
     ageLoMonths: r.ageLoMonths, ageHiMonths: r.ageHiMonths, sex: r.sex ?? "both", lo, hi, unit: a.unit,
-    matrix: r.matrix ?? null, n: r.n ?? null, adopted: ad.adopted, ...(ad.adopted ? {} : { notAdopted: ad.why }), quote: r.quote });
+    matrix: r.matrix ?? null, n: r.n ?? null, adopted: ad.adopted, ...(ad.forMatrix ? { forMatrix: ad.forMatrix } : {}),
+    ...(ad.adopted ? {} : { notAdopted: ad.why }), quote: r.quote });
 }
 const used = new Set(out.intervals.map((i) => i.pmid));
 out.sources = j.sources.filter((s) => used.has(String(s.pmid))).map((s) => ({ pmid: String(s.pmid), citation: s.citation, doi: s.doi ?? null,

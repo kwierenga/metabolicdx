@@ -163,3 +163,30 @@ describe("what the form of the model buys", () => {
     expect(r.filter((x) => x.score > 0)).toEqual([]);
   });
 });
+
+describe("sourced magnitude (mild vs gross)", () => {
+  const tHcy = A("tHcy");
+  const lr = (val, magnitude, weight = 1) => markerEvidence({ analyte: tHcy, val, direction: "high", weight, magnitude }).lr;
+  const mild = { typical: 30, upper: 60, ref: ["test"] };
+  const gross = { typical: 100, ref: ["test"] };
+
+  it("a bounded marker favours values near its typical value and counts against values far beyond its bound", () => {
+    expect(lr(30, mild)).toBeGreaterThan(lr(30, undefined));
+    expect(lr(300, mild)).toBeLessThan(1);
+  });
+
+  it("an unbounded marker with a high typical value keeps the plateau but weighs mild values less", () => {
+    expect(lr(25, gross, 3)).toBeLessThan(lr(25, undefined, 3));
+    expect(lr(400, gross, 3)).toBeGreaterThanOrEqual(lr(150, gross, 3));
+  });
+
+  it("separates MAT I/III from CBS deficiency by how far homocysteine is raised", () => {
+    const rank = (hcy) => {
+      const v = initValues(); v.PAA.Met = "800"; v.MISC.tHcy = String(hcy);
+      return runAnalysis(v, [], null, null, 120, null).results.filter((r) => r.score > 0).map((r) => r.disorder?.id ?? r.id);
+    };
+    const mildly = rank(25), grossly = rank(200);
+    expect(mildly.indexOf("MAT1A")).toBeLessThan(mildly.indexOf("CBS"));
+    expect(grossly.indexOf("CBS")).toBeLessThan(grossly.indexOf("MAT1A"));
+  });
+});

@@ -46,6 +46,17 @@
 //
 // A marker can replace an assumed parameter with a sourced one by carrying
 // `sens:{value,ref}` or `spec:{value,ref}`; markerEvidence() prefers those.
+//
+// MILD vs GROSS. The generic disease shape says "typically ~4× the limit, and
+// more extreme is never less disease-like". That cannot tell a disorder whose
+// published values are only mildly abnormal from one whose values are gross —
+// MAT I/III deficiency (tHcy mildly raised) from CBS deficiency (tHcy usually
+// > 100 µmol/L). A marker may therefore carry a sourced magnitude:
+//   magnitude:{ typical, upper?, ref:[…], quote }   (in the analyte's units)
+//   typical  the value the source describes as usual for the disorder;
+//   upper    a value the source says the disorder seldom exceeds. With it,
+//            values beyond 'upper' count as LESS like this disorder (no plateau).
+// Only a source may set these; without one the generic shape applies.
 
 import { ANALYTE_DIST, DEFAULT_DIST } from "./analytes.js";
 
@@ -105,9 +116,25 @@ export function referenceModel(analyte) {
   return { mu, scale, lo, hi };
 }
 
-function diseaseDensity(d, dir) {
+/** Log distance of a value beyond the reference limit (abnormal direction). */
+function beyond(value, analyte, dir) {
+  return dir === "high" ? Math.log(value) - Math.log(analyte.hi) : Math.log(analyte.lo) - Math.log(value);
+}
+
+function diseaseDensity(d, dir, magnitude, analyte) {
   // d = log distance beyond the reference limit, in the abnormal direction.
-  const { typicalFold, sdLog } = A.disease[dir];
+  let { typicalFold, sdLog } = A.disease[dir];
+  if (magnitude?.typical > 0) {
+    // A sourced typical value: never placed inside the reference interval.
+    const mTyp = Math.max(Math.log(1.2), beyond(magnitude.typical, analyte, dir));
+    if (magnitude.upper > 0) {
+      // Bounded: 'upper' is read as the ~97.5th centile of the disease values.
+      const mUp = beyond(magnitude.upper, analyte, dir);
+      const sd = Math.max(0.2, (mUp - mTyp) / 1.96);
+      return Math.exp(-((d - mTyp) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI));
+    }
+    typicalFold = Math.exp(mTyp);
+  }
   const m = Math.log(typicalFold);
   const peak = 1 / (sdLog * Math.sqrt(2 * Math.PI) * (0.5 + A.disease.plateauLog / (sdLog * Math.sqrt(2 * Math.PI))));
   if (d >= m) return peak;                                   // plateau: more extreme is never less disease-like
@@ -119,7 +146,7 @@ function diseaseDensity(d, dir) {
  * @returns {{lr:number, logLR:number, sens:number, floor:number, specClass:string, sensSource:string, specSource:string}|null}
  *   null when the marker cannot be evaluated (no usable reference limit in that direction).
  */
-export function markerEvidence({ analyte, val, direction, weight, sens: sensOverride, spec: specOverride }) {
+export function markerEvidence({ analyte, val, direction, weight, sens: sensOverride, spec: specOverride, magnitude }) {
   if (direction === "low" && !(analyte.lo > 0)) return null;
   if (direction === "high" && !(analyte.hi > 0)) return null;
   const ref = referenceModel(analyte);
@@ -131,10 +158,11 @@ export function markerEvidence({ analyte, val, direction, weight, sens: sensOver
   const fRef = tPdf5((y - ref.mu) / ref.scale) / ref.scale;
   const f = (1 - floor) * fRef + floor / A.floorSpanLog;
   const d = direction === "high" ? y - Math.log(analyte.hi) : Math.log(analyte.lo) - y;
-  const g = diseaseDensity(d, direction);
+  const g = diseaseDensity(d, direction, magnitude, analyte);
   const lr = (sens * g) / f + (1 - sens);
   return { lr, logLR: Math.log(lr), sens, floor, specClass,
-    sensSource: sensOverride?.ref ?? "assumed", specSource: specOverride?.ref ?? "assumed" };
+    sensSource: sensOverride?.ref ?? "assumed", specSource: specOverride?.ref ?? "assumed",
+    magnitudeSource: magnitude?.ref ?? null };
 }
 
 /**

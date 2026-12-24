@@ -93,7 +93,7 @@ describe("the figures shown on the site", () => {
       const cv = caseToValues(c);
       if (!cv.used) continue;
       n++;
-      const ranked = runAnalysis(cv.values, [], null, null, cv.ageMonths, null).results.filter((r) => r.score > 0);
+      const ranked = runAnalysis(cv.values, [], null, null, cv.ageMonths, cv.covariates).results.filter((r) => r.score > 0);
       const pos = ranked.findIndex((r) => r.id === c.disorderId);
       if (pos === 0) first++;
       if (pos >= 0 && pos < 3) top3++;
