@@ -1,0 +1,4323 @@
+{
+ "cases": [
+  {
+   "pmid": "16435181",
+   "disorderId": "AHCY",
+   "caseLabel": "Patient 1 (older brother, index)",
+   "diseaseAsPrinted": "S-adenosylhomocysteine hydrolase deficiency",
+   "age": "under 13 months (before therapy; exact sample age not printed)",
+   "ageMonths": 13,
+   "sex": "M",
+   "confirmation": {
+    "type": "both",
+    "quote": "revealed the same two mutations as previously described in the older brother (Bari et al 2004): a maternally derived codon 112 change converting TGG to the stop codon TGA (c.336G>A; p.W112X)"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma",
+     "printedValue": "14.5",
+     "printedUnit": "mol/L (µ lost in text file)",
+     "refPrinted": "3.3-8.3",
+     "value": 14.5,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Before therapy Patient 1 During therapy 657 � 130 (4) 2971 5044 14.5 552 244 7.5 780 7.8 211 11.8 6.1, 2.1 528, 42"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Sarc",
+     "matrix": "plasma",
+     "printedValue": "7.5",
+     "printedUnit": "mol/L (µ lost in text file)",
+     "refPrinted": "0.6-2.7",
+     "value": 7.5,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Before therapy Patient 1 During therapy 657 � 130 (4) 2971 5044 14.5 552 244 7.5 780 7.8 211 11.8 6.1, 2.1 528, 42"
+    }
+   ],
+   "notes": "TABLE FLATTENING: values assigned by column position in the Patient 1 \"before therapy\" row of Table 1 (tHcy = 4th entry, sarcosine = 7th). Text says patient 1 tHcy \"had been very slightly above\" the age reference, which sits oddly with 14.5 vs 3.3-8.3 — reviewer should confirm against the PDF. Methionine (657 ± 130, n=4) is a mean and was not recorded; GAA (\"6.1, 2.1\") and creatine (\"528, 42\") have two entries each and were not recorded. Confirmation quote describes patient 2 as carrying the same two mutations as this older brother; RBC enzyme 17% of control."
+  },
+  {
+   "pmid": "16435181",
+   "disorderId": "AHCY",
+   "caseLabel": "Patient 2 (younger brother)",
+   "diseaseAsPrinted": "S-adenosylhomocysteine hydrolase deficiency",
+   "age": "neonate to 3.4 months (pre-treatment)",
+   "ageMonths": 3.4,
+   "sex": "M",
+   "confirmation": {
+    "type": "both",
+    "quote": "revealed the same two mutations as previously described in the older brother (Bari et al 2004): a maternally derived codon 112 change converting TGG to the stop codon TGA (c.336G>A; p.W112X)"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "ALT",
+     "matrix": "not stated",
+     "printedValue": "156",
+     "printedUnit": "U/L",
+     "refPrinted": "reference range for neonates up to 54; thereafter 14-55",
+     "value": 156,
+     "unit": "U/L",
+     "quote": "Alanine aminotransferase (ALT) was 156 and 201 U/L up to day 14 and 75 and 67 U/L on days 47 and 92"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "AST",
+     "matrix": "not stated",
+     "printedValue": "346",
+     "printedUnit": "U/L",
+     "refPrinted": "up to 140 during first 5 days post partum; 35-100 for older neonates; thereafter 11-40",
+     "value": 346,
+     "unit": "U/L",
+     "quote": "Aspartate aminotransferase (AST) was 346 and 253 U/L up to day 14 and 64 and 71 U/L on days 47 and 92"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "pGAA",
+     "matrix": "plasma",
+     "printedValue": "1.4",
+     "printedUnit": "mol/L (µ lost in text file)",
+     "refPrinted": "0.2-1.46",
+     "value": 1.4,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Patient 2 Before therapy During therapy 44 � 28 (6) 817 � 595 (5) 329 � 160 (5) 5.2 � 0.5 (4) 398 � 129 (4) 280 � 49 (4) 4.1 � 1.4 (4) 1610 � 127 (3) 17 � 5 (3) 43 � 12 (3) 11.7 � 3.2 (4) 1.4 109"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "pCreat",
+     "matrix": "plasma",
+     "printedValue": "109",
+     "printedUnit": "mol/L (µ lost in text file)",
+     "refPrinted": "50-124",
+     "value": 109,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Patient 2 Before therapy During therapy 44 � 28 (6) 817 � 595 (5) 329 � 160 (5) 5.2 � 0.5 (4) 398 � 129 (4) 280 � 49 (4) 4.1 � 1.4 (4) 1610 � 127 (3) 17 � 5 (3) 43 � 12 (3) 11.7 � 3.2 (4) 1.4 109"
+    }
+   ],
+   "notes": "TABLE FLATTENING: GAA 1.4 and creatine 109 are the 12th and 13th entries of the Patient 2 \"before therapy\" row of Table 1, assigned by column order (13 column headers, 13 entries; the order is corroborated by the \"during therapy\" entries 1035/13.1/70.9 and 2.14/236 that the body text names explicitly). ALT/AST: two values each were printed for \"up to day 14\"; the first is recorded. The µ of µmol/L is missing from the text file (\"mol/L\"). Pre-treatment Met, tHcy, sarcosine for this patient are means ± SD of several samples and were not recorded; cord-blood methionine (35 and 35.5) not recorded. CK printed only as a range. Enzyme: ~15% of control AdoHcy hydrolase activity in RBC."
+  },
+  {
+   "pmid": "26527160",
+   "disorderId": "AHCY",
+   "caseLabel": "IV.2 (younger son of proband)",
+   "diseaseAsPrinted": "SAH hydrolase deficiency",
+   "age": "7-year-old",
+   "ageMonths": 84,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Her 7-year-old son (IV.2) was homozygous for the substitution"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "ALT",
+     "matrix": "serum",
+     "printedValue": "167",
+     "printedUnit": "U/L",
+     "refPrinted": null,
+     "value": 167,
+     "unit": "U/L",
+     "quote": "had moderately elevated serum levels of ALT and AST (167 U/L and 155 U/L, respectively)"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "AST",
+     "matrix": "serum",
+     "printedValue": "155",
+     "printedUnit": "U/L",
+     "refPrinted": null,
+     "value": 155,
+     "unit": "U/L",
+     "quote": "had moderately elevated serum levels of ALT and AST (167 U/L and 155 U/L, respectively)"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "serum",
+     "printedValue": "528",
+     "printedUnit": "μmol/L",
+     "refPrinted": null,
+     "value": 528,
+     "unit": "µmol/L",
+     "quote": "Serum levels of SAH were markedly elevated (3260 nmol/L), as were levels of SAM (1930 nmol/L) and methionine (528 μmol/L)"
+    }
+   ],
+   "notes": "Pre-symptomatic, sampled before dietary methionine restriction. No reference range printed beside the methionine value (the paper gives 6–60 μmol/L beside the heterozygous brother's value). SAH/SAM not in analyte list. No enzyme assay performed."
+  },
+  {
+   "pmid": "26527160",
+   "disorderId": "AHCY",
+   "caseLabel": "Proband III.2",
+   "diseaseAsPrinted": "SAH hydrolase deficiency",
+   "age": "23 (age at this sample; died at 32)",
+   "ageMonths": null,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Exome sequencing performed post-mortem revealed homozygosity for a missense mutation in the gene encoding SAH hydrolase ( AHCY )"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "AST",
+     "matrix": "not stated (aminotransferase)",
+     "printedValue": "56",
+     "printedUnit": "U/L",
+     "refPrinted": "10–40 U/L",
+     "value": 56,
+     "unit": "U/L",
+     "quote": "elevated aminotransferase (AST 56 U/L [ref. range 10–40 U/L], ALT 107 U/L [ref. range 7–56 U/L])"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "ALT",
+     "matrix": "not stated (aminotransferase)",
+     "printedValue": "107",
+     "printedUnit": "U/L",
+     "refPrinted": "7–56 U/L",
+     "value": 107,
+     "unit": "U/L",
+     "quote": "elevated aminotransferase (AST 56 U/L [ref. range 10–40 U/L], ALT 107 U/L [ref. range 7–56 U/L])"
+    }
+   ],
+   "notes": "Adult-onset liver disease; values from first presentation at age 23 (with pneumonia). CK was printed only as a span (\"615 to 1256 U/L\") and was not recorded; later CK 3069 U/L was post liver transplant. No amino acids were measured in the proband. Diagnosis made post-mortem by exome only."
+  },
+  {
+   "pmid": "31123592",
+   "disorderId": "ASNSD",
+   "caseLabel": "Index patient 1",
+   "diseaseAsPrinted": "Asparagine synthetase deficiency (ASNSD)",
+   "age": "before asparagine supplementation, which began at 3 years and 9 months",
+   "ageMonths": 45,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "A missense mutation in ASNS was found in the homozygous and rare functional variants: NM_133436.3 ( ASNS _v001): c.1108C>T; p.(Leu370Phe)."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Asn",
+     "matrix": "serum",
+     "printedValue": "3.0",
+     "printedUnit": "µmol/l",
+     "refPrinted": "< 90 μmol/l (no lower-end value available)",
+     "value": 3,
+     "unit": "µmol/L",
+     "quote": "the serum asparagine level in patient 1 was 3.0 µmol/l (reference range < 90 μmol/l"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Asp",
+     "matrix": "serum",
+     "printedValue": "34.02",
+     "printedUnit": "µmol/l",
+     "refPrinted": "< 15 µmol/l",
+     "value": 34,
+     "unit": "µmol/L",
+     "quote": "The serum aspartic acid values was elevated, at 34.02 µmol/l (reference range < 15 µmol/l)"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Glu",
+     "matrix": "serum",
+     "printedValue": "11",
+     "printedUnit": "µmol/l",
+     "refPrinted": "<75 µmol/l",
+     "value": 11,
+     "unit": "µmol/L",
+     "quote": "The serum glutamic acid level was 11 µmol/l, which was within the reference range (<75 µmol/l)"
+    }
+   ],
+   "notes": "Matrix is serum (app analytes are plasma amino acids). Baseline = before L-asparagine supplementation; the patient was on antiepileptic drugs. CSF asparagine 2.91 µmol/l printed - not recorded (CSF). Later on-treatment serum asparagine values (5.3, 4.4, 3.5) not recorded. No values printed for the affected sibling (patient 2)."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 1",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "1,150",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1150,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 1,150 Not 10.7 2.5 BE -10.7"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "10.7",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 10.7,
+     "unit": "mmol/L",
+     "quote": "1 1,150 Not 10.7 2.5 BE -10.7"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.5",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 2.5,
+     "unit": "mmol/L",
+     "quote": "1 1,150 Not 10.7 2.5 BE -10.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Lactic",
+     "matrix": "urine",
+     "printedValue": "2,040",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 2040,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 2,040, 3-OH-butyric acid 1,950, AcAc 730, pyruvate 415"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Pyruvic",
+     "matrix": "urine",
+     "printedValue": "415",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 415,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 2,040, 3-OH-butyric acid 1,950, AcAc 730, pyruvate 415"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids: the column header reads \"Organic acids in urine (�mol/mmol crea; data from crisis)\" - the first character of the unit is a replacement character in the file (probably a micro sign, unverified), so the unit is recorded as it stands and MUST be checked against the PDF. Urinary 3-OH-butyric acid / acetoacetate are not app urine analytes and were left out. Glutamine printed as \"Not [reported]\"."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 10",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "919",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 919,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "10 919 1,221 13.9 3.0 pH 7.48"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,221",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1221,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "10 919 1,221 13.9 3.0 pH 7.48"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "13.9",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 13.9,
+     "unit": "mmol/L",
+     "quote": "10 919 1,221 13.9 3.0 pH 7.48"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "3.0",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 3,
+     "unit": "mmol/L",
+     "quote": "10 919 1,221 13.9 3.0 pH 7.48"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 11",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "512",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 512,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "11 512 828 Yes Not reported"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "828",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 828,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "11 512 828 Yes Not reported"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Lactate printed only as \"Yes\"."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 12",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "700",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 700,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "12 700 1,880 7.0 No pH 7.20"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,880",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1880,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "12 700 1,880 7.0 No pH 7.20"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "7.0",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 7,
+     "unit": "mmol/L",
+     "quote": "12 700 1,880 7.0 No pH 7.20"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Lactic",
+     "matrix": "urine",
+     "printedValue": "7,338",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 7338,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 7,338, 3-OH-butyric acid 15,145"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHIV",
+     "matrix": "urine",
+     "printedValue": "42",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 42,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-isovaleric acid 42, 3-OHpropionic acid 22, adipic acid 54, suberic acid 14"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHprop",
+     "matrix": "urine",
+     "printedValue": "22",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 22,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-isovaleric acid 42, 3-OHpropionic acid 22, adipic acid 54, suberic acid 14"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Adipic",
+     "matrix": "urine",
+     "printedValue": "54",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 54,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-isovaleric acid 42, 3-OHpropionic acid 22, adipic acid 54, suberic acid 14"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Suberic",
+     "matrix": "urine",
+     "printedValue": "14",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 14,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-isovaleric acid 42, 3-OHpropionic acid 22, adipic acid 54, suberic acid 14"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids: the column header reads \"Organic acids in urine (�mol/mmol crea; data from crisis)\" - the first character of the unit is a replacement character in the file (probably a micro sign, unverified), so the unit is recorded as it stands and MUST be checked against the PDF. Urinary 3-OH-butyric acid / acetoacetate are not app urine analytes and were left out. Glucose printed as \"No hypoglycemia\"."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 13",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "890",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 890,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "13 890 1,504 Yes Not reported"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,504",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1504,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "13 890 1,504 Yes Not reported"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Lactate printed only as \"Yes\"."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 14",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "700",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 700,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "14 700 992 15 5.8 pH 7.39"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "992",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 992,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "14 700 992 15 5.8 pH 7.39"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "15",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 15,
+     "unit": "mmol/L",
+     "quote": "14 700 992 15 5.8 pH 7.39"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "5.8",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 5.8,
+     "unit": "mmol/L",
+     "quote": "14 700 992 15 5.8 pH 7.39"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids for this patient are qualitative only."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 2",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "490",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 490,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 490 428 10.8 4.6 pH 7.32"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "428",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 428,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 490 428 10.8 4.6 pH 7.32"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "10.8",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 10.8,
+     "unit": "mmol/L",
+     "quote": "2 490 428 10.8 4.6 pH 7.32"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "4.6",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 4.6,
+     "unit": "mmol/L",
+     "quote": "2 490 428 10.8 4.6 pH 7.32"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 3",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "422",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 422,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 422 2,606 8.1 2.9 pH 7.16"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "2,606",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 2606,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 422 2,606 8.1 2.9 pH 7.16"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "8.1",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 8.1,
+     "unit": "mmol/L",
+     "quote": "3 422 2,606 8.1 2.9 pH 7.16"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.9",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 2.9,
+     "unit": "mmol/L",
+     "quote": "3 422 2,606 8.1 2.9 pH 7.16"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Lactic",
+     "matrix": "urine",
+     "printedValue": "28,000",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 28000,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 28,000, 3-OH-butyric acid 7,060, pCO2 1.73 HCO3- 5.0 acetoacetic acid ++, 2--ketoglutaric acid 300, adipic acid 340, suberic acid 29"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "2KG",
+     "matrix": "urine",
+     "printedValue": "300",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 300,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 28,000, 3-OH-butyric acid 7,060, pCO2 1.73 HCO3- 5.0 acetoacetic acid ++, 2--ketoglutaric acid 300, adipic acid 340, suberic acid 29"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Adipic",
+     "matrix": "urine",
+     "printedValue": "340",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 340,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 28,000, 3-OH-butyric acid 7,060, pCO2 1.73 HCO3- 5.0 acetoacetic acid ++, 2--ketoglutaric acid 300, adipic acid 340, suberic acid 29"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Suberic",
+     "matrix": "urine",
+     "printedValue": "29",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 29,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 28,000, 3-OH-butyric acid 7,060, pCO2 1.73 HCO3- 5.0 acetoacetic acid ++, 2--ketoglutaric acid 300, adipic acid 340, suberic acid 29"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids: the column header reads \"Organic acids in urine (�mol/mmol crea; data from crisis)\" - the first character of the unit is a replacement character in the file (probably a micro sign, unverified), so the unit is recorded as it stands and MUST be checked against the PDF. Urinary 3-OH-butyric acid / acetoacetate are not app urine analytes and were left out. The text says patients 3, 5, 6 and 9 were previously published by van Karnebeek et al. Acid-base cells are interleaved with the organic-acid cell in this row."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 4",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "730",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 730,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 730 555 6.5 1.9 BE -23"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "555",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 555,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 730 555 6.5 1.9 BE -23"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "6.5",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 6.5,
+     "unit": "mmol/L",
+     "quote": "4 730 555 6.5 1.9 BE -23"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.9",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 1.9,
+     "unit": "mmol/L",
+     "quote": "4 730 555 6.5 1.9 BE -23"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 5",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "780",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 780,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 780 1,051 9.1 2.2 pH 7.48"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,051",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1051,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 780 1,051 9.1 2.2 pH 7.48"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "9.1",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 9.1,
+     "unit": "mmol/L",
+     "quote": "5 780 1,051 9.1 2.2 pH 7.48"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.2",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 2.2,
+     "unit": "mmol/L",
+     "quote": "5 780 1,051 9.1 2.2 pH 7.48"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Lactic",
+     "matrix": "urine",
+     "printedValue": "3,737",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 3737,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 3,737, 3-OH-butyric acid 7,902, acetoacetic acid 584, fumaric acid 13.8, 2-ketoglutaric acid 143, adipic acid 55, suberic acid 18.6"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Fumaric",
+     "matrix": "urine",
+     "printedValue": "13.8",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 13.8,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 3,737, 3-OH-butyric acid 7,902, acetoacetic acid 584, fumaric acid 13.8, 2-ketoglutaric acid 143, adipic acid 55, suberic acid 18.6"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "2KG",
+     "matrix": "urine",
+     "printedValue": "143",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 143,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 3,737, 3-OH-butyric acid 7,902, acetoacetic acid 584, fumaric acid 13.8, 2-ketoglutaric acid 143, adipic acid 55, suberic acid 18.6"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Adipic",
+     "matrix": "urine",
+     "printedValue": "55",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 55,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 3,737, 3-OH-butyric acid 7,902, acetoacetic acid 584, fumaric acid 13.8, 2-ketoglutaric acid 143, adipic acid 55, suberic acid 18.6"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Suberic",
+     "matrix": "urine",
+     "printedValue": "18.6",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 18.6,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 3,737, 3-OH-butyric acid 7,902, acetoacetic acid 584, fumaric acid 13.8, 2-ketoglutaric acid 143, adipic acid 55, suberic acid 18.6"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHprop",
+     "matrix": "urine",
+     "printedValue": "79.38",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 79.4,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 79.38, propionylglycine 1.29, methylcitrate 6.4, 3-methylcrotonylglycine 22.9, 3-OH-isovaleric acid 40.13"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "PG",
+     "matrix": "urine",
+     "printedValue": "1.29",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 1.29,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 79.38, propionylglycine 1.29, methylcitrate 6.4, 3-methylcrotonylglycine 22.9, 3-OH-isovaleric acid 40.13"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "MCA",
+     "matrix": "urine",
+     "printedValue": "6.4",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 6.4,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 79.38, propionylglycine 1.29, methylcitrate 6.4, 3-methylcrotonylglycine 22.9, 3-OH-isovaleric acid 40.13"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "MCG",
+     "matrix": "urine",
+     "printedValue": "22.9",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 22.9,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 79.38, propionylglycine 1.29, methylcitrate 6.4, 3-methylcrotonylglycine 22.9, 3-OH-isovaleric acid 40.13"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHIV",
+     "matrix": "urine",
+     "printedValue": "40.13",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 40.1,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 79.38, propionylglycine 1.29, methylcitrate 6.4, 3-methylcrotonylglycine 22.9, 3-OH-isovaleric acid 40.13"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids: the column header reads \"Organic acids in urine (�mol/mmol crea; data from crisis)\" - the first character of the unit is a replacement character in the file (probably a micro sign, unverified), so the unit is recorded as it stands and MUST be checked against the PDF. Urinary 3-OH-butyric acid / acetoacetate are not app urine analytes and were left out. The text says patients 3, 5, 6 and 9 were previously published by van Karnebeek et al."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 6",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "238",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 238,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 238 1,237 8.8 2.9 pH 7.46"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,237",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1237,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 238 1,237 8.8 2.9 pH 7.46"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "8.8",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 8.8,
+     "unit": "mmol/L",
+     "quote": "6 238 1,237 8.8 2.9 pH 7.46"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.9",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 2.9,
+     "unit": "mmol/L",
+     "quote": "6 238 1,237 8.8 2.9 pH 7.46"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Lactic",
+     "matrix": "urine",
+     "printedValue": "4,109",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 4109,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 4,109, 3-OH-butyric acid 2,657, acetoacetic acid 927, fumaric acid 38.5, 2--ketoglutaric acid 254.6, adipic acid 219.8, suberic acid 48.6, sebacic acid 18.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Fumaric",
+     "matrix": "urine",
+     "printedValue": "38.5",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 38.5,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 4,109, 3-OH-butyric acid 2,657, acetoacetic acid 927, fumaric acid 38.5, 2--ketoglutaric acid 254.6, adipic acid 219.8, suberic acid 48.6, sebacic acid 18.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "2KG",
+     "matrix": "urine",
+     "printedValue": "254.6",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 255,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 4,109, 3-OH-butyric acid 2,657, acetoacetic acid 927, fumaric acid 38.5, 2--ketoglutaric acid 254.6, adipic acid 219.8, suberic acid 48.6, sebacic acid 18.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Adipic",
+     "matrix": "urine",
+     "printedValue": "219.8",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 220,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 4,109, 3-OH-butyric acid 2,657, acetoacetic acid 927, fumaric acid 38.5, 2--ketoglutaric acid 254.6, adipic acid 219.8, suberic acid 48.6, sebacic acid 18.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Suberic",
+     "matrix": "urine",
+     "printedValue": "48.6",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 48.6,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 4,109, 3-OH-butyric acid 2,657, acetoacetic acid 927, fumaric acid 38.5, 2--ketoglutaric acid 254.6, adipic acid 219.8, suberic acid 48.6, sebacic acid 18.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Sebacic",
+     "matrix": "urine",
+     "printedValue": "18.7",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 18.7,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 4,109, 3-OH-butyric acid 2,657, acetoacetic acid 927, fumaric acid 38.5, 2--ketoglutaric acid 254.6, adipic acid 219.8, suberic acid 48.6, sebacic acid 18.7"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHprop",
+     "matrix": "urine",
+     "printedValue": "54.57",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 54.6,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 54.57, propionylglycine 3.28, 3-OH-isovaleric acid 55.50"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "PG",
+     "matrix": "urine",
+     "printedValue": "3.28",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 3.28,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 54.57, propionylglycine 3.28, 3-OH-isovaleric acid 55.50"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHIV",
+     "matrix": "urine",
+     "printedValue": "55.50",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 55.5,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "3-OH-propionic acid 54.57, propionylglycine 3.28, 3-OH-isovaleric acid 55.50"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids: the column header reads \"Organic acids in urine (�mol/mmol crea; data from crisis)\" - the first character of the unit is a replacement character in the file (probably a micro sign, unverified), so the unit is recorded as it stands and MUST be checked against the PDF. Urinary 3-OH-butyric acid / acetoacetate are not app urine analytes and were left out. The text says patients 3, 5, 6 and 9 were previously published by van Karnebeek et al."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 7",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "900",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 900,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 900 1,537 4.8 No BE -22"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,537",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1537,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 900 1,537 4.8 No BE -22"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "4.8",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 4.8,
+     "unit": "mmol/L",
+     "quote": "7 900 1,537 4.8 No BE -22"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Glucose printed as \"No hypoglycemia\"."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 8",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "1,100",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1100,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 1,100 1,838 8.9 No pH 7.09"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "1,838",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 1838,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 1,100 1,838 8.9 No pH 7.09"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "8.9",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 8.9,
+     "unit": "mmol/L",
+     "quote": "8 1,100 1,838 8.9 No pH 7.09"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Lactic",
+     "matrix": "urine",
+     "printedValue": "2,330",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 2330,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "Lactic acid 2,330, 3-OH-butyric acid 2,690"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Pyruvic",
+     "matrix": "urine",
+     "printedValue": "990",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 990,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "950, pyruvate 990, 3-OH-propionic acid 420, adipic acid 40"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "3OHprop",
+     "matrix": "urine",
+     "printedValue": "420",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 420,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "950, pyruvate 990, 3-OH-propionic acid 420, adipic acid 40"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "Adipic",
+     "matrix": "urine",
+     "printedValue": "40",
+     "printedUnit": "�mol/mmol crea",
+     "refPrinted": null,
+     "value": 40,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": "950, pyruvate 990, 3-OH-propionic acid 420, adipic acid 40"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. Urine organic acids: the column header reads \"Organic acids in urine (�mol/mmol crea; data from crisis)\" - the first character of the unit is a replacement character in the file (probably a micro sign, unverified), so the unit is recorded as it stands and MUST be checked against the PDF. Urinary 3-OH-butyric acid / acetoacetate are not app urine analytes and were left out. Glucose printed as \"No hypoglycemia\". Organic-acid cell is interleaved with acid-base cells in the flattened row (\"AcAc hypoglycemia HCO3- 0.5 BE -20 950, pyruvate 990, ...\")."
+  },
+  {
+   "pmid": "26913920",
+   "disorderId": "CAVA",
+   "caseLabel": "Patient 9",
+   "diseaseAsPrinted": "Carbonic anhydrase VA deficiency",
+   "age": null,
+   "ageMonths": null,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutations were found in all patients in a homozygous state."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "258",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 258,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 258 571 5.6 3.2 pH 7.43"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "571",
+     "printedUnit": "mol/l",
+     "refPrinted": null,
+     "value": 571,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 258 571 5.6 3.2 pH 7.43"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "5.6",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 5.6,
+     "unit": "mmol/L",
+     "quote": "9 258 571 5.6 3.2 pH 7.43"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "3.2",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 3.2,
+     "unit": "mmol/L",
+     "quote": "9 258 571 5.6 3.2 pH 7.43"
+    }
+   ],
+   "notes": "Table 2 gives \"Maximum ammonia\", \"Maximum plasma glutamine\", \"Maximum lactate\" and \"Minimum glucose\" during crisis - peak/nadir values, not necessarily one sample; treatment status at sampling not stated. UNITS: the micro sign was lost in text extraction, so the file prints ammonia and glutamine as \"(mol/l)\" (prose: \"hyperammonemia ... range: 238-1,150 mol/l\") - recorded exactly as it stands in the file; check the PDF before use. Matrix for ammonia, lactate and glucose not stated. Age, sex and per-patient mutation not recorded because Table 1 is too scrambled by flattening to assign columns to rows; the table footnote states all patients were homozygous for CA5A mutations. Values for a second (recurrent) crisis, where printed, are not recorded. The text says patients 3, 5, 6 and 9 were previously published by van Karnebeek et al."
+  },
+  {
+   "pmid": "25398587",
+   "disorderId": "CBLC",
+   "caseLabel": "Case 1",
+   "diseaseAsPrinted": "cblC defect (late-onset)",
+   "age": "23-year-old at first admission; sample taken fifteen months later",
+   "ageMonths": 276,
+   "sex": "M",
+   "confirmation": {
+    "type": "both",
+    "quote": "The cblC defect was proven in cultured fibroblasts by Met and serine formation, [57Co]-Cobalamin uptake and coenzyme synthesis, and propionate incorporation"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "not stated",
+     "printedValue": "353",
+     "printedUnit": "μmol/L",
+     "refPrinted": "5–15",
+     "value": 353,
+     "unit": "µmol/L",
+     "quote": "tHcy was measured as part of routine follow-up and the concentration was again highly elevated with 353 μmol/L. Met (16 μmol/L) was low and MMA was not assessed."
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "not stated",
+     "printedValue": "16",
+     "printedUnit": "μmol/L",
+     "refPrinted": null,
+     "value": 16,
+     "unit": "µmol/L",
+     "quote": "tHcy was measured as part of routine follow-up and the concentration was again highly elevated with 353 μmol/L. Met (16 μmol/L) was low and MMA was not assessed."
+    }
+   ],
+   "notes": "Sample is pre-cblC-treatment but the patient was in end-stage renal failure on renal replacement therapy, which itself raises tHcy. An earlier admission value is printed only as '>250 μmol/L' (not exact, not recorded). The tHcy reference range 5–15 is printed beside the earlier '>250' value, not beside 353. Molecular confirmation also printed: 'Molecular genetic analysis revealed homozygosity for a c.565C > A (p.R189S) missense mutation in exon 4'. Matrix not stated in the text. tHcy could equally map to PAA:Hcy. Later on-treatment values (median tHcy 70, blood MMA 18 μmol/L, Met 28) not recorded."
+  },
+  {
+   "pmid": "25398587",
+   "disorderId": "CBLC",
+   "caseLabel": "Case 2",
+   "diseaseAsPrinted": "cblC defect (late-onset)",
+   "age": "onset at twenty-six years; metabolic work-up after age 30 years",
+   "ageMonths": 360,
+   "sex": "M",
+   "confirmation": {
+    "type": "both",
+    "quote": "Molecular genetic analysis of the MMACHC gene revealed a splice site mutation in intron 1 (c.82-1G > A) and a missense mutation in exon 4 (c.482G > A)."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "not stated",
+     "printedValue": "7.7",
+     "printedUnit": "μmol/L",
+     "refPrinted": null,
+     "value": 7.7,
+     "unit": "µmol/L",
+     "quote": "Metabolic investigations considerably increased tHcy (228–264 μmol/L) low Met (7.7 μmol/L) and highly elevated urinary MMA excretion in qualitative analysis"
+    }
+   ],
+   "notes": "tHcy is printed only as a range across samples (228–264 μmol/L), so not recorded as a single value. Urinary MMA at diagnosis was qualitative only; the 65 mmol/mol creatinine value is on treatment and not recorded. Enzymatic confirmation also printed: 'The cblC defect was proven by enzymatic and complementation studies in cultured fibroblasts as described'. Patient had earlier received immunosuppressive treatment for presumed immune neuropathy, but no cblC-directed therapy at sampling. Matrix not stated."
+  },
+  {
+   "pmid": "25398587",
+   "disorderId": "CBLC",
+   "caseLabel": "Case 3",
+   "diseaseAsPrinted": "cblC defect (late-onset)",
+   "age": "34-year-old",
+   "ageMonths": 408,
+   "sex": "F",
+   "confirmation": {
+    "type": "both",
+    "quote": "The cblC defect was proven by enzymatic and complementation studies in cultured fibroblasts and MMACHC mutation analysis identified a homozygous mutation (c.347 T > C)"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma",
+     "printedValue": "53.3",
+     "printedUnit": "μmol/L",
+     "refPrinted": null,
+     "value": 53.3,
+     "unit": "µmol/L",
+     "quote": "metabolic workup which revealed elevated plasma tHcy (53.3 μmol/L), low Met (9.6 μmol/L) and MMA-uria (1168 mmol/mol creatinine) in the presence of normal serum vitamin B12 levels"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "not stated (listed after 'plasma tHcy')",
+     "printedValue": "9.6",
+     "printedUnit": "μmol/L",
+     "refPrinted": null,
+     "value": 9.6,
+     "unit": "µmol/L",
+     "quote": "metabolic workup which revealed elevated plasma tHcy (53.3 μmol/L), low Met (9.6 μmol/L) and MMA-uria (1168 mmol/mol creatinine) in the presence of normal serum vitamin B12 levels"
+    },
+    {
+     "panel": "UOA",
+     "analyteId": "MMA",
+     "matrix": "urine",
+     "printedValue": "1168",
+     "printedUnit": "mmol/mol creatinine",
+     "refPrinted": null,
+     "value": 1168,
+     "unit": "mmol/mol Cr",
+     "quote": "metabolic workup which revealed elevated plasma tHcy (53.3 μmol/L), low Met (9.6 μmol/L) and MMA-uria (1168 mmol/mol creatinine) in the presence of normal serum vitamin B12 levels"
+    }
+   ],
+   "notes": "Sampled before OH-cobalamin was started, while intubated in neurocritical care; she had received a presumptive course of hemearginate for suspected porphyria. tHcy could equally map to PAA:Hcy."
+  },
+  {
+   "pmid": "26081110",
+   "disorderId": "ECHS1",
+   "caseLabel": "Patient 1",
+   "diseaseAsPrinted": "SCEH deficiency (short-chain enoyl-CoA hydratase, ECHS1)",
+   "age": "neonate (died at 24 h of life)",
+   "ageMonths": 0.03333333333333333,
+   "sex": "F",
+   "confirmation": {
+    "type": "both",
+    "quote": "In patients 1–3, mutations were identified in the ECHS1 gene by exome sequencing with diagnosis confirmed by enzymatic analysis of SCEH activity in skin fibroblasts."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "2300",
+     "printedUnit": "μM",
+     "refPrinted": "131–710 μM",
+     "value": 2300,
+     "unit": "µmol/L",
+     "quote": "Plasma amino acid analysis showed a markedly elevated alanine level of 2300 μM (normal 131–710 μM) with normal glutamine 800 μM, citrulline 20 μM and lysine 500 μM"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "800",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 800,
+     "unit": "µmol/L",
+     "quote": "Plasma amino acid analysis showed a markedly elevated alanine level of 2300 μM (normal 131–710 μM) with normal glutamine 800 μM, citrulline 20 μM and lysine 500 μM"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "20",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 20,
+     "unit": "µmol/L",
+     "quote": "Plasma amino acid analysis showed a markedly elevated alanine level of 2300 μM (normal 131–710 μM) with normal glutamine 800 μM, citrulline 20 μM and lysine 500 μM"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "500",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 500,
+     "unit": "µmol/L",
+     "quote": "Plasma amino acid analysis showed a markedly elevated alanine level of 2300 μM (normal 131–710 μM) with normal glutamine 800 μM, citrulline 20 μM and lysine 500 μM"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "CK",
+     "matrix": "not stated",
+     "printedValue": "3427",
+     "printedUnit": "IU/L",
+     "refPrinted": "<150",
+     "value": 3427,
+     "unit": "U/L",
+     "quote": "creatine kinase was 3427 IU/L (normal <150)"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "26",
+     "printedUnit": "mM",
+     "refPrinted": "< 2 mM",
+     "value": 26,
+     "unit": "mmol/L",
+     "quote": "Lactate was 26 mM (normal < 2 mM)"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "BHB",
+     "matrix": "not stated",
+     "printedValue": "1.78",
+     "printedUnit": "mM",
+     "refPrinted": "< 0.2 mM",
+     "value": 1.78,
+     "unit": "mmol/L",
+     "quote": "3-hydroxybutyrate was 1.78 mM (normal < 0.2 mM) and acetoacetate was 0.24 mM (normal < 0.1 mM)"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "AcAc",
+     "matrix": "not stated",
+     "printedValue": "0.24",
+     "printedUnit": "mM",
+     "refPrinted": "< 0.1 mM",
+     "value": 0.24,
+     "unit": "mmol/L",
+     "quote": "3-hydroxybutyrate was 1.78 mM (normal < 0.2 mM) and acetoacetate was 0.24 mM (normal < 0.1 mM)"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "418",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 418,
+     "unit": "µmol/L",
+     "quote": "She had worsening lactic acidosis (pH 6.8, BE −29, anion gap 46, lactate 23 mM) and hyperammonemia (418 μM)"
+    }
+   ],
+   "notes": "All samples within the first 24 h of life; exact sampling times not given. Only supportive treatment (glucose, bicarbonate, pressors, nitric oxide) - no disease-specific therapy. Ammonia 418 is the later/worse value; an earlier range \"172 to 218 μM\" and lactate ranges \"15.8 to 18.8 mM\" / \"23 mM\" also printed and not recorded. Units printed as μM/mM, not converted. Sex from \"She\" and prenatal karyotype 46,XX."
+  },
+  {
+   "pmid": "26081110",
+   "disorderId": "ECHS1",
+   "caseLabel": "Patient 2",
+   "diseaseAsPrinted": "SCEH deficiency (short-chain enoyl-CoA hydratase, ECHS1)",
+   "age": "neonate (died on the second day of life)",
+   "ageMonths": 0,
+   "sex": "F",
+   "confirmation": {
+    "type": "both",
+    "quote": "In patients 1–3, mutations were identified in the ECHS1 gene by exome sequencing with diagnosis confirmed by enzymatic analysis of SCEH activity in skin fibroblasts."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "1381",
+     "printedUnit": "μM",
+     "refPrinted": "131–710 μM",
+     "value": 1381,
+     "unit": "µmol/L",
+     "quote": "Plasma amino acids showed elevated alanine 1381 μM (normal 131–710 μM) and proline 506 μM (normal 110–417 μM)"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "506",
+     "printedUnit": "μM",
+     "refPrinted": "110–417 μM",
+     "value": 506,
+     "unit": "µmol/L",
+     "quote": "Plasma amino acids showed elevated alanine 1381 μM (normal 131–710 μM) and proline 506 μM (normal 110–417 μM)"
+    },
+    {
+     "panel": "AC",
+     "analyteId": "C3",
+     "matrix": "plasma",
+     "printedValue": "1.11",
+     "printedUnit": "μM",
+     "refPrinted": "0–0.55 μM",
+     "value": 1.11,
+     "unit": "µmol/L",
+     "quote": "Plasma acylcarnitine profile showed mildly increased short, medium and long-chain carnitine esters especially elevated C3 1.11 μM (reference range 0–0.55 μM) and elevated C4 1.26 μM (0–0.46 μM)"
+    },
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "1.26",
+     "printedUnit": "μM",
+     "refPrinted": "0–0.46 μM",
+     "value": 1.26,
+     "unit": "µmol/L",
+     "quote": "Plasma acylcarnitine profile showed mildly increased short, medium and long-chain carnitine esters especially elevated C3 1.11 μM (reference range 0–0.55 μM) and elevated C4 1.26 μM (0–0.46 μM)"
+    }
+   ],
+   "notes": "An intravenous ketogenic diet (4:1) was started for suspected PDH deficiency during the first day; the text does not say whether the amino acid / acylcarnitine samples were drawn before or after it, hence treatedAtSampling unknown. Lactate printed only as ranges (6.5 to 12.1 mM; 8 to 10 mM) - not recorded. Triglycerides 225 mg/dL were on ketogenic diet - not recorded."
+  },
+  {
+   "pmid": "26081110",
+   "disorderId": "ECHS1",
+   "caseLabel": "Patient 3",
+   "diseaseAsPrinted": "SCEH deficiency (short-chain enoyl-CoA hydratase, ECHS1)",
+   "age": "7 year-old (age at sampling not stated)",
+   "ageMonths": 84,
+   "sex": "F",
+   "confirmation": {
+    "type": "both",
+    "quote": "In patients 1–3, mutations were identified in the ECHS1 gene by exome sequencing with diagnosis confirmed by enzymatic analysis of SCEH activity in skin fibroblasts."
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "not stated",
+     "printedValue": "700",
+     "printedUnit": "μM",
+     "refPrinted": "<547 μM",
+     "value": 700,
+     "unit": "µmol/L",
+     "quote": "Elevated levels of blood lactate 3.9–7.2 mM (normal <2.2 mM) and of alanine 700 μM (normal <547 μM) were repeatedly noted."
+    }
+   ],
+   "notes": "Alanine 700 μM is described as \"repeatedly noted\", i.e. not one dated sample; matrix for alanine not stated (sentence opens with \"blood lactate\"). Blood lactate printed only as a range (3.9–7.2 mM) - not recorded."
+  },
+  {
+   "pmid": "26081110",
+   "disorderId": "ECHS1",
+   "caseLabel": "Patient 4",
+   "diseaseAsPrinted": "SCEH deficiency (short-chain enoyl-CoA hydratase, ECHS1)",
+   "age": "12 months",
+   "ageMonths": 12,
+   "sex": "M",
+   "confirmation": {
+    "type": "both",
+    "quote": "In patient 4, SCEH deficiency was suspected based on metabolite abnormalities and confirmed by enzymatic analysis in cultured fibroblasts and molecular analysis of the ECHS1 gene by Sanger sequencing."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "4.1",
+     "printedUnit": "mM",
+     "refPrinted": "< 2 mM",
+     "value": 4.1,
+     "unit": "mmol/L",
+     "quote": "a lactate of 4.1 mM (normal < 2 mM) and 3-hydroxybutyrate of 4.5 mM (normal < 0.1)"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "BHB",
+     "matrix": "not stated",
+     "printedValue": "4.5",
+     "printedUnit": "mM",
+     "refPrinted": "< 0.1",
+     "value": 4.5,
+     "unit": "mmol/L",
+     "quote": "a lactate of 4.1 mM (normal < 2 mM) and 3-hydroxybutyrate of 4.5 mM (normal < 0.1)"
+    }
+   ],
+   "notes": "Values at admission for the first acute metabolic acidosis during a febrile viral infection, before bicarbonate/glucose therapy. Matrix not stated (venous blood gas in the same sentence)."
+  },
+  {
+   "pmid": "4341015",
+   "disorderId": "FBP1",
+   "caseLabel": "single patient",
+   "diseaseAsPrinted": "hepatic fructose-1,6-diphosphatase deficiency",
+   "age": "8-month-old",
+   "ageMonths": 8,
+   "sex": "F",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "but no fructose-1,6-diphosphatase (FDPase) activity was detected"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated beside value (blood lactate per Methods)",
+     "printedValue": "20",
+     "printedUnit": "mM",
+     "refPrinted": null,
+     "value": 20,
+     "unit": "mmol/L",
+     "quote": "was admitted with severe lactic acidosis (20 mM) and hypoglycemia"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated (Table I)",
+     "printedValue": "20",
+     "printedUnit": "mg/100 ml",
+     "refPrinted": null,
+     "value": 1.11,
+     "unit": "mmol/L",
+     "converted": "×0.055506 from mg/dL",
+     "quote": "20 mM 0.5 mM 40 5 mM 136 mEq/liter 97 mEq/liter 3.8 mEq/liter 20 mg/100 ml 12 mg/100 ml 188 mg/100 ml 347 mg/100 ml"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "UricAc",
+     "matrix": "not stated (Table I)",
+     "printedValue": "12",
+     "printedUnit": "mg/100 ml",
+     "refPrinted": null,
+     "value": 714,
+     "unit": "µmol/L",
+     "converted": "×59.485 from mg/dL",
+     "quote": "20 mM 0.5 mM 40 5 mM 136 mEq/liter 97 mEq/liter 3.8 mEq/liter 20 mg/100 ml 12 mg/100 ml 188 mg/100 ml 347 mg/100 ml"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Triglyc",
+     "matrix": "not stated (Table I)",
+     "printedValue": "347",
+     "printedUnit": "mg/100 ml",
+     "refPrinted": null,
+     "value": 3.92,
+     "unit": "mmol/L",
+     "converted": "×0.011294 from mg/dL",
+     "quote": "20 mM 0.5 mM 40 5 mM 136 mEq/liter 97 mEq/liter 3.8 mEq/liter 20 mg/100 ml 12 mg/100 ml 188 mg/100 ml 347 mg/100 ml"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "400",
+     "printedUnit": "FLM (garbled µM in text file)",
+     "refPrinted": null,
+     "value": 400,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "The patient's fasting alanine after 6 and 12 hr fasts remained at 400 and 410 FLM respectively"
+    }
+   ],
+   "notes": "TABLE FLATTENING: Table I (\"Laboratory Data During episode of lactic acidosis\") is printed as a label list followed by a value list; glucose / uric acid / triglyceride assigned by order (labels: Lactic acid, Pyruvic acid, L/P, CO2, Na, Cl, K, Glucose, Uric acid, Cholesterol, Triglyceride = 11 labels, 11 values; lactic acid 20 mM matches the abstract). SGOT 19 U / SGPT 31 U have non-U/L legacy units and were not recorded. Alanine 400 is the 6-hr-fast baseline of an alanine loading study after stabilisation on a high-carbohydrate diet (not the admission sample); its unit is OCR-garbled (\"FLM\"). Units not converted (mg/100 ml, mM). Liver enzyme assay; no molecular testing (1972 paper)."
+  },
+  {
+   "pmid": "19249206",
+   "disorderId": "GA2",
+   "caseLabel": "Patient 1",
+   "diseaseAsPrinted": "MADD (multiple acyl-CoA dehydrogenase deficiency)",
+   "age": "27-year-old (at report; CK measured during the episode after age 19)",
+   "ageMonths": 324,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "compound heterozygous missense mutations, c.250G > A (p.A84T) and c.524G > T (p.R175L), in patient 1 and 2"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "CK",
+     "matrix": "serum",
+     "printedValue": "1509",
+     "printedUnit": "IU/l",
+     "refPrinted": "normal < 269",
+     "value": 1509,
+     "unit": "U/L",
+     "quote": "Serum creatine kinase (CK) level was elevated to 1509 IU/l (normal < 269)"
+    }
+   ],
+   "notes": "ETFDH mutations. CK was measured during an episode of severe weakness with respiratory failure, before riboflavin/carnitine were started. No numeric acylcarnitine or organic acid values are in the text (the table is absent from the text file). Patients 2-4 have no numeric values for listed analytes."
+  },
+  {
+   "pmid": "27896122",
+   "disorderId": "HIBCH",
+   "caseLabel": "Patient II-2",
+   "diseaseAsPrinted": "HIBCH deficiency",
+   "age": "12 months (lactate); age at serum C4OH sample not printed",
+   "ageMonths": 12,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Direct sequencing and PCR-RFLP analysis demonstrated that both patients were homozygous for the mutation and that their parents were heterozygous"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "arterial blood",
+     "printedValue": "16.5",
+     "printedUnit": "mg/dL",
+     "refPrinted": "5–20 mg/dL",
+     "value": 1.83,
+     "unit": "mmol/L",
+     "converted": "×0.11101 from mg/dL",
+     "quote": "Lactate and pyruvate levels in arterial blood (16.5 mg/dL and 1.48 mg/dL, respectively; normal range: 5–20 mg/dL and 0.3–0.9 mg/dL, respectively)"
+    },
+    {
+     "panel": "AC",
+     "analyteId": "C4OH",
+     "matrix": "serum",
+     "printedValue": "0.17",
+     "printedUnit": "nmol/mL",
+     "refPrinted": "controls 0.023 ± 0.010 (mean ± SD, n=6)",
+     "value": 0.17,
+     "unit": "µmol/L",
+     "quote": "Serum C4OH levels of patient II-2 in the non-acute phase and the 6 controls (mean ± SD) were 0.17 and 0.023 ± 0.010 nmol/mL, respectively"
+    }
+   ],
+   "notes": "Lactate measured once in a non-acute phase (\"almost normal\"), unit mg/dL not converted. Ketone bodies (8700 μmol/L at 15 months) are total ketone bodies, not BHB — not recorded. CSF values not recorded. Homozygous HIBCH c.287C>A p.A96D; enzyme activity was measured only in the sister (II-4). Analyte printed as \"hydroxy-C4-carnitine (C4OH)\"."
+  },
+  {
+   "pmid": "27896122",
+   "disorderId": "HIBCH",
+   "caseLabel": "Patient II-4",
+   "diseaseAsPrinted": "HIBCH deficiency",
+   "age": "18 months",
+   "ageMonths": 18,
+   "sex": "F",
+   "confirmation": {
+    "type": "both",
+    "quote": "Direct sequencing and PCR-RFLP analysis demonstrated that both patients were homozygous for the mutation and that their parents were heterozygous"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "15.3",
+     "printedUnit": "mg/dL",
+     "refPrinted": null,
+     "value": 1.7,
+     "unit": "mmol/L",
+     "converted": "×0.11101 from mg/dL",
+     "quote": "Plasma levels of ketone bodies, lactate, and pyruvic acid were 5804 μmol/L, 15.3 mg/dL, and 1.2 mg/dL, respectively"
+    }
+   ],
+   "notes": "Sample taken during an acute decompensation with influenza at 18 months (first acute episode). Unit mg/dL not converted. Total ketone bodies (5804 μmol/L) not recorded (not BHB). Enzymatic: HIBCH activity in lymphoblastoid cells 35% of controls."
+  },
+  {
+   "pmid": "30029694",
+   "disorderId": "LCHAD",
+   "caseLabel": "Patient 1",
+   "diseaseAsPrinted": "LCHAD deficiency",
+   "age": "day 2 (newborn screening); 4 months (decompensation)",
+   "ageMonths": 4,
+   "sex": "M",
+   "confirmation": {
+    "type": "both",
+    "quote": "Diagnosis of LCHAD deficiency was confirmed by analysis of enzyme activity in fibroblasts revealing a reduced activity of LCHAD (4 nmol/min x mg protein; reference 34–114 nmol/min x mg) and a normal activity of LCKAT."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "5",
+     "printedUnit": "mmol/l",
+     "refPrinted": "< 2.1 mmol/l",
+     "value": 5,
+     "unit": "mmol/L",
+     "quote": "lactic acidosis (lactate 5 mmol/l; reference < 2.1 mmol/l), hyperammonemia (188 μmol/l; reference < 55 μmol/l), h"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "188",
+     "printedUnit": "μmol/l",
+     "refPrinted": "< 55 μmol/l",
+     "value": 188,
+     "unit": "µmol/L",
+     "quote": "lactic acidosis (lactate 5 mmol/l; reference < 2.1 mmol/l), hyperammonemia (188 μmol/l; reference < 55 μmol/l), h"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "AST",
+     "matrix": "not stated",
+     "printedValue": "176",
+     "printedUnit": "U/l",
+     "refPrinted": "< 70 U/l",
+     "value": 176,
+     "unit": "U/L",
+     "quote": "aspartate transaminase 176 U/l, reference < 70 U/l; alanine transaminase 141 U/l, reference < 49 U/l"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "ALT",
+     "matrix": "not stated",
+     "printedValue": "141",
+     "printedUnit": "U/l",
+     "refPrinted": "< 49 U/l",
+     "value": 141,
+     "unit": "U/L",
+     "quote": "aspartate transaminase 176 U/l, reference < 70 U/l; alanine transaminase 141 U/l, reference < 49 U/l"
+    }
+   ],
+   "dropped": [
+    {
+     "analyteId": "C16OH",
+     "printed": "1.62 μmol/l",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    },
+    {
+     "analyteId": "C18_1OH",
+     "printed": "0.46 μmol/l",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ],
+   "notes": "Two untreated timepoints, labelled per value in `sample`: newborn screening day 2 and first decompensation at 4 months. Also printed and NOT recorded (repeat timepoints of the same analytes): day-11 screen C16-OH 0.49 / C18:1-OH 0.29 μmol/l; plasma at decompensation C16-OH 15.41 / C18:1-OH 10.67 μmol/l. Molecular confirmation also given: homozygous HADHA c.1528G>C (p.E510Q). Born at 35 weeks. The paper says the specimens were dried blood spots only in the Discussion."
+  },
+  {
+   "pmid": "30029694",
+   "disorderId": "LCHAD",
+   "caseLabel": "Patient 3",
+   "diseaseAsPrinted": "LCHAD deficiency",
+   "age": "day 5 (newborn screening); 5 months (decompensation)",
+   "ageMonths": 5,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Diagnosis of LCHAD deficiency was confirmed by molecular analysis of the HADHA gene revealing the prevalent mutation, c.1528G > C (p.E510Q), in a homozygous state"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "3.6",
+     "printedUnit": "mmol/l",
+     "refPrinted": "< 2.1 mmo/l (sic)",
+     "value": 3.6,
+     "unit": "mmol/L",
+     "quote": "He presented with mild lactic acidosis (3.6 mmol/l; reference < 2.1 mmo/l), hepatopathy (aspartate transaminase 614 U/l, reference 10–50 U/L; alanine transaminase 266 U/l, reference 6–53 U/l;"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "AST",
+     "matrix": "not stated",
+     "printedValue": "614",
+     "printedUnit": "U/l",
+     "refPrinted": "10–50 U/L",
+     "value": 614,
+     "unit": "U/L",
+     "quote": "He presented with mild lactic acidosis (3.6 mmol/l; reference < 2.1 mmo/l), hepatopathy (aspartate transaminase 614 U/l, reference 10–50 U/L; alanine transaminase 266 U/l, reference 6–53 U/l;"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "ALT",
+     "matrix": "not stated",
+     "printedValue": "266",
+     "printedUnit": "U/l",
+     "refPrinted": "6–53 U/l",
+     "value": 266,
+     "unit": "U/L",
+     "quote": "He presented with mild lactic acidosis (3.6 mmol/l; reference < 2.1 mmo/l), hepatopathy (aspartate transaminase 614 U/l, reference 10–50 U/L; alanine transaminase 266 U/l, reference 6–53 U/l;"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "CK",
+     "matrix": "not stated",
+     "printedValue": "485",
+     "printedUnit": "U/l",
+     "refPrinted": "41–330 U/l",
+     "value": 485,
+     "unit": "U/L",
+     "quote": "rhabdomyolysis (creatine kinase 485 U/l; reference 41–330 U/l)"
+    }
+   ],
+   "dropped": [
+    {
+     "analyteId": "C16OH",
+     "printed": "0.31 μmol/l",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    },
+    {
+     "analyteId": "C18_1OH",
+     "printed": "0.47 μmol/l",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ],
+   "notes": "Born at 29 weeks; the day-5 screen was taken while on parenteral nutrition (given for 8 days) and was originally read as normal. Also printed and NOT recorded (repeat timepoint of same analytes): plasma at 5 months C16-OH 0.98 / C18:1-OH 0.74 μmol/l. Not treated for LCHAD deficiency at either timepoint."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Mr C (printed \"Mr C6,7,13\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "43 yr",
+   "ageMonths": 516,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "968",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 968,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Mr C6,7,13 43/M 968 26.1 325"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "26.1",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 26.1,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Mr C6,7,13 43/M 968 26.1 325"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\". Table 2 shows this row is the sample of 4/3/00, drawn before the folate/B12, pyridoxine and AdoMet trials; an earlier sample (9/10/96: 836 / 40.2) is also printed and not recorded."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 10 (printed \"109,11\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "11 yr",
+   "ageMonths": 132,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "439",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 439,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "109,11 11/M 439 7.7 240"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "7.7",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 7.7,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "109,11 11/M 439 7.7 240"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 11 (printed \"119,11\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "15 yr",
+   "ageMonths": 180,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "307",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 307,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "119,11 15/F 307 8.6 268"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "8.6",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 8.6,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "119,11 15/F 307 8.6 268"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 14 (printed \"142,9\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "6.4 yr",
+   "ageMonths": 76.80000000000001,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "206",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 206,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "142,9 6.4/F 206 7.9 378"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "7.9",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 7.9,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "142,9 6.4/F 206 7.9 378"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 2 (printed \"29,10\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "24 yr",
+   "ageMonths": 288,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "349",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 349,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "29,10 24/F 349 5.0 154"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "5.0",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 5,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "29,10 24/F 349 5.0 154"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 3 (printed \"39,11\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "6.5 yr",
+   "ageMonths": 78,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "618",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 618,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "39,11 6.5/F 618 24.9 332"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "24.9",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 24.9,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "39,11 6.5/F 618 24.9 332"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 5 (printed \"52,9\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "12 yr",
+   "ageMonths": 144,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "1,199",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 1199,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "52,9 12/F 1,199 15.1 230"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "15.1",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 15.1,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "52,9 12/F 1,199 15.1 230"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 7 (printed \"72,9\" in Table 1)",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "16 days",
+   "ageMonths": 0.5333333333333333,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma",
+     "printedValue": "47.2",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 47.2,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "a plasma tHcy level of 47.2 mol/L (Table 3)"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma",
+     "printedValue": "1,664",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 1664,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Reference ranges 1,664 47.2 776 146 Start pyridoxine"
+    }
+   ],
+   "notes": "Earliest (pre-treatment) sample of patient 7, who was first misdiagnosed as CBS deficiency. tHcy 47.2 is stated in prose; methionine 1,664 is taken from flattened Table 3, where the age column (\"16 days 16 days 27 days ...\") is separated from the value rows - 1,664 / 47.2 / 776 / 146 are the first value row and precede \"Start pyridoxine\", so the pairing with tHcy 47.2 is secure but the exact age (16 days) is positional. UNITS: micro sign lost in extraction; file prints \"mol/L\". Sex is from the Table 1 row (6.3/M); that later row (methionine 1,394, tHcy 21.9, after a period of methionine restriction) is not recorded as a separate case. Reference ranges from the Table 3 reference row."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient 9 (printed \"99,11\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "6.0 yr",
+   "ageMonths": 72,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "1,265",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 1265,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "99,11 6.0/M 1,265 19.3 591"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "19.3",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 19.3,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "99,11 6.0/M 1,265 19.3 591"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient C (printed \"Patient C8,11\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "19 yr",
+   "ageMonths": 228,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "795",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 795,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Patient C8,11 19/F 795 23.5 340"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "23.5",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 23.5,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Patient C8,11 19/F 795 23.5 340"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\"."
+  },
+  {
+   "pmid": "12145770",
+   "disorderId": "MAT1A",
+   "caseLabel": "Patient C 11-5 (printed \"C 11-512\")",
+   "diseaseAsPrinted": "MAT I/III deficiency",
+   "age": "38 yr",
+   "ageMonths": 456,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Table 1 reports plasma metabolite concentrations for 11 patients with proven MAT I/III defects"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Met",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "64",
+     "printedUnit": "mol/L",
+     "refPrinted": "13-45",
+     "value": 64,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "C 11-512 38/F 64 10.1 140"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "tHcy",
+     "matrix": "plasma (table note: serum or plasma)",
+     "printedValue": "10.1",
+     "printedUnit": "mol/L",
+     "refPrinted": "5.4-13.9",
+     "value": 10.1,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "C 11-512 38/F 64 10.1 140"
+    }
+   ],
+   "notes": "From flattened Table 1 (columns: Patient No., Age/Sex, Methionine, tHcy, Cystathionine; only the first three data columns stay on the patient row). UNITS: the micro sign was lost in text extraction - the file prints \"Methionine (mol/L) tHcy (mol/L)\"; recorded exactly as it stands, check the PDF. Reference ranges from the table's \"Reference range\" row. Patient label in the file has the superscript reference numbers fused to it (given in caseLabel). Table note: \"Serum or plasma samples, usually drawn in the nonfasting state\"; treatment status at sampling not stated per patient. Sarcosine, tCys and the per-patient mutation class (spl/tr/pt) sit in separate flattened column blocks and were NOT recorded because assigning them to rows is positional guesswork. \"Proven\" defect = MAT1A mutation column in the table; the text also speaks of \"those with proven MAT1A mutations\". By position this is the eleventh \"proven\" patient, whose mutation entry appears to be \"wt/pt\" (heterozygous) - mildest row; verify against the PDF."
+  },
+  {
+   "pmid": "9686819",
+   "disorderId": "MCD",
+   "caseLabel": "Index patient (case 1)",
+   "diseaseAsPrinted": "late-onset holocarboxylase synthetase (HCS) deficiency",
+   "age": "13 months (first episode, per abstract)",
+   "ageMonths": 13,
+   "sex": "M",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "The diagnosis of HCS de�ciency was con�rmed in the index case 1 and case 3, and excluded in case 2 by assays in cultured skin �broblasts (Table 4)"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.8",
+     "printedUnit": "mmol/l",
+     "refPrinted": null,
+     "value": 1.8,
+     "unit": "mmol/L",
+     "quote": "Laboratory �ndings showed hypoglycaemia (1.8 mmol/l), metabolic acidosis (pH 7.05, PCO2 11.7, BE-26 mmol/l) with an anion gap of 27 mmol/l, hyperammonaemia of 139 lmol/l (reference value <40), hyperlactataemia of 6.39 mmol/l"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "139",
+     "printedUnit": "lmol/l (µ rendered as \"l\" in text file)",
+     "refPrinted": "<40",
+     "value": 139,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Laboratory �ndings showed hypoglycaemia (1.8 mmol/l), metabolic acidosis (pH 7.05, PCO2 11.7, BE-26 mmol/l) with an anion gap of 27 mmol/l, hyperammonaemia of 139 lmol/l (reference value <40), hyperlactataemia of 6.39 mmol/l"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "not stated",
+     "printedValue": "6.39",
+     "printedUnit": "mmol/l",
+     "refPrinted": "<2",
+     "value": 6.39,
+     "unit": "mmol/L",
+     "quote": "Laboratory �ndings showed hypoglycaemia (1.8 mmol/l), metabolic acidosis (pH 7.05, PCO2 11.7, BE-26 mmol/l) with an anion gap of 27 mmol/l, hyperammonaemia of 139 lmol/l (reference value <40), hyperlactataemia of 6.39 mmol/l"
+    }
+   ],
+   "notes": "First metabolic crisis, before biotin therapy. The case-report text is truncated just before this passage in the text file, so the age is taken from the abstract (\"at the age of 13 and 18 months\"). Second crisis (18 months: glucose 2.2, lactate 9.7 mmol/l) not recorded. Table 1 (urine lactate, 3-HIVA, 3-MCG, MeCit in mmol/mol creatinine) is flattened beyond reliable row/column assignment and was NOT recorded."
+  },
+  {
+   "pmid": "18414145",
+   "disorderId": "NAGS",
+   "caseLabel": "Patient 1",
+   "diseaseAsPrinted": "NAGS deficiency",
+   "age": "presented at age 40; 57-y-old at time of report",
+   "ageMonths": 684,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "revealed NAGS deficiency, based on mutation analysis that showed compound heterozygosity for V350I (GTC to ATC) and L442V (CTG to GTG)"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "plasma",
+     "printedValue": "500",
+     "printedUnit": "µM",
+     "refPrinted": null,
+     "value": 500,
+     "unit": "µmol/L",
+     "quote": "The plasma ammonia level was as high as 500 µM. In addition, she manifested an increased blood glutamine level and diminished blood urea nitrogen."
+    }
+   ],
+   "notes": "Printed as a peak ('as high as 500 µM') in the description of the presentation at age 40; exact timing relative to any treatment is not stated. Glutamine is described only qualitatively. Study-period values are in figures, not in the text."
+  },
+  {
+   "pmid": "24485820",
+   "disorderId": "OTC",
+   "caseLabel": "Illustrative case (part 2, case 8)",
+   "diseaseAsPrinted": "OTCD (ornithine transcarbamylase deficiency)",
+   "age": "19-month-old",
+   "ageMonths": 19,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "The diagnosis of OTCD was confirmed by genotyping which identified a heterozygous c.67C>T (p.R23X) mutation"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "ALT",
+     "matrix": "not stated",
+     "printedValue": "906",
+     "printedUnit": "IU/L",
+     "refPrinted": null,
+     "value": 906,
+     "unit": "U/L",
+     "quote": "was found to have an ALT of 906 IU/L, an INR of 3.9, a PTT of 46, and ammonia of 161 μmol/L"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "161",
+     "printedUnit": "μmol/L",
+     "refPrinted": null,
+     "value": 161,
+     "unit": "µmol/L",
+     "quote": "was found to have an ALT of 906 IU/L, an INR of 3.9, a PTT of 46, and ammonia of 161 μmol/L"
+    }
+   ],
+   "notes": "Presentation with acute liver failure at an outside hospital; OTCD treatment was started on hospital day 10, so these are pre-treatment values. Sample matrix is not printed. Urine orotic acid and uracil are described only as \"elevated\" (no numbers). Rest of the paper is cohort means."
+  },
+  {
+   "pmid": "20566609",
+   "disorderId": "PA",
+   "caseLabel": "Subject 2",
+   "diseaseAsPrinted": "propionic acidemia",
+   "age": "3rd day of life",
+   "ageMonths": null,
+   "sex": "F",
+   "confirmation": {
+    "type": "biochemical",
+    "quote": "She was diagnosed with propionic acidemia by urinary organic acid and plasma acylcarnitine analyses."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "808",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 808,
+     "unit": "µmol/L",
+     "quote": "She presented on the 3rd day of life with hypothermia, metabolic acidosis and hyperammonemia (808 μM)"
+    }
+   ],
+   "notes": "Presenting (neonatal) ammonia from the case vignette of an N-carbamylglutamate trial; no reference range printed. This paper is cited in the app under OTC/CPS1 but the patients have propionic acidemia. Chronic range 55 to 122 μM not recorded."
+  },
+  {
+   "pmid": "20566609",
+   "disorderId": "PA",
+   "caseLabel": "Subject 3",
+   "diseaseAsPrinted": "propionic acidemia",
+   "age": "2 weeks of age",
+   "ageMonths": 0.4666666666666667,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "He was found to be heterozygous for a c.183+3 G>C mutation in the beta-subunit gene of propionyl-CoA carboxylase (PCCB)."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "plasma",
+     "printedValue": "382",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 382,
+     "unit": "µmol/L",
+     "quote": "was found to have a mild metabolic acidosis and a plasma ammonia level of 382 μM."
+    }
+   ],
+   "notes": "Presenting (neonatal) ammonia from the case vignette of an N-carbamylglutamate trial; no reference range printed. This paper is cited in the app under OTC/CPS1 but the patients have propionic acidemia. Molecular confirmation is partial as printed: heterozygous PCCB c.183+3 G>C plus two \"undocumented sequence variants, both potentially pathogenic\" (c.734G>A, c.967-14 A>G); the diagnosis itself was made \"by plasma acylcarnitine and urine organic acid analyses\"."
+  },
+  {
+   "pmid": "20566609",
+   "disorderId": "PA",
+   "caseLabel": "Subject 4",
+   "diseaseAsPrinted": "propionic acidemia",
+   "age": "10 days of age",
+   "ageMonths": 0.3333333333333333,
+   "sex": "F",
+   "confirmation": {
+    "type": "biochemical",
+    "quote": "The diagnosis of propionic acidemia was confirmed via urine organic acid analysis."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "plasma",
+     "printedValue": "459",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 459,
+     "unit": "µmol/L",
+     "quote": "she was noted to have acidosis, ketosis and a plasma ammonia level of 459 μM."
+    }
+   ],
+   "notes": "Presenting (neonatal) ammonia from the case vignette of an N-carbamylglutamate trial; no reference range printed. This paper is cited in the app under OTC/CPS1 but the patients have propionic acidemia. Born at 34 weeks. \"Peak ammonia in the neonatal period was 1349 μM\" also printed - not recorded (later timepoint, same analyte)."
+  },
+  {
+   "pmid": "20566609",
+   "disorderId": "PA",
+   "caseLabel": "Subject 5",
+   "diseaseAsPrinted": "propionic acidemia",
+   "age": "4 days of age",
+   "ageMonths": 0.13333333333333333,
+   "sex": "F",
+   "confirmation": {
+    "type": "biochemical",
+    "quote": "The diagnosis of propionic acidemia was confirmed via urine organic acid analysis."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "plasma",
+     "printedValue": "735",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 735,
+     "unit": "µmol/L",
+     "quote": "she presented with lethargy, acidosis, and a plasma ammonia level of 735 μM."
+    }
+   ],
+   "notes": "Presenting (neonatal) ammonia from the case vignette of an N-carbamylglutamate trial; no reference range printed. This paper is cited in the app under OTC/CPS1 but the patients have propionic acidemia. Her own molecular tests were pending; her sister (subject 6) is homozygous for a PCCB mutation."
+  },
+  {
+   "pmid": "20566609",
+   "disorderId": "PA",
+   "caseLabel": "Subject 7",
+   "diseaseAsPrinted": "propionic acidemia",
+   "age": "4 days of age",
+   "ageMonths": 0.13333333333333333,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Mutation analysis revealed that he was homozygous for the frame-shift G216fs mutation in the alpha-subunit of the propionyl-CoA carboxylase A gene."
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "1200",
+     "printedUnit": "μM",
+     "refPrinted": null,
+     "value": 1200,
+     "unit": "µmol/L",
+     "quote": "who presented at 4 days of age with severe hyperammonemia (1200 μM)"
+    }
+   ],
+   "notes": "Presenting (neonatal) ammonia from the case vignette of an N-carbamylglutamate trial; no reference range printed. This paper is cited in the app under OTC/CPS1 but the patients have propionic acidemia. "
+  },
+  {
+   "pmid": "24204001",
+   "disorderId": "PCD_DEF",
+   "caseLabel": "Patient 1 (BIODEF 272)",
+   "diseaseAsPrinted": "hyperphenylalaninemia, tetrahydrobiopterin-deficient (HPABH4D), PCBD1",
+   "age": "3.5 weeks",
+   "ageMonths": 0.8166666666666667,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "showing that he was homozygous for a c.312C.T (p.Gln97*) mutation in the PCBD1 gene"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Phe",
+     "matrix": "not stated",
+     "printedValue": "2589",
+     "printedUnit": "mmol/L (as in text file; µ rendered as \"m\")",
+     "refPrinted": null,
+     "value": 2589000,
+     "unit": "µmol/L",
+     "converted": "×1000 from mmol/L",
+     "quote": "this markedly increased to a peak of 2589 mmol/L at 3.5 weeks"
+    }
+   ],
+   "notes": "UNIT: the text file prints \"mmol/L\"; this is an extraction artefact for µmol/L (2589 mmol/L is impossible). Peak value before the diagnosis was made; treatment status at that moment is implied untreated but not explicitly stated."
+  },
+  {
+   "pmid": "24204001",
+   "disorderId": "PCD_DEF",
+   "caseLabel": "Patient 3 (BIODEF 319)",
+   "diseaseAsPrinted": "hyperphenylalaninemia, tetrahydrobiopterin-deficient (HPABH4D), PCBD1",
+   "age": "17 years",
+   "ageMonths": 204,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "Molecular analysis revealed compound heterozygous c.309G. A/c.312C.T (p.Glu96Lys/p.Gln97*) mutations in the PCBD1 gene"
+   },
+   "treatedAtSampling": false,
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Phe",
+     "matrix": "not stated",
+     "printedValue": "120",
+     "printedUnit": "mmol/L (as in text file; µ rendered as \"m\")",
+     "refPrinted": "n,60 mmol/L (i.e. n<60; \"<\" lost)",
+     "value": 120000,
+     "unit": "µmol/L",
+     "converted": "×1000 from mmol/L",
+     "quote": "had slightly elevated phenylalanine levels of 120 mmol/L (n,60 mmol/L)"
+    }
+   ],
+   "notes": "NOT the diagnostic sample: follow-up at 17 years, about 1 year after stopping BH4 (no numeric neonatal value is printed). Same µ→m unit artefact. Patient attribution: the paragraph opens \"Patient 3 (BIODEF 319) is the first child of nonconsanguineous parents\" and the value and genotype follow in that paragraph. Diagnosed with hyperphenylalaninemia and primapterinuria at 1 month; also has MODY-type diabetes (glucose 6.4 mmol/L, N=4.4-6.1, printed in Results but not recorded as it reflects the diabetes rather than the index diagnosis sample). Serum uric acid etc. in Table 1 are flattened and were not recorded. Patient 2 (BIODEF 329) has no numeric values for listed analytes."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 1",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 24 hours (age at sampling not printed)",
+   "ageMonths": 0.03333333333333333,
+   "sex": "F",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "253",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 253,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "46",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 46,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "453",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 453,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "538",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 538,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "202",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 202,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "66",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 66,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "15.8",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 15.8,
+     "unit": "mmol/L",
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.70",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 1.7,
+     "unit": "mmol/L",
+     "quote": "1 253 46 453 538 202 66 15.8 24.6 1.70 2.19 1.54 158 2.8%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 2",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 3 hours (age at sampling not printed)",
+   "ageMonths": 0.004166666666666667,
+   "sex": "F",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "46",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 46,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "43",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 43,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "353",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 353,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "362",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 362,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "280",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 280,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "58",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 58,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "27.0",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 27,
+     "unit": "mmol/L",
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.00",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 2,
+     "unit": "mmol/L",
+     "quote": "2 46 43 353 362 280 58 27.0 30.0 2.00 3.40 0.70 147 10.0%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 3",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 10 hours (age at sampling not printed)",
+   "ageMonths": 0.013888888888888888,
+   "sex": "F",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "87",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 87,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "50",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 50,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "476",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 476,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "630",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 630,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "421",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 421,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "142",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 142,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "10.3",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 10.3,
+     "unit": "mmol/L",
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.42",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 1.42,
+     "unit": "mmol/L",
+     "quote": "3 87 50 476 630 421 142 10.3 32.0 1.42 2.60 1.00 140 1.0%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 4",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 2 hours (age at sampling not printed)",
+   "ageMonths": 0.002777777777777778,
+   "sex": "M",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "92",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 92,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "397",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 397,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "425",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 425,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "547",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 547,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "451",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 451,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "143",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 143,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "22.0",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 22,
+     "unit": "mmol/L",
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.00",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 1,
+     "unit": "mmol/L",
+     "quote": "4 92 397 425 547 451 143 22.0 40.0 1.00 1.20 0.50 147 5.0%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 5",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 24 hours (age at sampling not printed)",
+   "ageMonths": 0.03333333333333333,
+   "sex": "M",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "77",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 77,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "66",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 66,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "372",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 372,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "150",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 150,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "300",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 300,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "123",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 123,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "24.0",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 24,
+     "unit": "mmol/L",
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.80",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 1.8,
+     "unit": "mmol/L",
+     "quote": "5 77 66 372 150 300 123 24.0 35.0 1.80 2.50 1.20 139 3.5%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 6",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 72 hours (age at sampling not printed)",
+   "ageMonths": 0.1,
+   "sex": "M",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "79",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 79,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "513",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 513,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "157",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 157,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "421",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 421,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "774",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 774,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "131",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 131,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "7.5",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 7.5,
+     "unit": "mmol/L",
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.20",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 2.2,
+     "unit": "mmol/L",
+     "quote": "6 79 513 157 421 774 131 7.5 28.0 2.20 4.20 1.80 136 10.0%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 7",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 1 hour (age at sampling not printed)",
+   "ageMonths": 0.001388888888888889,
+   "sex": "M",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "400",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 400,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Gln",
+     "matrix": "plasma",
+     "printedValue": "54",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 578 92mol/L",
+     "value": 54,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "178",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 178,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "197",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 197,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "150",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 150,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "54",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 54,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "6.9",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 6.9,
+     "unit": "mmol/L",
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.42",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 1.42,
+     "unit": "mmol/L",
+     "quote": "7 400 54 178 197 150 54 6.9 68.0 1.42 0.43 0.60 150 2.5%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 8",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 2 hours (age at sampling not printed)",
+   "ageMonths": 0.002777777777777778,
+   "sex": "F",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "130",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 130,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "435",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 435,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "612",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 612,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "306",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 306,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "48",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 48,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "8.6",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 8.6,
+     "unit": "mmol/L",
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "1.50",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 1.5,
+     "unit": "mmol/L",
+     "quote": "8 130 498b 435 612 306 48 8.6 61.0 1.50 0.42 0.50 148 2.3%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte. Glutamine for this patient is footnoted as unreliable (threonine interference) and was NOT recorded."
+  },
+  {
+   "pmid": "16278852",
+   "disorderId": "PCDEF",
+   "caseLabel": "Patient 9",
+   "diseaseAsPrinted": "French form (type B) of pyruvate carboxylase (PC) deficiency",
+   "age": "neonate; age at onset 24 hours (age at sampling not printed)",
+   "ageMonths": 0.03333333333333333,
+   "sex": "M",
+   "confirmation": {
+    "type": "enzymatic",
+    "quote": "enzymatic studies, which were always performed in cultured fibroblasts, and PC activity was determined as described previously"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "PAA",
+     "analyteId": "Cit",
+     "matrix": "plasma",
+     "printedValue": "60",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 26 7mol/L",
+     "value": 60,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Lys",
+     "matrix": "plasma",
+     "printedValue": "402",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 183 39mol/L",
+     "value": 402,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Pro",
+     "matrix": "plasma",
+     "printedValue": "167",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 180 47mol/L",
+     "value": 167,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    },
+    {
+     "panel": "PAA",
+     "analyteId": "Ala",
+     "matrix": "plasma",
+     "printedValue": "604",
+     "printedUnit": "mol/L",
+     "refPrinted": "normal values: 312 78mol/L",
+     "value": 604,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Ammonia",
+     "matrix": "not stated",
+     "printedValue": "133",
+     "printedUnit": "mol/L",
+     "refPrinted": null,
+     "value": 133,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Lactate",
+     "matrix": "plasma",
+     "printedValue": "6.5",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 6.5,
+     "unit": "mmol/L",
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    },
+    {
+     "panel": "MISC",
+     "analyteId": "Glucose",
+     "matrix": "not stated",
+     "printedValue": "2.20",
+     "printedUnit": "mmol/L",
+     "refPrinted": null,
+     "value": 2.2,
+     "unit": "mmol/L",
+     "quote": "9 60 512b 402 167 604 133 6.5 53.0 2.20 3.10 1.40 135 3.1%"
+    }
+   ],
+   "notes": "From flattened Table 3. Column order taken from the header \"Patient Cit Glut Lys Prol Ala NH4 Lact L/P Gluc KB KB Na Enzyme No.\" - the row quote holds, in order: patient no., Cit, Glut, Lys, Prol, Ala, NH4, Lact, L/P, Gluc, KB, KB ratio, Na, enzyme activity (last token, % residual PC activity in fibroblasts). Column assignment was cross-checked against the ranges in the running text (lactate 6.5-27, citrulline 46-400, glutamine 43-513, glucose 1-2.2, Na 135-158). Amino-acid and NH4 units print as \"mol/L\" (µ lost); reference values print as mean SD with the ± lost (e.g. \"26 7mol/L\" = 26 ± 7 µmol/L). Table does not say at which timepoint each value was taken (methods: measured \"initially and on several occasions during the follow-up\") nor the matrix for NH4/glucose. Total ketone bodies (KB) not recorded - not a listed analyte. Glutamine for this patient is footnoted as unreliable (threonine interference) and was NOT recorded."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 16",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "6y (age at sample collection)",
+   "ageMonths": 72,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "UOA",
+     "analyteId": "EMA",
+     "matrix": "urine",
+     "printedValue": "73",
+     "printedUnit": "�mol/mmol creatinine",
+     "refPrinted": "0-2 y: 0-15; >=2 y: 0-8 (table footnote)",
+     "value": 73,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": " 16 c.1058CT c.625GA 6y 73 0.83"
+    },
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.83",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.83,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 16 c.1058CT c.625GA 6y 73 0.83"
+    }
+   ],
+   "notes": "mutation/variant group (one ACADS mutation + one susceptibility variant). Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 17",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "1y (age at sample collection)",
+   "ageMonths": 12,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "1.73",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 1.73,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 17 c.1058CT c.625GA 1y 60-110 1.73"
+    }
+   ],
+   "notes": "mutation/variant group (one ACADS mutation + one susceptibility variant). Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 2",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "7 mo (age at sample collection)",
+   "ageMonths": 7,
+   "sex": null,
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "3.22",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 3.22,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": "Patient 2 c.988CT�, c.625GA c.1147CT 7 mo 261-414 3.22"
+    }
+   ],
+   "notes": "mutation/mutation group. Row of Table 1/Table 3 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 23",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "2y (age at sample collection)",
+   "ageMonths": 24,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.83",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.83,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 23 c.625GA c.625GA 2y 13-20 0.83"
+    }
+   ],
+   "notes": "VARIANT/VARIANT group: carries only the common ACADS susceptibility variants (c.625G>A / c.511C>T) on both alleles — the paper counts these as SCADD but notes ~6% of the general population share this genotype; reviewer may wish to exclude. Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 24",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "3y (age at sample collection)",
+   "ageMonths": 36,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.32",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.32,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 24 c.625GA c.625GA 3y 8-30 0.32"
+    }
+   ],
+   "notes": "VARIANT/VARIANT group: carries only the common ACADS susceptibility variants (c.625G>A / c.511C>T) on both alleles — the paper counts these as SCADD but notes ~6% of the general population share this genotype; reviewer may wish to exclude. Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 28",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "4y (age at sample collection)",
+   "ageMonths": 48,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.36",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.36,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 28 c.625GA c.625GA 4y 8-14 0.36"
+    }
+   ],
+   "notes": "VARIANT/VARIANT group: carries only the common ACADS susceptibility variants (c.625G>A / c.511C>T) on both alleles — the paper counts these as SCADD but notes ~6% of the general population share this genotype; reviewer may wish to exclude. Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 29",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "2y (age at sample collection)",
+   "ageMonths": 24,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "UOA",
+     "analyteId": "EMA",
+     "matrix": "urine",
+     "printedValue": "22",
+     "printedUnit": "�mol/mmol creatinine",
+     "refPrinted": "0-2 y: 0-15; >=2 y: 0-8 (table footnote)",
+     "value": 22,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": " 29 c.625GA c.625GA 2y 22 0.67"
+    },
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.67",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.67,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 29 c.625GA c.625GA 2y 22 0.67"
+    }
+   ],
+   "notes": "VARIANT/VARIANT group: carries only the common ACADS susceptibility variants (c.625G>A / c.511C>T) on both alleles — the paper counts these as SCADD but notes ~6% of the general population share this genotype; reviewer may wish to exclude. Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 30",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "4y (age at sample collection)",
+   "ageMonths": 48,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.23",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.23,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 30 c.511CT c.625GA 4y 28-30 0.23"
+    }
+   ],
+   "notes": "VARIANT/VARIANT group: carries only the common ACADS susceptibility variants (c.625G>A / c.511C>T) on both alleles — the paper counts these as SCADD but notes ~6% of the general population share this genotype; reviewer may wish to exclude. Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 31",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "3y (age at sample collection)",
+   "ageMonths": 36,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "UOA",
+     "analyteId": "EMA",
+     "matrix": "urine",
+     "printedValue": "12",
+     "printedUnit": "�mol/mmol creatinine",
+     "refPrinted": "0-2 y: 0-15; >=2 y: 0-8 (table footnote)",
+     "value": 12,
+     "unit": "mmol/mol Cr",
+     "unitRepaired": true,
+     "quote": " 31 c.511CT c.511CT 3y 12 0.71"
+    },
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.71",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.71,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 31 c.511CT c.511CT 3y 12 0.71"
+    }
+   ],
+   "notes": "VARIANT/VARIANT group: carries only the common ACADS susceptibility variants (c.625G>A / c.511C>T) on both alleles — the paper counts these as SCADD but notes ~6% of the general population share this genotype; reviewer may wish to exclude. Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 7",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "3 mo (age at sample collection)",
+   "ageMonths": 3,
+   "sex": "F",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.96",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.96,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 7 c.575CT, c.625GA c.625GA 3 mo 44-72 0.96"
+    }
+   ],
+   "notes": "mutation/variant group (one ACADS mutation + one susceptibility variant). Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  },
+  {
+   "pmid": "16926354",
+   "disorderId": "SCAD",
+   "caseLabel": "Patient 9",
+   "diseaseAsPrinted": "short-chain acyl-CoA dehydrogenase deficiency (SCADD)",
+   "age": "9 mo (age at sample collection)",
+   "ageMonths": 9,
+   "sex": "M",
+   "confirmation": {
+    "type": "molecular",
+    "quote": "in combination with (2) a mutation and/or the c.511CT or c.625GA susceptibility variants on each ACADS allele"
+   },
+   "treatedAtSampling": "unknown",
+   "values": [
+    {
+     "panel": "AC",
+     "analyteId": "C4",
+     "matrix": "plasma",
+     "printedValue": "0.44",
+     "printedUnit": "�mol/L",
+     "refPrinted": "maximum normal 0.58 (table footnote)",
+     "value": 0.44,
+     "unit": "µmol/L",
+     "unitRepaired": true,
+     "quote": " 9 c.989GA� c.625GA 9 mo 14-26 0.44"
+    }
+   ],
+   "notes": "mutation/variant group (one ACADS mutation + one susceptibility variant). Row of Table 1 (row-wise flattened; genotype, age, EMA, C4-C in that order). Only single printed values recorded; where the paper printed a range across samples (e.g. EMA) it was skipped. The µ of the units is a replacement character in the text file. Samples \"under nonstressed conditions\"; C4-C matrix given as \"plasma\" in the case definition and \"blood\" in Methods. Sex taken from flattened Table 2 (Patient No. / Sex/Age of onset). Mutation arrows (>) are missing from the genotype strings in the text file."
+  }
+ ],
+ "excluded": [
+  {
+   "pmid": "26026795",
+   "disorderId": "HIBCH",
+   "caseLabel": "Patient 1 (IV-2)",
+   "reason": "no usable value",
+   "dropped": [
+    {
+     "analyteId": "C4OH",
+     "printed": "0.88 μM",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ]
+  },
+  {
+   "pmid": "26026795",
+   "disorderId": "HIBCH",
+   "caseLabel": "Patient 2 (IV-3)",
+   "reason": "no usable value",
+   "dropped": [
+    {
+     "analyteId": "C4OH",
+     "printed": "1.23 μM",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ]
+  },
+  {
+   "pmid": "19821145",
+   "disorderId": "CBLC",
+   "caseLabel": "single patient",
+   "reason": "sample taken on treatment"
+  },
+  {
+   "pmid": "16317551",
+   "disorderId": "SBCAD",
+   "caseLabel": "Patient 1",
+   "reason": "no usable value",
+   "dropped": [
+    {
+     "analyteId": "C5",
+     "printed": "0.39 lM",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ]
+  },
+  {
+   "pmid": "30029694",
+   "disorderId": "LCHAD",
+   "caseLabel": "Patient 2",
+   "reason": "no usable value",
+   "dropped": [
+    {
+     "analyteId": "C16OH",
+     "printed": "0.35 μmol/l",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    },
+    {
+     "analyteId": "C18_1OH",
+     "printed": "0.06 μmol/l",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ]
+  },
+  {
+   "pmid": "17208640",
+   "disorderId": "MCAD",
+   "caseLabel": "Screened baby who died at 3 days of age",
+   "reason": "no usable value",
+   "dropped": [
+    {
+     "analyteId": "C8",
+     "printed": "34 mol/L",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ]
+  },
+  {
+   "pmid": "29440907",
+   "disorderId": "MAT1A",
+   "caseLabel": "Case report (40-month-old male)",
+   "reason": "no usable value",
+   "dropped": [
+    {
+     "analyteId": "Met",
+     "printed": "105 µmol/L",
+     "reason": "matrix: dried blood spot, screening or post-mortem sample"
+    }
+   ]
+  },
+  {
+   "pmid": "18414145",
+   "disorderId": "PA",
+   "caseLabel": "Patient 2",
+   "reason": "sample taken on treatment"
+  }
+ ],
+ "generated": "2026-12-06"
+}

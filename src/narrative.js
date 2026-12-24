@@ -8,6 +8,7 @@
 // carries age, sex, panels, values, modifiers and the differential — what the
 // interpretation actually needs — and nothing that identifies the person.
 // narrative.test.js asserts that the label and date of birth never appear.
+import { formatLeadRatio } from "./scoring.js";
 import { PANEL_ANALYTES, DISORDER_MAP } from "./analytes.js";
 import { MODIFIER_MAP } from "./modifiers.js";
 
@@ -48,8 +49,8 @@ export function buildNarrativePrompt({ ageStr = "", sex = "", values, activeModi
   const diffLines = top5.map((r, i) => {
     const rel = lead && lead.score > 0 ? (r.score / lead.score) : 0;
     const tag = i === 0
-      ? (r.separation ? ` — ${r.separation.label.toLowerCase()}${Number.isFinite(r.leadRatio) ? `, ${r.leadRatio.toFixed(2)}× the next candidate` : ""}` : "")
-      : ` — ${(rel * 100).toFixed(0)}% of the leader's score`;
+      ? (r.separation ? ` — ${r.separation.label.toLowerCase()}${Number.isFinite(r.leadRatio) ? `, explains the values ${formatLeadRatio(r.leadRatio)} better than the next candidate` : ""}` : "")
+      : ` — ${(rel * 100).toFixed(0)}% of the leader's weight of evidence`;
     return `${i + 1}. ${r.name} (${r.category})${tag}`;
   });
   const modLabels = activeModifiers.map((id) => MODIFIER_MAP[id]?.label || id);

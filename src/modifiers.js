@@ -562,6 +562,20 @@ export const CLINICAL_CONTEXTS = [
 
 export const CLINICAL_CONTEXT_MAP = Object.fromEntries(CLINICAL_CONTEXTS.map(c=>[c.id,c]));
 
+/**
+ * The context's shift to a disorder's log-odds (natural log), for the likelihood
+ * model. The table values are used as they stand — expert-set, see above — so
+ * the largest (0.6) multiplies the odds by about 1.8: enough to order two
+ * candidates the biochemistry cannot separate, never enough to overturn one
+ * decisive marker.
+ */
+export function contextLogPrior(disorderId, contextId){
+  if(!contextId) return 0;
+  const ctx=CLINICAL_CONTEXT_MAP[contextId];
+  return ctx?(ctx.priors[disorderId]??0):0;
+}
+
+// Legacy score only (kept for scripts/calibrate-scores.mjs).
 export function applyContextPrior(score, disorderId, contextId){
   if(!contextId) return score;
   const ctx=CLINICAL_CONTEXT_MAP[contextId];

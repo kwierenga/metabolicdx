@@ -456,19 +456,19 @@ export const METHOD_REFS = {
   tailModel: {
     label: "Log-normal tail model",
     claim:
-      "Metabolite concentrations treated as log-normal; rarity scored from a Student-t tail rather than a binary cut-off.",
+      "Metabolite concentrations treated as log-normal with heavy (Student-t) tails; the reference distribution each likelihood ratio is measured against is derived from the reference interval.",
     ref: ["marquardt-2012-clir", "schulze-2003-expanded-nbs"],
   },
   analyticalCeiling: {
     label: "Analytical sensitivity ceiling",
     claim:
-      "Scores capped for disorders with documented interlaboratory proficiency-testing limits.",
+      "Flagged, not scored: disorders with documented interlaboratory proficiency-testing limits carry a warning that a weak profile does not exclude them.",
     ref: ["oglesbee-2018-cap-acmg"],
   },
   lrProduct: {
     label: "Likelihood-ratio product",
     claim:
-      "Naive-Bayes product of per-analyte likelihood ratios. The LR>10 / LR>100 interpretive bands are the standard diagnostic-test thresholds; the product itself is this tool's own construction, not a published algorithm.",
+      "Disorders are ranked by a naive-Bayes product of per-marker likelihood ratios; correlated markers are counted once. The LR>10 / LR>100 bands are the standard diagnostic-test thresholds. The per-marker ratios are computed from stated assumptions (sensitivity by marker tier, specificity by analyte class, a generic disease distribution) — they are this tool's own construction, not published values. Its measured accuracy is on the Methods & Validation page.",
     ref: ["jaeschke-1994-likelihood-ratios", "marquardt-2012-clir"],
   },
   postAnalyticalTriage: {

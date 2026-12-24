@@ -1,3 +1,8 @@
+// RETIRED METRIC (2026-12-06). This script measures the LEGACY weighted score,
+// which no longer ranks anything: the live ranking is the likelihood model and
+// its accuracy is measured by scripts/validate-engine.mjs. Kept because the
+// commits that introduced separation (e1d2f56, 05beb11) cite its output.
+//
 // What does a score actually mean?
 //
 // golden.test.js and scoring-coverage.test.js both ask "does the right disorder
@@ -29,7 +34,11 @@
 //
 // Run: node scripts/calibrate-scores.mjs [--csv]
 
-import { runAnalysis, initValues, confLevel } from "../src/scoring.js";
+import { runAnalysis as runLive, initValues, confLevel } from "../src/scoring.js";
+// The legacy ranking: same engine run, ordered by the retired score.
+const runAnalysis = (v) => ({ results: runLive(v).results
+  .map((r) => ({ ...r, score: r.legacyScore, leadRatio: undefined }))
+  .sort((a, b) => b.score - a.score) });
 import { DISORDERS } from "../src/disorders.js";
 import { ANALYTE_MAP } from "../src/analytes.js";
 

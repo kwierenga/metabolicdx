@@ -36,7 +36,7 @@ describe("buildNarrativePrompt", () => {
 
   it("describes the differential by separation, never as a percentage score", () => {
     expect(prompt).not.toMatch(/score \d+\/100/);
-    expect(prompt).toMatch(/of the leader's score|× the next candidate|sole candidate/);
+    expect(prompt).toMatch(/of the leader's weight of evidence|× better than the next candidate|sole candidate/);
     expect(prompt).toMatch(/not a probability/);
   });
 

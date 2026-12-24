@@ -4,6 +4,7 @@ import AuthGate, { SignOutButton } from "./components/AuthGate.jsx";
 import { DISORDERS, KB_VERSION, KB_DATE, KB_HASH } from "./disorders.js";
 import { METHOD_REFS, getRef, refUrl, formatRef, shortRef, resolveRefs } from "./references.js";
 import ReferenceList from "./components/ReferenceList.jsx";
+import ValidationView from "./components/ValidationView.jsx";
 import {
   StorageConflictError, StorageNotMigratedError, currentStamp, isStale,
   loadList, loadDeleted, loadFullCase, loadTraining, saveCase, deleteCase, restoreCase, seedOnce,
@@ -21,7 +22,8 @@ import {
 import { CLINICAL_CONTEXTS, MODIFIERS, MODIFIER_GROUPS, MODIFIER_MAP } from "./modifiers.js";
 import {
   computeCovariateZscore, computeLearnedWeights, countAbnormal, countEntered,
-  getAgeGroup, normalizeValues, parseAgeMonths, parseDemoForCovariates, rankByPosterior, runAnalysis
+  getAgeGroup, sourcedInterval, normalizeValues, parseAgeMonths, parseDemoForCovariates, rankByPosterior, runAnalysis,
+  formatLeadRatio, formatLR,
 } from "./scoring.js";
 import { detectArtifactSignals, diagnosticRatioFlags, runQcChecks } from "./qc.js";
 import { TREND_KEY_ANALYTES, nearMissKeys, patientKey } from "./patient.js";
@@ -506,7 +508,8 @@ function ResultCard({result,rank}){
   const hasLearnedAdjust=result.supporting.some(m=>m.lrInfo&&m.lrInfo.lr!==null);
   const hasSuppressed=result.supporting.some(m=>m.suppFactor<1);
   const warningCount=result.warnings?.length??0;
-  const hasNegEvidence=result.negPoss>0&&result.negEarned>0;
+  const against=result.supporting.filter(m=>m.counted&&m.logLR<-0.1);
+  const hasNegEvidence=against.length>0||(result.mustBeNormal?.length??0)>0;
   const hasConcordance=(result.concordantPanels||0)>=2;
   return(
     <div className={`border rounded-xl overflow-hidden bg-white ${warningCount>0?"border-orange-200":"border-slate-200"}`}>
@@ -516,15 +519,15 @@ function ResultCard({result,rank}){
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-semibold text-sm text-slate-800">{result.name}</span>
             {sep&&<span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${sep.cls}`} title={sep.note}>
-              {sep.label}{Number.isFinite(result.leadRatio)?` · ${result.leadRatio.toFixed(2)}× next`:""}
+              {sep.label}{Number.isFinite(result.leadRatio)?` · ${formatLeadRatio(result.leadRatio)} next`:""}
             </span>}
-            {!sep&&result.coDifferential&&<span className="text-[10px] font-bold px-1.5 py-0.5 rounded border text-slate-700 bg-slate-100 border-slate-300" title="Within 10% of the leader's score. The biochemistry does not separate these; both need to be pursued.">CO-DIFFERENTIAL</span>}
+            {!sep&&result.coDifferential&&<span className="text-[10px] font-bold px-1.5 py-0.5 rounded border text-slate-700 bg-slate-100 border-slate-300" title="Less than 2× behind the leader. The biochemistry entered does not separate these; both need to be pursued.">CO-DIFFERENTIAL</span>}
             {peers.length>0&&<span className="text-[10px] px-1.5 py-0.5 rounded border text-indigo-700 bg-indigo-50 border-indigo-200" title={`Shares every scored marker with ${peers.join(", ")}. These cannot be separated on these panels; confirmatory testing decides.`}>family of {peers.length+1}</span>}
-            {result.posteriorOdds!=null&&<span className="text-[10px] font-mono px-1.5 py-0.5 rounded border text-indigo-700 bg-white border-indigo-200" title="Prior odds from sourced birth prevalence × this tool's LR product. The LR product is an unvalidated construction, so this is a proxy, not a probability.">post-test odds {fmtOdds(result.posteriorOdds)}</span>}
+            {result.posteriorOdds!=null&&<span className="text-[10px] font-mono px-1.5 py-0.5 rounded border text-indigo-700 bg-white border-indigo-200" title="Prior odds from sourced birth prevalence × this result's likelihood ratio. The ratio rests on stated assumptions, not published per-marker values, so this is a proxy, not a probability.">post-test odds {fmtOdds(result.posteriorOdds)}</span>}
             {hasLearnedAdjust&&<span className="text-[10px] text-violet-600 bg-violet-50 border border-violet-200 px-1.5 py-0.5 rounded font-semibold">model-adjusted</span>}
             {hasSuppressed&&<span className="text-[10px] text-orange-600 bg-orange-50 border border-orange-200 px-1.5 py-0.5 rounded font-semibold">⚠ context-modified</span>}
-            {hasNegEvidence&&<span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded font-semibold" title={`${result.negEarned.toFixed(1)}/${result.negPoss.toFixed(1)} negative-evidence weight: normal analytes in run panels reduce this score`}>↓ neg-evidence</span>}
-            {result.ceilingHit&&<span className="text-[10px] text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded font-semibold" title={`Score capped at ${Math.round(result.analyticalCeiling*100)}% — real-world analytic sensitivity is limited for this disorder (Oglesbee 2018, PMID 28661487)`}>⚠ sensitivity-capped</span>}
+            {hasNegEvidence&&<span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded font-semibold" title={`Counts against this disorder: ${[...against.map(m=>`${m.analyte.name} measured and not abnormal`),...(result.mustBeNormal||[]).map(m=>`${ANALYTE_MAP[m.id]?.name??m.id} abnormal, which this disorder does not explain`)].join("; ")}`}>↓ neg-evidence</span>}
+            {result.analyticalCeiling&&<span className="text-[10px] text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded font-semibold" title={`Proficiency-testing sensitivity for this disorder was about ${Math.round(result.analyticalCeiling*100)}% (Oglesbee 2018, PMID 28661487): laboratories miss it on a real profile more often than most. A weak or absent signal does not exclude it.`}>⚠ often missed by labs</span>}
             {warningCount>0&&<span className="text-[10px] text-orange-700 font-bold">· {warningCount} warning{warningCount>1?"s":""}</span>}
           </div>
           <div className="flex items-center gap-2 mt-0.5 flex-wrap">
@@ -535,7 +538,7 @@ function ResultCard({result,rank}){
               <span key={p} className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">{p}</span>
             ))}
             {hasConcordance&&(
-              <span className="text-[10px] font-semibold text-blue-600" title={`Positive evidence from ${result.concordantPanels} panels — concordance bonus applied (+${result.concordantPanels>=3?"20":"10"}%)`}>✦ cross-panel ×{result.concordantPanels}</span>
+              <span className="text-[10px] font-semibold text-blue-600" title={`Abnormal markers on ${result.concordantPanels} different panels point to this disorder`}>✦ cross-panel ×{result.concordantPanels}</span>
             )}
           </div>
         </div>
@@ -543,12 +546,11 @@ function ResultCard({result,rank}){
           <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
             <div className="h-full rounded-full transition-all" style={{width:`${result.relativePct}%`,background:cc}}/>
           </div>
-          <div className="text-right text-[10px] text-slate-400 mt-0.5">{(result.score*100).toFixed(0)} pts</div>
-          {result.lrProduct&&result.lrProduct.lrProduct>=2&&(
+          {result.lrProduct&&(
             <div className="text-right text-[10px] font-mono font-bold mt-0.5"
               style={{color:result.lrProduct.lrProduct>=100?"#15803d":result.lrProduct.lrProduct>=10?"#d97706":"#64748b"}}
-              title={`Naive Bayes LR product across ${result.lrProduct.nAnalytes} abnormal analyte(s). LR >10 = strong evidence; >100 = very strong (Jaeschke 1994, PMID 8309035). The product is this tool's own construction, not a validated published algorithm.`}>
-              LR {result.lrProduct.lrProduct>=1000?"≥1000":result.lrProduct.lrProduct>=100?result.lrProduct.lrProduct.toFixed(0):result.lrProduct.lrProduct.toFixed(1)}×
+              title={`Combined likelihood ratio over ${result.lrProduct.nAnalytes} marker(s): how much more probable the entered values are with this disorder than without it. Above 10 is strong evidence, above 100 very strong (Jaeschke 1994, PMID 8309035). The per-marker ratios come from stated assumptions, not published values — see Methods & Validation.`}>
+              LR {formatLR(result.lrProduct.lrProduct)}
             </div>
           )}
         </div>
@@ -596,8 +598,9 @@ function ResultCard({result,rank}){
                       <span className="font-semibold">{m.analyte.name}</span>
                       <span className="font-mono text-[10px]">{m.val}</span>
                       {m.xLimit&&<span className={`font-bold text-[10px] ${m.direction==="high"?"text-rose-600":"text-sky-600"}`}>{m.direction==="high"?"↑":"↓"}{m.xLimit.toFixed(1)}×</span>}
+                      {m.analyte.refSource&&<span className="text-[9px] text-slate-400" title={`Scored against a published interval for this age: ${m.analyte.lo}–${m.analyte.hi} ${m.analyte.unit} (${m.analyte.refSource.ageBand}; PMID ${m.analyte.refSource.pmid})`}>§</span>}
                       {m.covariateZ!=null&&<span className={`font-mono text-[9px] px-1 rounded ${Math.abs(m.covariateZ)>2?"bg-violet-100 text-violet-700 font-bold":"text-violet-500"}`} title="CLIR-style covariate-adjusted Z-score (age/weight)">Z={m.covariateZ>0?"+":""}{m.covariateZ.toFixed(1)}</span>}
-                      {m.rawMatchScore>0.3&&!suppressed&&<span className="text-emerald-500 font-black text-[10px]">★</span>}
+                      {m.lr!=null&&(m.lr>=1.5||m.lr<=0.67)&&<span className={`font-mono text-[9px] px-1 rounded ${m.counted===false?"opacity-40":""} ${m.lr>1?"bg-emerald-100 text-emerald-800":"bg-slate-200 text-slate-600"}`} title={`This marker's likelihood ratio: the value is ${m.lr>1?formatLR(m.lr)+" more":formatLR(1/m.lr)+" less"} probable with this disorder than without it (assumed sensitivity ${Math.round((m.sens??0)*100)}%, specificity class: ${m.specClass}).${m.counted===false?" Not counted separately — it shares its analyte with a stronger marker.":""}`}>{m.lr>1?`LR ${formatLR(m.lr)}`:`LR ÷${formatLR(1/m.lr).replace("×","")}`}</span>}
                       {suppressed&&<span className="text-[9px] text-orange-500">({Math.round(m.suppFactor*100)}%)</span>}
                       {delta&&<span className={`text-[9px] font-bold ${delta.up?"text-violet-600":"text-rose-500"}`}>{delta.up?"▲":"▼"}{Math.abs(delta.pct)}%</span>}
                     </div>
@@ -713,7 +716,7 @@ function ResultCard({result,rank}){
             <div className="flex items-start gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
               <span className="text-emerald-600 flex-shrink-0 mt-0.5 text-sm">↓</span>
               <p className="text-xs text-emerald-900 leading-relaxed">
-                <span className="font-semibold">Negative evidence applied:</span> {result.negEarned.toFixed(1)}/{result.negPoss.toFixed(1)} negative-evidence weight accounted for — analytes expected to be abnormal in competing diagnoses are within reference range, reducing this score proportionally.
+                <span className="font-semibold">Evidence against:</span> {[...against.map(m=>`${m.analyte.name} was measured and is not abnormal (LR ÷${formatLR(1/m.lr).replace("×","")})`),...(result.mustBeNormal||[]).map(m=>`${ANALYTE_MAP[m.id]?.name??m.id} is abnormal, which this disorder does not explain`)].join("; ")}.
               </p>
             </div>
           )}
@@ -757,8 +760,8 @@ function ProvenanceBlock({result}){
   // Only list mechanisms that actually affected THIS result.
   const methods=[];
   if(result.supporting.some(m=>m.covariateZ!=null)) methods.push("covariateModel");
-  if(result.ceilingHit) methods.push("analyticalCeiling");
-  if(result.lrProduct&&result.lrProduct.lrProduct>=2) methods.push("lrProduct");
+  if(result.analyticalCeiling) methods.push("analyticalCeiling");
+  methods.push("lrProduct");
   methods.push("tailModel");
 
   const allKeys=[...new Set([...rows.flatMap(r=>r.keys),...methods.flatMap(k=>METHOD_REFS[k]?.ref??[])])];
@@ -1847,8 +1850,8 @@ function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers,
                   const sep=r.separation;
                   const rel=first&&first.score>0?r.score/first.score:0;
                   const tail=i===0
-                    ?(r.leadRatio==null?"":Number.isFinite(r.leadRatio)?`${r.leadRatio.toFixed(2)}× next candidate`:"only candidate")
-                    :`${(rel*100).toFixed(0)}% of leader`;
+                    ?(r.leadRatio==null?"":Number.isFinite(r.leadRatio)?`${formatLeadRatio(r.leadRatio)} ahead of next candidate`:"only candidate")
+                    :`${(rel*100).toFixed(0)}% of leader's evidence`;
                   return(
                     <div key={r.id} className="flex items-center gap-3 py-1.5 border-b border-slate-50 last:border-0">
                       <span className="text-xs font-black text-slate-200 w-4">{i+1}</span>
@@ -2598,7 +2601,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
             {(()=>{const am=parseAgeMonths(demo,age); const grp=getAgeGroup(am); return am!==null&&grp!=="adult"?(
               <div className="flex items-center gap-2 bg-sky-50 border border-sky-200 rounded-xl px-4 py-2.5 text-xs text-sky-800">
                 <span className="text-sky-500">ℹ</span>
-                <span>Age-adjusted reference ranges applied for <strong>{grp}</strong> ({ageStr}) — reference limits for Phe, Tyr, Gly, Leu, Ile, Val, Cit, Orn{grp==="neonate"?" and selected acylcarnitines":""} adjusted to age-appropriate intervals (Applegarth 1979; ACMG 2018/2021).</span>
+                <span>Age-adjusted reference ranges applied for <strong>{grp}</strong> ({ageStr}) — reference limits for Phe, Tyr, Gly, Leu, Ile, Val, Cit, Orn{grp==="neonate"?" and selected acylcarnitines":""} adjusted to age-appropriate intervals (Applegarth 1979; ACMG 2018/2021).{sourcedInterval("PAA","Phe",am)?<> For this age, 26 plasma amino acids are scored against published intervals from healthy children (Wen 2025, PMID 40469518) — see Methods &amp; Validation. The ranges printed beside the entry fields are this tool's general ranges, not these.</>:null}</span>
               </div>
             ):null;})()}
 
@@ -3624,6 +3627,7 @@ function AppShell({session}){
             Model
             {confirmedCount>0&&<span className="bg-cyan-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full leading-none">{confirmedCount}</span>}
           </button>
+          <button onClick={()=>setScreen("validation")} aria-current={screen==="validation"?"page":undefined} className={`text-xs font-semibold px-3 py-1.5 rounded-md transition-colors ${screen==="validation"?"bg-white/10 text-white":"text-white/50 hover:text-white/80 hover:bg-white/5"}`}>Methods &amp; Validation</button>
         </div>
         <div className="ml-auto flex items-center gap-2">
           <span className="text-[10px] text-white/25 border border-white/10 rounded px-1.5 py-0.5 tracking-wide">PROTOTYPE · NOT FOR CLINICAL USE</span>
@@ -3720,6 +3724,7 @@ function AppShell({session}){
         )}
         {screen==="list"&&<div className="h-full overflow-y-auto"><CaseList cases={cases} loading={listLoading} onOpen={openCase} onNew={()=>{setEditCase(null);setScreen("editor");}} onDelete={removeCaseById} onRefresh={reload} deletedCases={deletedCases} onRestore={restoreCaseById}/></div>}
         {screen==="model"&&<div className="h-full overflow-y-auto"><ModelView learnedWeights={learnedWeights} trainingExamples={trainingExamples}/></div>}
+        {screen==="validation"&&<div className="h-full overflow-y-auto"><ValidationView/></div>}
         {screen==="disorders"&&<div className="h-full overflow-hidden"><DisordersScreen onBack={()=>setScreen("home")}/></div>}
         {screen==="editor"&&<div className="h-full flex flex-col overflow-hidden"><CaseEditor init={editCase} learnedWeights={learnedWeights} allCases={cases} onSave={async()=>{await reload();setScreen("list");}} onBack={()=>setScreen("list")}/></div>}
       </div>

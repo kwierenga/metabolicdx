@@ -10,15 +10,17 @@
 
 import { DISORDERS } from "./disorders.js";
 import { AC_ANALYTES, AGE_RANGES, AGE_RANGES_AC, ANALYTE_DIST, ANALYTE_MAP, CAR_ANALYTES, COVARIATE_MODELS, DEFAULT_DIST, MISC_ANALYTES, PAA_ANALYTES, PANEL_ANALYTES, UAG_ANALYTES, UOA_ANALYTES } from "./analytes.js";
-import { applyContextPrior, buildSuppressionMap, getDisorderWarnings } from "./modifiers.js";
+import { applyContextPrior, contextLogPrior, buildSuppressionMap, getDisorderWarnings } from "./modifiers.js";
 import { detectPatterns } from "./patterns.js";
+import REFERENCE_INTERVALS from "./reference-intervals.json" with { type: "json" };
+import { markerEvidence, mustBeNormalEvidence, combineEvidence } from "./likelihood.js";
 
 // ─── ENGINE STAMP ────────────────────────────────────────────
 // ENGINE_HASH is substituted at build time from the engine source files (see
 // vite.config.js); under plain node (scripts/) it reads "dev". A saved case
 // records the hash it was scored under, so the app can tell a current result
 // from one computed by an earlier engine or knowledge base.
-export const ENGINE_VERSION = "2026.11";
+export const ENGINE_VERSION = "2026.12";
 export const ENGINE_HASH = typeof __ENGINE_HASH__ !== "undefined" ? __ENGINE_HASH__ : "dev";
 
 // Derive age group from age in months.
@@ -58,9 +60,32 @@ export function parseAgeMonths(demo, ageStr){
   return null;
 }
 
-// Get age-adjusted lo/hi for a given analyte and panel.
-// Returns the analyte's default lo/hi if no age-specific override exists.
+// ─── SOURCED REFERENCE INTERVALS ─────────────────────────────
+// reference-intervals.json holds published intervals, each row quoted from its
+// paper (scripts/import-reference-intervals.mjs). Only rows marked `adopted`
+// are scored against; which rows those are, and why the others are not, is
+// decided in that script. A sourced interval applies when the patient's age is
+// known and falls inside the row's age band; otherwise the app's own
+// laboratory-convention interval stands, exactly as before.
+const SOURCED=new Map();
+for(const r of REFERENCE_INTERVALS.intervals){
+  if(!r.adopted||r.sex!=="both") continue;
+  const k=`${r.panel}:${r.analyteId}`;
+  if(!SOURCED.has(k)) SOURCED.set(k,[]);
+  SOURCED.get(k).push(r);
+}
+/** The adopted published interval for this analyte at this age, or null. */
+export function sourcedInterval(panel, analyteId, ageMonths){
+  if(ageMonths===null||ageMonths===undefined) return null;
+  return SOURCED.get(`${panel}:${analyteId}`)?.find(r=>ageMonths>=r.ageLoMonths&&ageMonths<r.ageHiMonths)??null;
+}
+
+// Get age-adjusted lo/hi for a given analyte and panel: a sourced interval for
+// the patient's age where one is adopted, else the app's own age-band override,
+// else the analyte's default lo/hi.
 export function getAgeAdjustedLimits(analyte, panel, ageMonths){
+  const src=sourcedInterval(panel, analyte.id, ageMonths);
+  if(src) return {...analyte, lo:src.lo, hi:src.hi, refSource:{pmid:src.pmid, ageBand:src.ageBand}};
   const group=getAgeGroup(ageMonths);
   const overrides=panel==="AC"?AGE_RANGES_AC[group]:AGE_RANGES[group];
   if(overrides&&overrides[analyte.id]){
@@ -284,9 +309,15 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
     const suppFactor=suppInfo?suppInfo.factor:1;
     const ms=rawMs*suppFactor;
     earned+=effectiveWeight*ms;
+    // Likelihood model (likelihood.js): this marker's LR. A modifier that explains
+    // an abnormal value (suppFactor < 1) scales down the evidence FOR the disorder
+    // only; a normal value still counts against it in full.
+    const ev=markerEvidence({analyte,val,direction:sig.direction,weight:effectiveWeight,sens:sig.sens,spec:sig.spec});
+    const logLR=ev?(ev.logLR>0?ev.logLR*suppFactor:ev.logLR):0;
     const xl=sig.direction==="high"&&analyte.hi>0?val/analyte.hi:sig.direction==="low"&&analyte.lo>0?val/analyte.lo:null;
     supporting.push({...sig,analyte,val,matchScore:ms,rawMatchScore:rawMs,suppFactor,suppInfo:suppInfo??null,
-      xLimit:xl,effectiveWeight,priorWeight:sig.weight,lrInfo:lw??null});
+      xLimit:xl,effectiveWeight,priorWeight:sig.weight,lrInfo:lw??null,
+      logLR,lr:Math.exp(logLR),sens:ev?.sens??null,specClass:ev?.specClass??null});
   }
   if(maxPoss===0) return null;
   const rawScore=earned/maxPoss;
@@ -334,7 +365,24 @@ export function scoreDisorder(disorder, values, activePanels, suppressionMap, le
   const ceiling=disorder.analyticalCeiling;
   const ceilingHit=ceiling&&finalScore>ceiling;
   if(ceilingHit) finalScore=ceiling;
-  return{...disorder,rawScore,score:finalScore,intraCoverage:cov,
+  // === WEIGHT OF EVIDENCE (likelihood model) ===
+  // Sum of log-LRs over the entered markers, correlated markers counted once,
+  // plus analytes this disorder requires to be normal (negativeEvidence).
+  const evItems=supporting.map(s=>({id:s.id,logLR:s.logLR}));
+  const mustBeNormal=[];
+  for(const ne of (disorder.negativeEvidence||[])){
+    const neBase=ANALYTE_MAP[ne.id]; if(!neBase) continue;
+    const raw=values[ne.panel]?.[ne.id];
+    const val=(raw===""||raw==null)?null:parseFloat(raw);
+    if(val===null||isNaN(val)) continue;
+    const e=mustBeNormalEvidence({analyte:resolveAnalyteLimits(neBase,ne.panel,ageMonths,covariates),val});
+    if(e.logLR<0){mustBeNormal.push({panel:ne.panel,id:ne.id,val,logLR:e.logLR});evItems.push({id:"!"+ne.id,logLR:e.logLR});}
+  }
+  const comb=combineEvidence(evItems);
+  for(const s of supporting) s.counted=comb.counted.has(s.id);
+  const nInformative=supporting.length;
+  return{...disorder,rawScore,legacyScore:finalScore,score:finalScore,intraCoverage:cov,
+    logLR:comb.logLR,nInformative,mustBeNormal,
     negEarned,negPoss,concordantPanels:positivePanels.size,ceilingHit:!!ceilingHit,
     supporting:supporting.sort((a,b)=>b.rawMatchScore-a.rawMatchScore),missing,notRun,inert};
 }
@@ -388,28 +436,27 @@ export function computeUoaRatios(uoa){
 }
 
 // ─── SEPARATION ──────────────────────────────────────────────
-// What the number means. scripts/calibrate-scores.mjs (commits e1d2f56 and
-// 05beb11) measured the absolute score against every disorder's own textbook
-// profile. A score the UI used to label "HIGH" belonged to the right disorder
-// 29% of the time, and the raw top-1 score told a correct leader from an
-// incorrect one no better than chance (AUC 0.47). The ratio of the leader's
-// score to the runner-up's did (AUC 0.83):
+// What the badge on a result means. Disorders are ranked by weight of evidence
+// (likelihood.js). The badge describes how far the leader is ahead of the next
+// candidate: the ratio of their likelihoods, i.e. how many times better the
+// leader explains the entered values. It is never a probability of disease.
 //
-//   ratio >= 1.50   32 profiles   32 correct   100%
-//   ratio >= 1.25   48 profiles   45 correct    94%
-//   ratio >= 1.10   70 profiles   59 correct    84%
-//   ratio >= 1.00  105 profiles   72 correct    69%
+// The bands were set from scripts/validate-engine.mjs (2026-12-06), on the
+// textbook vignettes plus one profile per disorder generated from its own
+// signature. The "N of M" in each note below is that internal check, and
+// validation.test.js fails if a note and the measurement drift apart.
 //
-// So the badge on a result describes SEPARATION — how far the leader is ahead
-// of the field — and never an absolute probability. Those figures are internal
-// discrimination on profiles generated from the same signatures the engine
-// scores, so treat them as a ceiling, not a calibration.
+// Those profiles are built from the same signatures the engine scores, so the
+// figures are a CEILING, not a calibration. On published patients, who usually
+// have only a few values reported, a lead short of CLEAR was right far less
+// often — the Methods & Validation page prints both tables side by side, and
+// every note says so.
 //
 // Shared-biochemistry families. A subtype set that no plasma/urine profile on
 // these panels can separate is treated as ONE candidate when measuring the
 // lead: the runner-up is the first result OUTSIDE the leader's family, and the
 // family peers are listed beside the leader rather than counted against it.
-// Membership affects only this measurement, never the score itself. Keep the
+// Membership affects only this measurement, never the ranking itself. Keep the
 // lists to sets that genuinely share every marker the engine can see — two
 // disorders that a panel analyte separates (TYR1 vs TYR2 on succinylacetone,
 // isolated vs combined MMA on homocysteine) do NOT belong in one family.
@@ -423,20 +470,20 @@ export const DIFFERENTIAL_FAMILIES = {
 export const FAMILY_OF = Object.fromEntries(
   Object.entries(DIFFERENTIAL_FAMILIES).flatMap(([fam,ids])=>ids.map(id=>[id,fam])));
 
-// Bands follow the calibration table above. `note` is shown to the clinician.
+// `min` is the likelihood ratio of the leader over the next candidate.
 export const SEPARATION_LEVELS = [
-  {min:1.5,  label:"CLEAR LEAD",      cls:"text-emerald-800 bg-emerald-50 border-emerald-300",
-   note:"Scores at least 1.5× the next candidate outside its family. Every such leader in the calibration run was the right disorder (32 of 32 textbook profiles)."},
-  {min:1.25, label:"LEADS",           cls:"text-emerald-700 bg-emerald-50 border-emerald-200",
-   note:"Scores 1.25–1.5× the next candidate (45 of 48 correct in calibration)."},
-  {min:1.10, label:"NARROW LEAD",     cls:"text-amber-700 bg-amber-50 border-amber-300",
-   note:"Scores 1.1–1.25× the next candidate (59 of 70 correct in calibration). Treat the runner-up as a live alternative."},
-  {min:0,    label:"CO-DIFFERENTIAL", cls:"text-slate-700 bg-slate-100 border-slate-300",
-   note:"Within 10% of the next candidate. The biochemistry does not separate them; both need to be pursued."},
+  {min:100, label:"CLEAR LEAD",      cls:"text-emerald-800 bg-emerald-50 border-emerald-300",
+   note:"Explains the entered values at least 100× better than the next candidate outside its family. In the internal check every such leader was the right disorder (42 of 42 profiles)."},
+  {min:10,  label:"LEADS",           cls:"text-emerald-700 bg-emerald-50 border-emerald-200",
+   note:"Explains the entered values 10–100× better than the next candidate (25 of 26 correct in the internal check). On published patients with few values reported, a lead of this size was often wrong — see Methods & Validation."},
+  {min:2,   label:"NARROW LEAD",     cls:"text-amber-700 bg-amber-50 border-amber-300",
+   note:"Explains the entered values 2–10× better than the next candidate (7 of 8 correct in the internal check, far fewer on published patients). Treat the runner-up as a live alternative."},
+  {min:0,   label:"CO-DIFFERENTIAL", cls:"text-slate-700 bg-slate-100 border-slate-300",
+   note:"Less than 2× ahead of the next candidate (23 of 44 correct in the internal check — a coin flip). The biochemistry entered does not separate them; both need to be pursued."},
 ];
 export const SOLE_CANDIDATE = {label:"SOLE CANDIDATE", cls:"text-emerald-800 bg-emerald-50 border-emerald-300",
-  note:"No other disorder scored on this profile. In calibration that only happened on a pathognomonic marker, and the leader was right in all 11 such profiles."};
-export const CO_DIFFERENTIAL_RATIO = 1.10;
+  note:"No other disorder is supported by the entered values."};
+export const CO_DIFFERENTIAL_RATIO = 2;
 
 export function separationLevel(ratio){
   if(ratio===null||ratio===undefined) return null;
@@ -444,10 +491,31 @@ export function separationLevel(ratio){
   return SEPARATION_LEVELS.find(l=>ratio>=l.min);
 }
 
+/** "×" figure for display: 1.4×, 37×, ≥1000×. */
+export function formatLeadRatio(ratio){
+  if(ratio==null) return "";
+  if(!Number.isFinite(ratio)) return "";
+  if(ratio>=1000) return "≥1000×";
+  if(ratio>=10) return `${Math.round(ratio)}×`;
+  return `${ratio.toFixed(1)}×`;
+}
+
+/** A likelihood ratio for display: 3.2×, 38×, 10^6×. */
+export function formatLR(lr){
+  if(!(lr>0)||!Number.isFinite(lr)) return "";
+  if(lr>=10000) return `10^${Math.round(Math.log10(lr))}×`;
+  if(lr>=10) return `${Math.round(lr)}×`;
+  return `${lr.toFixed(1)}×`;
+}
+
+// A result's weight on the natural-log scale. Results from runAnalysis carry
+// logLR; a bare {score} (tests, old stored cases) is read as a likelihood.
+const logWeight=r=>Number.isFinite(r.logLR)?r.logLR:(r.score>0?Math.log(r.score):-Infinity);
+
 /**
- * Attach separation to a result list sorted by score, descending.
- *   leader: leadRatio (its score over the runner-up outside its family), rivalId, separation
- *   all:    familyPeers (same-family ids that also scored), coDifferential (within
+ * Attach separation to a result list sorted best-first.
+ *   leader: leadRatio (its likelihood over the runner-up outside its family), rivalId, separation
+ *   all:    familyPeers (same-family ids that are also supported), coDifferential (within
  *           CO_DIFFERENTIAL_RATIO of the leader)
  */
 export function annotateSeparation(results){
@@ -455,14 +523,14 @@ export function annotateSeparation(results){
   const lead=results[0];
   const fam=FAMILY_OF[lead.id]??null;
   const rival=results.find((r,i)=>i>0&&r.score>0&&(fam===null||FAMILY_OF[r.id]!==fam))??null;
-  const leadRatio=lead.score>0?(rival?lead.score/rival.score:Infinity):null;
+  const leadRatio=lead.score>0?(rival?Math.exp(logWeight(lead)-logWeight(rival)):Infinity):null;
   const scoring=results.filter(r=>r.score>0);
   return results.map((r,i)=>{
     const rf=FAMILY_OF[r.id]??null;
     const familyPeers=rf===null?[]:scoring.filter(x=>x.id!==r.id&&FAMILY_OF[x.id]===rf).map(x=>x.id);
     return {...r,
       familyPeers,
-      coDifferential:i>0&&r.score>0&&lead.score/r.score<CO_DIFFERENTIAL_RATIO,
+      coDifferential:i>0&&r.score>0&&Math.exp(logWeight(lead)-logWeight(r))<CO_DIFFERENTIAL_RATIO,
       leadRatio:i===0?leadRatio:null,
       rivalId:i===0?(rival?.id??null):null,
       separation:i===0?separationLevel(leadRatio):null};
@@ -488,16 +556,32 @@ export function runAnalysis(values, activeModifiers=[], learnedWeights=null, cli
   };
   const ap=new Set(Object.entries(enrichedValues).filter(([,p])=>Object.values(p).some(v=>v!=="")).map(([k])=>k));
   const raw=DISORDERS.map(d=>scoreDisorder(d,enrichedValues,ap,suppMap,learnedWeights,ageMonths,covariates)).filter(Boolean);
-  // Apply clinical context prior adjustment (step 2: additive log-prior shift)
-  const r=raw.map(d=>({...d, score:applyContextPrior(d.score,d.id,clinicalContext)}))
-             .sort((a,b)=>b.score-a.score);
+  // Rank by weight of evidence: the summed log-likelihood-ratios of the entered
+  // markers (likelihood.js) plus the clinical context's shift to the log-odds.
+  // A disorder with nothing entered, or with net evidence against it, is not a
+  // candidate (score 0) and sorts last.
+  const r=raw.map(d=>{
+    const prior=contextLogPrior(d.id,clinicalContext);
+    const logLR=d.nInformative>0?d.logLR+prior:-Infinity;
+    return {...d,logLR,contextLogPrior:prior,
+      legacyScore:applyContextPrior(d.legacyScore,d.id,clinicalContext)};
+  }).sort((a,b)=>b.logLR-a.logLR);
   const patterns=detectPatterns(enrichedValues,ap);
   if(!r.length) return{results:[],patterns};
-  const mx=r[0].score;
-  const results=annotateSeparation(r.map(x=>({...x,
-    warnings:getDisorderWarnings(activeModifiers,x.id),
-    relativePct:mx>0?(x.score/mx)*100:0,
-    lrProduct:scoreLRProduct(x)})));
+  const mx=r[0].logLR>0?r[0].logLR:0;
+  const results=annotateSeparation(r.map(x=>{
+    const supported=x.logLR>0&&mx>0;
+    // score: this disorder's weight of evidence as a fraction of the leader's
+    // (leader = 1). A display scale only — the ranking and the separation use logLR.
+    const score=supported?x.logLR/mx:0;
+    return {...x,score,
+      evidence:Number.isFinite(x.logLR)?x.logLR/Math.LN10:null,   // log10 LR, "weight of evidence"
+      warnings:getDisorderWarnings(activeModifiers,x.id),
+      relativePct:score*100,
+      ceilingHit:false,
+      lrProduct:supported?{lrProduct:Math.exp(x.logLR),logLR:x.logLR,
+        nAnalytes:x.supporting.filter(s=>s.counted).length}:null};
+  }));
   return{results,patterns};
 }
 
@@ -518,6 +602,9 @@ export function runAnalysis(values, activeModifiers=[], learnedWeights=null, cli
 // paper exists in PubMed, so those attributions were removed.
 // NOTE: LR is computed only for analytes that were entered AND are abnormal in the
 // expected direction. Missing analytes are excluded (uninformative under naive Bayes).
+// RETIRED 2026-12-06: runAnalysis no longer uses this proxy. A result's
+// lrProduct is now the likelihood model's own product (likelihood.js). Kept so
+// scripts/calibrate-scores.mjs can still report the old figure.
 export function scoreLRProduct(disorderResult){
   const eps=0.02;
   let logLR=0; let n=0;

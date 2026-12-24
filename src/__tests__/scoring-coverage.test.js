@@ -114,7 +114,10 @@ describe("marker directions are honoured", () => {
       if (!mirror.set.length) continue;
       // Only meaningful where inverting actually changes the entered values.
       if (JSON.stringify(plain.values) === JSON.stringify(mirror.values)) continue;
-      if (runAnalysis(mirror.values).results[0]?.id === d.id) wrong.push(d.id);
+      // The leader only counts when the values support it (score > 0): with nothing
+      // supported, results[0] is merely the least-contradicted non-candidate.
+      const lead = runAnalysis(mirror.values).results[0];
+      if (lead?.score > 0 && lead.id === d.id) wrong.push(d.id);
     }
     expect(wrong).toEqual([]);
   });
@@ -229,44 +232,20 @@ describe("engine robustness", () => {
     }
   });
 
-  /**
-   * Scores exceed 1, which the engine says they cannot.
-   *
-   * analyteMatchScore's comment states the significance multiplier is "clamped
-   * to 1 in the caller via Math.min so score stays bounded". No such clamp
-   * exists. scoreDisorder finishes with
-   *
-   *   finalScore = rawScore * (0.7+0.3*cov) * complexityPenalty * negFactor
-   *                * concordanceBonus
-   *
-   * and concordanceBonus is 1.20 for three or more contributing panels, so a
-   * maxed disorder lands at exactly 1.20 (MLYCD does). Fifteen disorders can
-   * exceed 1. The AI report prompt renders `score*100` as "/100", so this
-   * surfaces to a clinician as e.g. "120/100".
-   *
-   * Deliberately NOT fixed here. Adding Math.min(1, ...) would flatten every
-   * score above 1 to the same value, tying disorders that currently rank
-   * distinctly — a change to differential ordering, which is a clinical call and
-   * not a tidy-up. This test pins current behaviour so the decision is explicit
-   * and any drift is visible. See docs/citation-claims-review.md for the other
-   * open clinical questions.
-   */
-  it("documents that scores can exceed 1 despite the code claiming otherwise", () => {
-    const over = [];
+  // Until 2026-12-06 the score was a weighted fraction times bonuses and could
+  // reach 1.20, which the report rendered as "120/100". The score is now each
+  // candidate's weight of evidence as a fraction of the leader's, so it is
+  // bounded by construction.
+  it("keeps every score between 0 and 1, with the leader at 1", () => {
     for (const d of DISORDERS) {
       const { values, set } = signatureProfile(d);
       if (!set.length) continue;
-      for (const r of runAnalysis(values).results) if (r.score > 1) over.push(r.id);
-    }
-    const distinct = [...new Set(over)];
-    expect(distinct.length, "if this drops to 0 the clamp was added — update this test").toBeGreaterThan(0);
-    // The reachable maximum is the concordance bonus applied to a full score.
-    for (const d of DISORDERS) {
-      const { values, set } = signatureProfile(d);
-      if (!set.length) continue;
-      for (const r of runAnalysis(values).results) {
-        expect(r.score, `${r.id} exceeded the 1.20 concordance ceiling`).toBeLessThanOrEqual(1.2 + 1e-9);
+      const { results } = runAnalysis(values);
+      for (const r of results) {
+        expect(r.score, r.id).toBeGreaterThanOrEqual(0);
+        expect(r.score, r.id).toBeLessThanOrEqual(1);
       }
+      if (results[0]?.score > 0) expect(results[0].score).toBe(1);
     }
   });
 });

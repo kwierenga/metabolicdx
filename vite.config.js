@@ -21,7 +21,7 @@ function hashOf(files) {
   return h.digest('hex').slice(0, 8)
 }
 const KB_HASH = hashOf(['src/disorders.js'])
-const ENGINE_HASH = hashOf(['src/scoring.js', 'src/analytes.js', 'src/modifiers.js', 'src/patterns.js', 'src/qc.js'])
+const ENGINE_HASH = hashOf(['src/scoring.js', 'src/likelihood.js', 'src/analytes.js', 'src/modifiers.js', 'src/patterns.js', 'src/qc.js'])
 
 export default defineConfig({
   plugins: [

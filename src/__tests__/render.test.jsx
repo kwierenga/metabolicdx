@@ -49,7 +49,7 @@ describe("ReportTab", () => {
   });
   it("describes the differential by separation, not as a score out of 100", () => {
     expect(html).not.toMatch(/\d+\/100/);
-    expect(html).toMatch(/× next candidate|only candidate/);
+    expect(html).toMatch(/× ahead of next candidate|only candidate/);
     expect(html).toContain("not a probability of disease");
   });
   it("flags results that predate version stamping", () => {

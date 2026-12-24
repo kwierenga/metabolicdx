@@ -1,10 +1,9 @@
-// Separation replaces the absolute confidence band.
+// Separation: how far the leader is ahead of the next candidate.
 //
-// calibrate-scores.mjs established that the raw score cannot tell a right
-// leader from a wrong one (AUC 0.47) while the leader/runner-up ratio can
-// (AUC 0.83). These tests pin the mechanics of that measurement: what the
-// ratio is taken against, how families are handled, and that the bands sit
-// where the calibration table put them.
+// Disorders are ranked by weight of evidence (likelihood.js). The badge on the
+// leader is the ratio of its likelihood to the runner-up's. These tests pin the
+// mechanics of that measurement: what the ratio is taken against, how families
+// are handled, and that the bands sit where scoring.js says they do.
 //
 // Run: npm test
 import { describe, it, expect } from "vitest";
@@ -16,15 +15,16 @@ import { DISORDERS } from "../disorders.js";
 import { ANALYTE_MAP } from "../analytes.js";
 
 const IDS = new Set(DISORDERS.map((d) => d.id));
+// A bare {score} is read as a likelihood, so the ratio of two scores is the lead.
 const r = (id, score) => ({ id, score });
 
 describe("separation bands", () => {
   it("map the calibration table onto labels", () => {
-    expect(separationLevel(2.0).label).toBe("CLEAR LEAD");
-    expect(separationLevel(1.5).label).toBe("CLEAR LEAD");
-    expect(separationLevel(1.3).label).toBe("LEADS");
-    expect(separationLevel(1.15).label).toBe("NARROW LEAD");
-    expect(separationLevel(1.05).label).toBe("CO-DIFFERENTIAL");
+    expect(separationLevel(5000).label).toBe("CLEAR LEAD");
+    expect(separationLevel(100).label).toBe("CLEAR LEAD");
+    expect(separationLevel(30).label).toBe("LEADS");
+    expect(separationLevel(4).label).toBe("NARROW LEAD");
+    expect(separationLevel(1.5).label).toBe("CO-DIFFERENTIAL");
     expect(separationLevel(Infinity).label).toBe("SOLE CANDIDATE");
     expect(separationLevel(null)).toBeNull();
   });
@@ -38,8 +38,8 @@ describe("separation bands", () => {
 
 describe("annotateSeparation", () => {
   it("measures the leader against the runner-up", () => {
-    const out = annotateSeparation([r("PKU", 0.9), r("MSUD", 0.6), r("MCAD", 0.1)]);
-    expect(out[0].leadRatio).toBeCloseTo(1.5);
+    const out = annotateSeparation([r("PKU", 900), r("MSUD", 6), r("MCAD", 0.1)]);
+    expect(out[0].leadRatio).toBeCloseTo(150);
     expect(out[0].rivalId).toBe("MSUD");
     expect(out[0].separation.label).toBe("CLEAR LEAD");
     expect(out[1].leadRatio).toBeNull();
@@ -55,13 +55,13 @@ describe("annotateSeparation", () => {
     expect(out[2].familyPeers).toEqual([]);
   });
 
-  it("flags co-differentials within 10% of the leader", () => {
-    const out = annotateSeparation([r("MSUD", 1.0), r("PKU", 0.95), r("MCAD", 0.5)]);
+  it("flags co-differentials less than 2× behind the leader", () => {
+    const out = annotateSeparation([r("MSUD", 1.0), r("PKU", 0.95), r("MCAD", 0.4)]);
     expect(out[1].coDifferential).toBe(true);
     expect(out[2].coDifferential).toBe(false);
     expect(out[0].coDifferential).toBe(false);
     expect(out[0].separation.label).toBe("CO-DIFFERENTIAL");
-    expect(CO_DIFFERENTIAL_RATIO).toBe(1.10);
+    expect(CO_DIFFERENTIAL_RATIO).toBe(2);
   });
 
   it("calls a lone scorer the sole candidate", () => {
@@ -122,6 +122,19 @@ describe("runAnalysis carries separation through", () => {
     expect(results[0].separation).toBeTruthy();
     expect(results[1].leadRatio).toBeNull();
     expect(Array.isArray(results[1].familyPeers)).toBe(true);
+  });
+
+  it("ranks by weight of evidence, and the leader's lead is the ratio of likelihoods", () => {
+    const v = initValues(); v.PAA.Phe = "1200"; v.PAA.Tyr = "20";
+    const { results } = runAnalysis(v);
+    for (let i = 1; i < results.length; i++) expect(results[i].logLR).toBeLessThanOrEqual(results[i - 1].logLR);
+    const rival = results.find((x) => x.id === results[0].rivalId);
+    expect(results[0].leadRatio).toBeCloseTo(Math.exp(results[0].logLR - rival.logLR), 6);
+    expect(results[0].score).toBe(1);
+    for (const x of results) { expect(x.score).toBeGreaterThanOrEqual(0); expect(x.score).toBeLessThanOrEqual(1); }
+    // Candidates (score > 0) come before everything else.
+    const firstZero = results.findIndex((x) => x.score === 0);
+    if (firstZero >= 0) expect(results.slice(firstZero).every((x) => x.score === 0)).toBe(true);
   });
 
   it("sets inert markers aside instead of counting them against their own disorder", () => {
