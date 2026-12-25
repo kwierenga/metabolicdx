@@ -22,7 +22,7 @@ import {
 import { CLINICAL_CONTEXTS, MODIFIERS, MODIFIER_GROUPS, MODIFIER_MAP } from "./modifiers.js";
 import {
   computeCovariateZscore, computeLearnedWeights, countAbnormal, countEntered,
-  getAgeGroup, sourcedInterval, normalizeValues, AC_MATRICES, resolveAnalyteLimits, parseAgeMonths, parseDemoForCovariates, rankByPosterior, runAnalysis,
+  getAgeGroup, sourcedInterval, normalizeValues, AC_MATRICES, caseLimits, parseAgeMonths, parseDemoForCovariates, rankByPosterior, runAnalysis,
   formatLeadRatio, formatLR,
 } from "./scoring.js";
 import { detectArtifactSignals, diagnosticRatioFlags, runQcChecks } from "./qc.js";
@@ -1978,7 +1978,7 @@ function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers,
 }
 
 function fmtShort(iso){ if(!iso) return "—"; const d=new Date(iso); return isNaN(d.getTime())?"—":d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"2-digit"}); }
-function TrendsTab({currentLabel,currentValues,currentResults,currentDate,currentId,allCases}){
+function TrendsTab({currentLabel,currentValues,currentResults,currentDate,currentId,allCases,currentLimits=(a)=>a}){
   const curKey=patientKey(currentLabel);
   const matchIds=useMemo(()=>(allCases||[])
     .filter(c=>c.id!==currentId&&curKey&&patientKey(c.label)===curKey)
@@ -1999,19 +1999,19 @@ function TrendsTab({currentLabel,currentValues,currentResults,currentDate,curren
       const full=await Promise.all(matchIds.map(id=>loadFullCase(id).catch(()=>null)));
       if(cancelled) return;
       setLoaded({key:idsKey,items:full.filter(Boolean).map(c=>({
-        id:c.id,date:c.demo?.sampleDate||c.createdAt,values:c.values,
+        id:c.id,date:c.demo?.sampleDate||c.createdAt,values:c.values,limits:caseLimits(c.demo,c.age),
         topDx:c.results?.[0]?.name||c.topDx||null,topScore:c.results?.[0]?.score??null}))});
     })();
     return ()=>{cancelled=true;};
   },[idsKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const timeline=useMemo(()=>{
-    const tl=[...priorItems,{id:currentId||"current",date:currentDate,values:currentValues,
+    const tl=[...priorItems,{id:currentId||"current",date:currentDate,values:currentValues,limits:currentLimits,
       topDx:currentResults?.[0]?.name||null,topScore:currentResults?.[0]?.score??null,isCurrent:true}]
       .filter(t=>t.values)
       .sort((a,b)=>new Date(a.date||0)-new Date(b.date||0));
     return tl;
-  },[priorItems,currentValues,currentResults,currentDate,currentId]);
+  },[priorItems,currentValues,currentResults,currentDate,currentId,currentLimits]);
 
   // Build the rows: any key analyte that is entered in ≥1 timepoint
   const rows=useMemo(()=>{
@@ -2021,7 +2021,10 @@ function TrendsTab({currentLabel,currentValues,currentResults,currentDate,curren
         const meta=ANALYTE_MAP[id]; if(!meta) continue;
         const series=timeline.map(t=>{const raw=t.values?.[panel]?.[id];const v=(raw===""||raw==null)?null:parseFloat(raw);return v===null||isNaN(v)?null:v;});
         if(series.every(v=>v===null)) continue;
-        r.push({panel,id,meta,series});
+        // Each sample is judged by the limits for the patient's age at that
+        // sample, so a value can be normal at one timepoint and high at another.
+        const lims=timeline.map(t=>(t.limits||((a)=>a))(meta,panel));
+        r.push({panel,id,meta,series,lims});
       }
     }
     return r;
@@ -2109,7 +2112,15 @@ function TrendsTab({currentLabel,currentValues,currentResults,currentDate,curren
               {rows.map(row=>(
                 <tr key={row.panel+row.id} className="border-b border-slate-50 hover:bg-slate-50/60">
                   <td className="px-3 py-1.5 sticky left-0 bg-white"><span className="text-[9px] text-slate-300 font-mono mr-1">{row.panel}</span><span className="font-medium text-slate-700">{row.meta.name.split("(")[0].trim()}</span></td>
-                  <td className="px-2 py-1.5 text-slate-400 whitespace-nowrap">{row.meta.lo>0?`${row.meta.lo}–`:"<"}{row.meta.hi}</td>
+                  {(()=>{
+                    // Ref shows the most recent sample's limits; an asterisk says they changed over time.
+                    const fmt=l=>l.noInterval?"no interval":`${l.lo>0?`${l.lo}–`:"<"}${l.hi}`;
+                    const last=row.lims[row.lims.length-1];
+                    const varies=new Set(row.lims.map(fmt)).size>1;
+                    return <td className="px-2 py-1.5 text-slate-400 whitespace-nowrap"
+                      title={varies?`Limits for the patient's age at each sample:\n${row.lims.map((l,i)=>`${fmtShort(timeline[i].date)}: ${fmt(l)}`).join("\n")}`:undefined}>
+                      {fmt(last)}{varies&&<span className="text-amber-600 cursor-help">*</span>}</td>;
+                  })()}
                   {row.series.map((v,i)=>{
                     const prev=i>0?row.series[i-1]:null;
                     let arrow=null;
@@ -2122,7 +2133,7 @@ function TrendsTab({currentLabel,currentValues,currentResults,currentDate,curren
                     return(
                       <td key={i} className="px-3 py-1.5 text-right whitespace-nowrap">
                         {v===null?<span className="text-slate-200">—</span>:(
-                          <span className={abn(v,row.meta)?"font-bold text-rose-600":"text-slate-600"}>
+                          <span className={!row.lims[i].noInterval&&abn(v,row.lims[i])?"font-bold text-rose-600":"text-slate-600"}>
                             {v}{arrow&&<span className="ml-1 text-[10px]">{arrow}</span>}
                           </span>
                         )}
@@ -2136,7 +2147,7 @@ function TrendsTab({currentLabel,currentValues,currentResults,currentDate,curren
         </div>
       )}
       <div className="text-[11px] text-slate-400 leading-relaxed">
-        Values flagged <span className="text-rose-600 font-bold">red</span> are outside the reference range. Arrows compare each timepoint to the previous one
+        Values flagged <span className="text-rose-600 font-bold">red</span> are outside the reference range for the patient's age at that sample (<span className="text-amber-600">*</span> marks limits that changed between samples; hover for each). Arrows compare each timepoint to the previous one
         (<span className="text-rose-400">▲</span> ≥15% rise, <span className="text-emerald-500">▼</span> ≥15% fall). Trends are matched by case label and ordered by sample collection date.
       </div>
     </div>
@@ -2241,7 +2252,8 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
 
   // The limits the engine scores against, for display: age- and sample-type-
   // specific (no neonatal covariate model — that one needs hours and weight).
-  const limitsFor=(a,panelId)=>resolveAnalyteLimits(a,panelId,parseAgeMonths(demo,age),{acMatrix:demo.acMatrix});
+  // The limits the scoring uses for this patient (age, sample type, newborn covariates).
+  const limitsFor=useMemo(()=>caseLimits(demo,age),[demo,age]);
   const analyze=()=>{
     const am=parseAgeMonths(demo,age);
     const cov=parseDemoForCovariates(demo,age);
@@ -2292,7 +2304,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
       createdAt:init?.createdAt??new Date().toISOString(),
       values,results,confirmedDxId,knownDxId,activeModifiers,reviewer,narrative,reportSigned,demo,scoredWith,
       panels:Object.entries(values).filter(([,p])=>Object.values(p).some(v=>v!=="")).map(([k])=>k),
-      enteredCount:countEntered(values),abnormalCount:countAbnormal(values),
+      enteredCount:countEntered(values),abnormalCount:countAbnormal(values,limitsFor),
       version:init?.version};   // the version this case was opened at; storage.js refuses to overwrite a newer one
     try{
       await saveCase(caseObj);
@@ -2304,7 +2316,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
     }
   };
 
-  const entered=countEntered(values),abnormal=countAbnormal(values);
+  const entered=countEntered(values),abnormal=countAbnormal(values,limitsFor);
   const top=results?.filter(r=>r.score>0.02).slice(0,15)??[];
   // Optional re-ordering by posterior odds (sourced prevalence × LR product).
   const shown=weightByPrevalence?rankByPosterior(top):top;
@@ -2603,7 +2615,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
         {tab==="trends"&&(
           <TrendsTab currentLabel={label} currentValues={values} currentResults={results}
             currentDate={demo?.sampleDate||init?.createdAt||new Date().toISOString()}
-            currentId={init?.id} allCases={allCases}/>
+            currentId={init?.id} allCases={allCases} currentLimits={limitsFor}/>
         )}
 
         {tab==="results"&&results&&(
@@ -2776,6 +2788,8 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
                 <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
                   <span className="text-xs font-black uppercase tracking-wider text-slate-600">Biochemical patterns detected</span>
                   <span className="text-[10px] text-slate-400 ml-1">— mechanistic axes active in this profile</span>
+                  {demo?.acMatrix==="plasma"&&activePanels.has("AC")&&
+                    <span className="text-[10px] text-amber-700 ml-auto" title="The pattern criteria for acylcarnitines are fixed blood-spot cut-offs; plasma values are on a different scale, so they are not applied.">acylcarnitine criteria not applied to plasma samples</span>}
                 </div>
                 <div className="divide-y divide-slate-100">
                   {patterns.map(p=>(
@@ -3360,7 +3374,7 @@ const SEED_CASE_5 = {
 // storage failure here is not swallowed: reload() shows it as an outage.
 async function seedIfEmpty(){
   const seeds=[SEED_CASE_1,SEED_CASE_2,SEED_CASE_3A,SEED_CASE_3B,SEED_CASE_3C,SEED_CASE_4,SEED_CASE_5]
-    .map(s=>{const v=normalizeValues(s.values);return {...s,enteredCount:s.enteredCount??countEntered(v),abnormalCount:s.abnormalCount??countAbnormal(v)};});
+    .map(s=>{const v=normalizeValues(s.values);return {...s,enteredCount:s.enteredCount??countEntered(v),abnormalCount:s.abnormalCount??countAbnormal(v,caseLimits(s.demo,s.age))};});
   await seedOnce(seeds);
 }
 

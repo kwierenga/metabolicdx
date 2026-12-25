@@ -181,6 +181,17 @@ export function resolveAnalyteLimits(analyteBase, panel, ageMonths, covariates){
   return analyteBase;
 }
 
+/**
+ * The limits a case is scored against, as one function of (analyte, panel).
+ * Everything that flags a value — entry fields, report, abnormal counts, the
+ * trend table — goes through this, so nothing on screen can call a value
+ * normal that the scoring treated as abnormal, or the reverse.
+ */
+export function caseLimits(demo, ageStr){
+  const cov=parseDemoForCovariates(demo, ageStr);
+  return (analyte, panel)=>resolveAnalyteLimits(analyte, panel, cov.ageMonths, cov);
+}
+
 export function parseDemoForCovariates(demo, ageStr){
   const ageMonths=parseAgeMonths(demo, ageStr);
   let ageHours=null;
@@ -593,7 +604,14 @@ export function runAnalysis(values, activeModifiers=[], learnedWeights=null, cli
     return {...d,logLR,contextLogPrior:prior,
       legacyScore:applyContextPrior(d.legacyScore,d.id,clinicalContext)};
   }).sort((a,b)=>b.logLR-a.logLR);
-  const patterns=detectPatterns(enrichedValues,ap);
+  // The pattern library's acylcarnitine cut-offs are fixed blood-spot values
+  // (patterns.js); a plasma long-chain species sits ~10x lower, so they would
+  // under-call. For a plasma sample the patterns see no acylcarnitines at all;
+  // their other criteria still apply.
+  const plasmaAC=acMatrixOf(covariates)==="plasma";
+  const patterns=plasmaAC
+    ?detectPatterns({...enrichedValues,AC:{}},new Set([...ap].filter(p=>p!=="AC")))
+    :detectPatterns(enrichedValues,ap);
   if(!r.length) return{results:[],patterns};
   const mx=r[0].logLR>0?r[0].logLR:0;
   const results=annotateSeparation(r.map(x=>{
@@ -707,7 +725,10 @@ export function normalizeValues(stored){
 
 export function countEntered(v){return Object.values(v).reduce((s,p)=>s+Object.values(p||{}).filter(x=>x!=="").length,0);}
 
-export function countAbnormal(v){let n=0;for(const[p,pv]of Object.entries(v)){const al=PANEL_ANALYTES[p];if(!al)continue;for(const a of al){const x=parseFloat(pv[a.id]);if(!isNaN(x)&&(x>a.hi||(a.lo>0&&x<a.lo)))n++;}}return n;}
+// limitsOf: caseLimits(demo, age) for the case's own limits; without it the
+// general ranges are used. A value with no interval for the patient is not
+// counted either way.
+export function countAbnormal(v,limitsOf=(a)=>a){let n=0;for(const[p,pv]of Object.entries(v)){const al=PANEL_ANALYTES[p];if(!al)continue;for(const a0 of al){const x=parseFloat(pv[a0.id]);if(isNaN(x))continue;const a=limitsOf(a0,p);if(!a.noInterval&&(x>a.hi||(a.lo>0&&x<a.lo)))n++;}}return n;}
 
 // ─── PREVALENCE WEIGHTING (optional) ─────────────────────────
 // Prior odds from a disorder's sourced birth prevalence (disorders.js

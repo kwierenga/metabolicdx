@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 import RI from "../reference-intervals.json";
 import { ANALYTE_MAP, PANEL_ANALYTES } from "../analytes.js";
-import { getAgeAdjustedLimits, resolveAnalyteLimits, sourcedInterval, runAnalysis, initValues } from "../scoring.js";
+import { getAgeAdjustedLimits, resolveAnalyteLimits, sourcedInterval, runAnalysis, initValues, caseLimits, countAbnormal } from "../scoring.js";
 
 const squash = (s) => String(s).replace(/\s+/g, " ").trim();
 
@@ -108,5 +108,21 @@ describe("acylcarnitine sample type", () => {
   it("never applies the newborn blood-spot covariate model to plasma", () => {
     const lim = resolveAnalyteLimits(ANALYTE_MAP.C3, "AC", 0.1, { acMatrix: "plasma", ageHours: 48, birthWeightG: 3200 });
     expect(lim.covariateAdjusted).toBeUndefined();
+  });
+  it("counts abnormal values against the case's own limits, as the scoring does", () => {
+    const v = initValues(); v.AC.C16 = "1";        // normal on a blood spot, ~10x a serum limit
+    const plasma3y = caseLimits({ acMatrix: "plasma", ageYears: "3" }, "3 years");
+    expect(countAbnormal(v)).toBe(0);
+    expect(countAbnormal(v, plasma3y)).toBe(1);
+    // No serum interval after age 6: shown, but neither normal nor abnormal.
+    const plasma20y = caseLimits({ acMatrix: "plasma" }, "20 years");
+    expect(plasma20y(ANALYTE_MAP.C16, "AC").noInterval).toBe(true);
+    expect(countAbnormal(v, plasma20y)).toBe(0);
+  });
+  it("does not apply the pattern library's blood-spot acylcarnitine cut-offs to plasma", () => {
+    const v = initValues(); v.AC.C3 = "8"; v.AC.C2 = "10";
+    const ids = (cov) => runAnalysis(v, [], null, null, 36, cov).patterns.map((p) => p.id);
+    expect(ids({ acMatrix: "dbs" })).toContain("intoxication");
+    expect(ids({ acMatrix: "plasma" })).not.toContain("intoxication");
   });
 });
