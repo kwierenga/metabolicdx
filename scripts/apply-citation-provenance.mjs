@@ -143,8 +143,11 @@ for (const c of all) {
   }
   demoted.add(key);   // no longer verified — any inline PMID must come back off
   const e = { l: lvl };
-  if (v.pmid) e.p = String(v.pmid);
-  const n = note(v, lvl);
+  // A printed chapter is never a PubMed record, so a PMID matched to one names a
+  // different paper (see BOOK_CHAPTER in src/citations.js). GeneReviews is.
+  const chapter = /\bIn:|\beds?\.|OMMBID|Metabolic and Molecular Bases|\bScriver\b/i.test(c.raw) && !/GeneReviews/i.test(c.raw);
+  if (v.pmid && !chapter) e.p = String(v.pmid);
+  const n = chapter ? "book chapter, not indexed by PubMed" : note(v, lvl);
   if (n) e.n = n;
   entries.set(key, e);
 }

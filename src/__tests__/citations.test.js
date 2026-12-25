@@ -128,6 +128,20 @@ describe("citationStatus", () => {
     expect(s.note).toBe(entry.n);
   });
 
+  it("never links a printed book chapter to a PubMed record", () => {
+    // UMPS cites Webster's OMMBID chapter; the resolver matched it to Simmonds
+    // 1980 (PMID 6775961), a different paper, and it was listed for retrieval.
+    const raw = "Webster DR et al. Hereditary orotic aciduria and other disorders of pyrimidine metabolism. In: The Metabolic and Molecular Bases of Inherited Disease. 8th ed. 2001. p. 2663–702.";
+    const s = citationStatus(raw);
+    expect(s.pmid).toBeNull();
+    expect(s.level).toBe("unverified");
+    expect(s.note).toMatch(/book chapter/);
+    // GeneReviews chapters ARE PubMed records and keep their PMID.
+    const gr = allRefs().find((r) => /GeneReviews/i.test(r.raw) && CITATION_PROVENANCE[citationKey(r.raw)]?.p
+      && !/partial title match/.test(CITATION_PROVENANCE[citationKey(r.raw)].n || ""));
+    if (gr) expect(citationStatus(gr.raw).pmid).toBe(CITATION_PROVENANCE[citationKey(gr.raw)].p);
+  });
+
   it("never returns null, so callers can render uniformly", () => {
     for (const raw of ["", null, undefined, "junk"]) {
       const s = citationStatus(raw);

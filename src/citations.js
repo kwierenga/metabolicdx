@@ -72,6 +72,19 @@ export const citationText = (raw) => String(raw ?? "").replace(/\s*PMID:?\s*\d+\
 const GUESSED = /partial title match/i;
 
 /**
+ * A printed textbook chapter (OMMBID, Saudubray and the like) is not in PubMed,
+ * so any PMID the resolver attached to one belongs to some other paper. The
+ * GeneReviews exception above does not stretch to these: a GeneReviews chapter
+ * IS a PubMed record, an OMMBID chapter never is. UMPS is the case that proved
+ * it: Webster's OMMBID pyrimidine chapter was matched, as a "date mismatch", to
+ * Simmonds 1980 (PMID 6775961), a case report Webster co-authored, and was
+ * listed as a paper to retrieve under that PMID.
+ */
+const BOOK_CHAPTER = /\bIn:|\beds?\.|OMMBID|Metabolic and Molecular Bases|\bScriver\b/i;
+const isBookChapter = (raw) => BOOK_CHAPTER.test(String(raw ?? "")) && !/GeneReviews/i.test(String(raw ?? ""));
+export const CHAPTER_NOTE = "book chapter, not indexed by PubMed";
+
+/**
  * Verification state for one reference string.
  * Returns `{ level, pmid, note }` — never null, so callers can render uniformly.
  */
@@ -84,6 +97,7 @@ export function citationStatus(raw) {
   // and wrote the answer down — and a stale provenance entry from an earlier
   // pass should not outvote it. Getting this backwards stamped three citations
   // twice: they were repaired, still read as unresolved, and were repaired again.
+  if (isBookChapter(raw) && entry.l !== "verified") return { level: entry.l, pmid, note: CHAPTER_NOTE };
   const resolved = entry.n && GUESSED.test(entry.n) ? pmid : entry.p ?? pmid;
   return { level: entry.l, pmid: resolved, note: entry.n ?? null };
 }
