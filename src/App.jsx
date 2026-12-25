@@ -1904,7 +1904,12 @@ function ReportTab({caseLabel, createdAt, values, activePanels, activeModifiers,
               const d=DISORDER_MAP[id];
               // Find the key markers that were normal
               const keyMarkers=d.signature.filter(s=>s.weight>=2).slice(0,3).map(s=>{
-                const a=ANALYTE_MAP[s.id]; if(!a) return null;
+                const a0=ANALYTE_MAP[s.id]; if(!a0) return null;
+                // The same age- and sample-specific limits the scoring used. A
+                // marker with no interval for this patient cannot be called
+                // normal, so it is not offered as grounds for exclusion.
+                const a=limitsFor(a0,s.panel);
+                if(a.noInterval) return null;
                 const raw=values[s.panel]?.[s.id];
                 const v=parseFloat(raw);
                 if(isNaN(v)) return null;
