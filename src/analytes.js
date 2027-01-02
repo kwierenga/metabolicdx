@@ -136,7 +136,7 @@ export const CAR_ANALYTES = [
   {id:"CarFree",  name:"Free carnitine",        lo:20, hi:60,  unit:"µmol/L"},
   {id:"CarTotal", name:"Total carnitine",        lo:25, hi:75,  unit:"µmol/L"},
   {id:"CarEst",   name:"Esterified carnitine",   lo:0,  hi:25,  unit:"µmol/L"},
-  {id:"CarRatio", name:"Acyl/free carnitine ratio", lo:0, hi:0.4, unit:"ratio", ref:["miller-2021-acylcarnitine"]},
+  {id:"CarRatio", name:"Acyl/free carnitine ratio", lo:0, hi:0.4, unit:"ratio", ref:["takashima-2021-carnitine"]},  // "carnitine insufficiency is defined as a serum acyl/free carnitine ratio > 0.4"; Miller 2021 (cited until 2026-12-25) gives no number
 ];
 
 export const UAG_ANALYTES = [

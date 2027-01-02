@@ -119,10 +119,11 @@ describe("acylcarnitine sample type", () => {
     expect(plasma20y(ANALYTE_MAP.C16, "AC").noInterval).toBe(true);
     expect(countAbnormal(v, plasma20y)).toBe(0);
   });
-  it("does not apply the pattern library's blood-spot acylcarnitine cut-offs to plasma", () => {
-    const v = initValues(); v.AC.C3 = "8"; v.AC.C2 = "10";
-    const ids = (cov) => runAnalysis(v, [], null, null, 36, cov).patterns.map((p) => p.id);
-    expect(ids({ acMatrix: "dbs" })).toContain("intoxication");
-    expect(ids({ acMatrix: "plasma" })).not.toContain("intoxication");
+  it("reads pattern criteria against the case's own limits, so plasma acylcarnitines need a serum interval", () => {
+    const v = initValues(); v.AC.C3 = "8";   // C3 alone: ratios keep their limits in plasma, as in the scoring
+    const ids = (age, cov) => runAnalysis(v, [], null, null, age, cov).patterns.map((p) => p.id);
+    expect(ids(36, { acMatrix: "dbs" })).toContain("intoxication");
+    expect(ids(36, { acMatrix: "plasma" })).toContain("intoxication");      // above the serum interval
+    expect(ids(240, { acMatrix: "plasma" })).not.toContain("intoxication"); // no serum interval at 20 y
   });
 });

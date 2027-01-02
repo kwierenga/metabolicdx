@@ -2789,7 +2789,7 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
                   <span className="text-xs font-black uppercase tracking-wider text-slate-600">Biochemical patterns detected</span>
                   <span className="text-[10px] text-slate-400 ml-1">— mechanistic axes active in this profile</span>
                   {demo?.acMatrix==="plasma"&&activePanels.has("AC")&&
-                    <span className="text-[10px] text-amber-700 ml-auto" title="The pattern criteria for acylcarnitines are fixed blood-spot cut-offs; plasma values are on a different scale, so they are not applied.">acylcarnitine criteria not applied to plasma samples</span>}
+                    <span className="text-[10px] text-amber-700 ml-auto" title="Acylcarnitines are read against the published serum intervals (0–6 years); a species with no interval for this age is not used.">plasma acylcarnitines: serum intervals, 0–6 y only</span>}
                 </div>
                 <div className="divide-y divide-slate-100">
                   {patterns.map(p=>(
@@ -2808,7 +2808,8 @@ function CaseEditor({init,onSave,onBack,learnedWeights,allCases=[]}){
                           <div className="flex flex-wrap gap-1 ml-1">
                             {p.hits.map((h,i)=>(
                               <span key={i} style={{background:p.bgColor,borderColor:p.borderColor,color:p.color}}
-                                className="text-[10px] font-semibold px-1.5 py-0.5 rounded border">{h.label}</span>
+                                title={h.basis?.length?h.basis.join("\n"):undefined}
+                                className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border${h.basis?.length?" cursor-help":""}`}>{h.label}</span>
                             ))}
                           </div>
                         </div>

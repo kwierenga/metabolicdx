@@ -467,6 +467,59 @@ export const REFERENCES = {
     doi: "10.1016/j.ymgme.2010.05.004",
     localCopy: "docs/fulltext/20598931 Marin 2010.pdf",
   },
+
+  // ── Pattern-alert cut-offs (added 2026-12-25; see PATTERN_CUTOFFS in src/patterns.js) ──
+  "magoulas-2012-pcd": {
+    authors: "Magoulas PL, El-Hattab AW.",
+    title: "Systemic primary carnitine deficiency: an overview of clinical manifestations, diagnosis, and management",
+    journal: "Orphanet J Rare Dis",
+    year: 2012,
+    volume: "7",
+    pages: "68",
+    pmid: "22989098",
+    doi: "10.1186/1750-1172-7-68",
+    localCopy: "docs/fulltext/22989098.txt",
+  },
+  // A dialysis review, not an inborn-errors source. It is cited for the 0.4
+  // acyl/free ratio because Miller 2021, cited for it until 2026-12-25, gives no
+  // number. Takashima attributes 0.4 to Japanese guidelines and to Winter 1990.
+  "takashima-2021-carnitine": {
+    authors: "Takashima H, Maruyama T, Abe M.",
+    title: "Significance of levocarnitine treatment in dialysis patients",
+    journal: "Nutrients",
+    year: 2021,
+    volume: "13",
+    issue: "4",
+    pages: "1219",
+    pmid: "33917145",
+    doi: "10.3390/nu13041219",
+    localCopy: "docs/fulltext/33917145.txt",
+  },
+  "huemer-2017-remethylation": {
+    authors: "Huemer M, Diodato D, Schwahn B, Schiff M, Bandeira A, et al.",
+    title: "Guidelines for diagnosis and management of the cobalamin-related remethylation disorders cblC, cblD, cblE, cblF, cblG, cblJ and MTHFR deficiency",
+    journal: "J Inherit Metab Dis",
+    year: 2017,
+    volume: "40",
+    issue: "1",
+    pages: "21–48",
+    pmid: "27905001",
+    doi: "10.1007/s10545-016-9991-4",
+    localCopy: "docs/fulltext/27905001.txt",
+  },
+  "van-wegberg-2017-pku": {
+    authors: "van Wegberg AMJ, MacDonald A, Ahring K, Bélanger-Quintana A, Blau N, et al.",
+    title: "The complete European guidelines on phenylketonuria: diagnosis and treatment",
+    journal: "Orphanet J Rare Dis",
+    year: 2017,
+    volume: "12",
+    issue: "1",
+    pages: "162",
+    pmid: "29025426",
+    doi: "10.1186/s13023-017-0685-2",
+    localCopy: "docs/fulltext/29025426.txt",
+  },
+  /*@@MORE_REFS@@*/
 };
 
 // Panel-level analytical standards.

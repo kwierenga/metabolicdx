@@ -30,6 +30,7 @@ import {
 } from "../references.js";
 import { DISORDERS } from "../disorders.js";
 import { ANALYTE_MAP } from "../analytes.js";
+import { PATTERN_CUTOFFS } from "../patterns.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "..", "..");
@@ -56,6 +57,9 @@ function allUsedRefKeys() {
   }
   for (const [panel, keys] of Object.entries(PANEL_STANDARDS)) {
     for (const k of keys) note(k, `PANEL_STANDARDS.${panel}`);
+  }
+  for (const [key, c] of Object.entries(PATTERN_CUTOFFS)) {
+    for (const k of c.ref ?? []) note(k, `PATTERN_CUTOFFS.${key}`);
   }
   return used;
 }

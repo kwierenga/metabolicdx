@@ -604,14 +604,11 @@ export function runAnalysis(values, activeModifiers=[], learnedWeights=null, cli
     return {...d,logLR,contextLogPrior:prior,
       legacyScore:applyContextPrior(d.legacyScore,d.id,clinicalContext)};
   }).sort((a,b)=>b.logLR-a.logLR);
-  // The pattern library's acylcarnitine cut-offs are fixed blood-spot values
-  // (patterns.js); a plasma long-chain species sits ~10x lower, so they would
-  // under-call. For a plasma sample the patterns see no acylcarnitines at all;
-  // their other criteria still apply.
-  const plasmaAC=acMatrixOf(covariates)==="plasma";
-  const patterns=plasmaAC
-    ?detectPatterns({...enrichedValues,AC:{}},new Set([...ap].filter(p=>p!=="AC")))
-    :detectPatterns(enrichedValues,ap);
+  // Patterns judge values by the same limits as the scoring (so a plasma
+  // acylcarnitine is read against a serum interval, or not at all), and their
+  // fixed literature cut-offs on the AC panel are kept off plasma samples.
+  const patterns=detectPatterns(enrichedValues,ap,
+    (a,panel)=>resolveAnalyteLimits(a,panel,ageMonths,covariates),{acMatrix:acMatrixOf(covariates)});
   if(!r.length) return{results:[],patterns};
   const mx=r[0].logLR>0?r[0].logLR:0;
   const results=annotateSeparation(r.map(x=>{
